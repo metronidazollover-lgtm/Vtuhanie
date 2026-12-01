@@ -42,12 +42,10 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Плавное слияние чёрного фона логотипа с интерфейсом */
     .logo-blend {
       mix-blend-mode: lighten;
     }
 
-    /* Индустриальный металлический градиент для запасного логотипа */
     .rust-text {
       background: linear-gradient(180deg, #fb923c 0%, #ea580c 52%, #9a3412 100%);
       -webkit-background-clip: text;
@@ -62,7 +60,7 @@
     }
     .level-1 {
       background: linear-gradient(180deg, rgba(251, 191, 36, 0.14) 0%, rgba(24, 24, 29, 0.96) 100%);
-      border-color: rgba(251, 191, 36, 0.40);
+      border-color: rgba(251, 191, 36, 0.42);
     }
     .level-2 {
       background: linear-gradient(180deg, rgba(245, 158, 11, 0.24) 0%, rgba(27, 23, 19, 0.96) 100%);
@@ -82,7 +80,6 @@
       box-shadow: 0 0 26px -6px rgba(249, 115, 22, 0.6);
     }
 
-    /* Промышленная штриховка пустых ячеек */
     .empty-slot {
       background-image: repeating-linear-gradient(
         -45deg,
@@ -94,7 +91,7 @@
     }
 
     .btn-press:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .calendar-scroll::-webkit-scrollbar,
@@ -111,6 +108,41 @@
       background: #2e2e38;
       border-radius: 999px;
     }
+
+    /* Анимации распаковки новогоднего подарка */
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-7deg) scale(1.04); }
+      30% { transform: rotate(7deg) scale(1.06); }
+      45% { transform: rotate(-9deg) scale(1.08); }
+      60% { transform: rotate(9deg) scale(1.1); }
+      75% { transform: rotate(-5deg) scale(1.12); }
+      90% { transform: rotate(4deg) scale(1.05); }
+    }
+
+    @keyframes lidPop {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      50% { transform: translateY(-48px) rotate(-14deg); opacity: 1; }
+      100% { transform: translateY(-90px) rotate(-26deg) scale(0.8); opacity: 0; }
+    }
+
+    @keyframes prizeReveal {
+      0% { transform: scale(0.25) translateY(35px); opacity: 0; }
+      65% { transform: scale(1.08) translateY(-6px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .animate-gift-shake {
+      animation: giftShake 0.85s ease-in-out infinite;
+    }
+
+    .animate-lid-pop {
+      animation: lidPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-prize-reveal {
+      animation: prizeReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-orange-500/30 selection:text-orange-200">
@@ -119,13 +151,12 @@
   <!-- ЭКРАН 1: АВТОРИЗАЦИЯ / ПРОХОДНАЯ ВТУХАНИЯ                             -->
   <!-- ===================================================================== -->
   <section id="auth-screen" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative overflow-hidden">
-    <!-- Фоновое индустриальное свечение -->
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
       <div class="w-[540px] h-[340px] rounded-full bg-orange-600/12 blur-[120px]"></div>
     </div>
 
     <div class="w-full max-w-xl relative z-10 flex flex-col items-center">
-      <!-- Центральный логотип «ВТУХОМЕТР» с каскадным фолбэком -->
+      <!-- Центральный логотип «ВТУХОМЕТР» -->
       <div class="w-full flex flex-col items-center justify-center mb-5 sm:mb-7 select-none">
         <img
           id="brand-logo-img"
@@ -133,7 +164,6 @@
           alt="ВТУХОМЕТР"
           class="w-full max-w-[460px] h-auto object-contain logo-blend drop-shadow-[0_12px_32px_rgba(234,88,12,0.25)]"
         />
-        <!-- Запасной индустриальный логотип, если файл картинки не найден -->
         <div id="brand-logo-fallback" class="hidden text-center py-3">
           <div class="inline-block px-4 py-1 mb-2 rounded-full border border-orange-500/35 bg-orange-500/10 text-[11px] font-mono uppercase tracking-[0.25em] text-orange-400">
             ЦЕХОВОЙ УЧЁТ ЗАТУПОВ • 2026
@@ -158,7 +188,6 @@
         </div>
 
         <form id="auth-form" class="space-y-4" novalidate>
-          <!-- Позывной -->
           <div>
             <label for="input-username" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
               Имя (позывной)
@@ -173,7 +202,6 @@
             />
           </div>
 
-          <!-- Пароль строго из 3 букв -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label for="input-password" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
@@ -192,7 +220,6 @@
                 class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 px-4 py-3 font-mono text-lg font-extrabold tracking-[0.35em] uppercase text-orange-400 placeholder-zinc-700 outline-none transition text-center"
               />
 
-              <!-- 3 визуальных слота под буквы -->
               <div class="grid grid-cols-3 gap-2" aria-hidden="true">
                 <div id="char-slot-0" class="h-12 rounded-xl bg-steel-950 border border-steel-700 flex items-center justify-center font-mono text-lg font-black text-zinc-600 transition">•</div>
                 <div id="char-slot-1" class="h-12 rounded-xl bg-steel-950 border border-steel-700 flex items-center justify-center font-mono text-lg font-black text-zinc-600 transition">•</div>
@@ -205,7 +232,6 @@
             </p>
           </div>
 
-          <!-- Сообщение об ошибке -->
           <div id="auth-error" class="hidden rounded-xl bg-red-950/70 border border-red-700/80 px-3.5 py-2.5 text-xs text-red-200 flex items-center gap-2">
             <svg class="w-4 h-4 text-red-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -213,7 +239,6 @@
             <span id="auth-error-text">Ошибка входа</span>
           </div>
 
-          <!-- Кнопка отправки -->
           <button
             id="btn-login"
             type="submit"
@@ -226,7 +251,6 @@
           </button>
         </form>
 
-        <!-- Быстрый выбор уже зарегистрированных участников из базы -->
         <div id="auth-existing-users-wrap" class="hidden mt-5 pt-4 border-t border-steel-800">
           <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
             Уже в базе цеха (кликни, чтобы подставить имя):
@@ -238,14 +262,13 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- ЭКРАН 2: ОСНОВНОЕ ПРИЛОЖЕНИЕ (КАЛЕНДАРЬ И СОСЕДИ)                     -->
+  <!-- ЭКРАН 2: ОСНОВНОЕ ПРИЛОЖЕНИЕ (КАЛЕНДАРЬ, ГРАФИКИ, СОСЕДИ И ПОДАРКИ)   -->
   <!-- ===================================================================== -->
   <div id="app-screen" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7">
 
     <!-- ШАПКА САЙТА -->
     <header class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 shadow-xl">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Лого + Имя владельца просматриваемого календаря -->
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-xl bg-black border border-orange-500/40 flex items-center justify-center overflow-hidden shrink-0">
             <img
@@ -272,7 +295,6 @@
               <span class="text-zinc-600">•</span>
               <span id="header-logged-as" class="text-zinc-400">Авторизован как: <strong class="text-zinc-200">—</strong></span>
               <span class="text-zinc-600">•</span>
-              <!-- Живой статус подключения к Firebase Realtime Database -->
               <span id="live-sync-pill" class="inline-flex items-center gap-1.5 font-mono text-xs px-2 py-0.5 rounded-md bg-steel-950 border border-steel-800 text-zinc-300">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span>Синхронизация...</span>
@@ -283,6 +305,16 @@
 
         <!-- Кнопки управления -->
         <div class="flex flex-wrap items-center gap-2">
+          <!-- Кнопка новогоднего подарка по итогам декабря -->
+          <button
+            id="btn-open-gift-header"
+            type="button"
+            class="btn-press inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 hover:from-amber-400 hover:to-red-400 text-steel-950 transition shadow-lg shadow-orange-500/25 cursor-pointer"
+          >
+            <span class="text-base leading-none">🎁</span>
+            <span>Подарок к НГ</span>
+          </button>
+
           <button
             id="btn-my-calendar"
             type="button"
@@ -331,18 +363,16 @@
         </div>
       </div>
 
-      <!-- ПАНЕЛЬ СОСЕДЕЙ ПО ЦЕХУ -->
+      <!-- ПАНЕЛЬ СОСЕДЕЙ ПО ВТУХАНИЮ -->
       <div class="mt-4 pt-4 border-t border-steel-800">
         <div class="flex items-center justify-between mb-2">
           <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-            Соседи по цеху (<span id="neighbors-count">0</span>)
+            Соседи по втуханию (<span id="neighbors-count">0</span>)
           </span>
-          <span class="text-[11px] text-zinc-500 hidden sm:inline">Кликни по другу, чтобы заглянуть в его декабрь</span>
+          <span class="text-[11px] text-zinc-500 hidden sm:inline">Кликни по другу, чтобы заглянуть в его декабрь и графики</span>
         </div>
-        <div id="neighbors-list" class="neighbors-scroll flex items-center gap-2 overflow-x-auto pb-1.5">
-          <!-- Вкладки участников из Firebase -->
-        </div>
+        <div id="neighbors-list" class="neighbors-scroll flex items-center gap-2 overflow-x-auto pb-1.5"></div>
       </div>
     </header>
 
@@ -350,7 +380,7 @@
     <div id="firebase-rules-alert" class="hidden mt-4 rounded-xl bg-red-950/60 border border-red-700/80 p-4 text-xs sm:text-sm text-red-200">
       <div class="font-bold text-red-300 mb-1">⚠️ База Firebase отклонила запрос (проверь Rules)</div>
       <p class="leading-relaxed">
-        Открой в консоли Firebase раздел <strong>Realtime Database → Rules</strong> и убедись, что там разрешены чтение и запись:
+        Открой в консоли Firebase раздел <strong>Realtime Database → Rules</strong> и разреши чтение и запись:
         <code class="px-1.5 py-0.5 rounded bg-black/50 font-mono text-orange-300">{ "rules": { ".read": true, ".write": true } }</code>, затем нажми <strong>Publish</strong>.
       </p>
     </div>
@@ -370,7 +400,6 @@
 
     <!-- ДАШБОРД СТАТИСТИКИ -->
     <section aria-label="Статистика втухания" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 my-5">
-      <!-- Карточка 1: Общий индекс -->
       <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Общий индекс</span>
@@ -391,7 +420,6 @@
         </div>
       </div>
 
-      <!-- Карточка 2: Отмеченные дни и серия -->
       <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Дней втухания</span>
@@ -413,7 +441,6 @@
         </div>
       </div>
 
-      <!-- Карточка 3: Лидер недели -->
       <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Лидер недели</span>
@@ -427,7 +454,6 @@
         <div id="weekday-mini-bars" class="grid grid-cols-7 gap-1 pt-1" title="Баллы по дням недели"></div>
       </div>
 
-      <!-- Карточка 4: Диагноз месяца -->
       <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Диагноз месяца</span>
@@ -448,22 +474,21 @@
     <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
       <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-zinc-400">
         <span class="font-semibold text-zinc-300">Глубина затупа:</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300"></span>1 — Лёгкий</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>2 — Плановый</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>3 — Плотный</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-600"></span>4 — Вязкий</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300"></span>1 — Лёгкий затуп</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>2 — Средний тупняк</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>3 — Плотный тупняк</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-600"></span>4 — Вязкий затуп</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-600 ring-2 ring-orange-500/40"></span>5 — Тотальный втух</span>
       </div>
       <div id="calendar-hint" class="text-xs text-zinc-500">
-        Жми на галочку «Втух!» или деления 1–5 внутри дня
+        Жми на деления 1–5 или галочку «Втух!» внутри дня
       </div>
     </div>
 
     <!-- КАЛЕНДАРНАЯ СЕТКА ДЕКАБРЯ 2026 -->
     <main class="bg-steel-900/85 border border-steel-800 rounded-2xl p-2.5 sm:p-4 shadow-2xl">
       <div class="calendar-scroll overflow-x-auto pb-1">
-        <div class="min-w-[760px]">
-          <!-- Заголовки дней недели -->
+        <div class="min-w-[780px]">
           <div class="grid grid-cols-7 gap-2 sm:gap-2.5 mb-2.5">
             <div class="px-2.5 py-2 rounded-xl bg-steel-850 border border-steel-800 text-center">
               <div class="text-xs sm:text-sm font-bold text-zinc-200 tracking-tight">Втухнедельник</div>
@@ -495,11 +520,72 @@
             </div>
           </div>
 
-          <!-- 35 ячеек декабря 2026 -->
           <div id="calendar-grid" class="grid grid-cols-7 gap-2 sm:gap-2.5"></div>
         </div>
       </div>
     </main>
+
+    <!-- =================================================================== -->
+    <!-- РАЗДЕЛ: ГРАФИКИ ВТУХАНИЯ (ОБЩИЙ ПО ЦЕХУ + ИНДИВИДУАЛЬНЫЙ ПО ДНЯМ)    -->
+    <!-- =================================================================== -->
+    <section aria-label="Графики втухания" class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- График 1: Сравнение всех участников цеха -->
+      <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-2 mb-1">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>
+                <span>Сравнительный график цеха</span>
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Суммарные баллы, дни и диагноз каждого участника (кликни для перехода)</p>
+            </div>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-steel-950 border border-steel-800 text-zinc-400">
+              макс. 155 б.
+            </span>
+          </div>
+
+          <div id="workshop-comparison-chart" class="mt-4 space-y-3 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Горизонтальные прогресс-бары всех участников -->
+          </div>
+        </div>
+      </div>
+
+      <!-- График 2: Индивидуальная кривая выбранного участника по дням 1–31 декабря -->
+      <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>
+                <span>Кривая втухания по дням</span>
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Динамика глубины затупа с 1 по 31 декабря</p>
+            </div>
+
+            <!-- Селектор участника прямо в графике -->
+            <select
+              id="chart-user-select"
+              aria-label="Выбрать участника для графика"
+              class="rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 text-xs font-bold text-orange-300 px-3 py-2 outline-none cursor-pointer"
+            ></select>
+          </div>
+
+          <!-- Контейнер для SVG графика (линия + столбцы + интерактивный тултип) -->
+          <div class="relative bg-steel-950 border border-steel-800/90 rounded-xl p-3 mt-2">
+            <div id="individual-chart-tooltip" class="hidden pointer-events-none absolute top-2.5 right-3 z-10 px-2.5 py-1 rounded-lg bg-steel-900/95 border border-orange-500/40 text-[11px] font-mono text-zinc-200 shadow-lg">
+              1 дек: 0/5
+            </div>
+            <div id="individual-daily-chart" class="w-full h-[210px]"></div>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-steel-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500 font-mono">
+          <span>Ось X: числа декабря (1–31)</span>
+          <span>Ось Y: глубина затупа (0–5)</span>
+        </div>
+      </div>
+    </section>
 
     <!-- ОБЩИЙ РЕЙТИНГ ЦЕХА -->
     <section class="mt-6 bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5">
@@ -520,7 +606,9 @@
     </footer>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ЗАМЕТКИ К ДНЮ -->
+  <!-- ===================================================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО ЗАМЕТКИ И ГЛУБИНЫ ЗАТУПА К ДНЮ                         -->
+  <!-- ===================================================================== -->
   <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-steel-900 border border-steel-700 rounded-2xl max-w-md w-full p-5 shadow-2xl" role="dialog" aria-modal="true">
       <div class="flex items-center justify-between pb-3 border-b border-steel-800">
@@ -537,7 +625,10 @@
 
       <div class="mt-4 space-y-4">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Глубина втухания</label>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Глубина затупа</label>
+            <span id="modal-intensity-label" class="text-xs font-mono font-bold text-orange-400">0 — Не втухал</span>
+          </div>
           <div id="modal-intensity-buttons" class="grid grid-cols-6 gap-1.5"></div>
         </div>
 
@@ -553,18 +644,117 @@
         </div>
 
         <div>
-          <label for="modal-note-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Комментарий</label>
-          <textarea id="modal-note-input" rows="3" maxlength="160" placeholder="Что именно пошло не так..." class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 text-sm text-zinc-100 placeholder-zinc-600 p-3 outline-none transition resize-none"></textarea>
+          <label for="modal-note-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Описание дня (каким втухом был наполнен)</label>
+          <textarea id="modal-note-input" rows="3" maxlength="220" placeholder="Опиши, как именно и во что ты сегодня втухал..." class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 text-sm text-zinc-100 placeholder-zinc-600 p-3 outline-none transition resize-none"></textarea>
         </div>
       </div>
 
       <div id="modal-footer-actions" class="mt-5 flex items-center justify-end gap-2">
         <button id="modal-clear-note" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-zinc-200 hover:bg-steel-800 transition cursor-pointer">
-          Очистить
+          Очистить текст
         </button>
         <button id="modal-save" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 hover:bg-orange-400 text-steel-950 transition cursor-pointer">
           Сохранить
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО: НОВОГОДНИЙ ПОДАРОК ПО ИТОГАМ ДЕКАБРЯ + ФЕЙЕРВЕРК       -->
+  <!-- ===================================================================== -->
+  <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+    <!-- Canvas для фейерверка на весь экран модалки -->
+    <canvas id="fireworks-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <div class="relative z-10 bg-steel-900/95 border border-orange-500/50 rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-[0_0_60px_rgba(234,88,12,0.35)] text-center my-auto" role="dialog" aria-modal="true">
+      <!-- Кнопка закрытия -->
+      <button id="gift-modal-close" type="button" class="absolute top-4 right-4 p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-steel-800 transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/35 text-[11px] font-mono uppercase tracking-wider text-orange-400 mb-2">
+        <span>🎄 Новогодняя премия цеха • 31 Декабря</span>
+      </div>
+
+      <h3 id="gift-owner-title" class="text-xl sm:text-2xl font-black text-white">
+        Итоговый подарок: —
+      </h3>
+      <p id="gift-diagnosis-summary" class="text-xs sm:text-sm text-zinc-400 mt-1">
+        Диагноз месяца: — (0 / 155 баллов)
+      </p>
+
+      <!-- Сцена распаковки коробки -> появление подарка -->
+      <div class="mt-5 mb-4 min-h-[260px] flex flex-col items-center justify-center relative">
+        <!-- Этап 1: Закрытая подарочная коробка -->
+        <div id="gift-box-stage" class="flex flex-col items-center justify-center cursor-pointer select-none" title="Нажми, чтобы распаковать!">
+          <div id="gift-box-wrapper" class="relative w-44 h-44 flex items-center justify-center animate-gift-shake">
+            <!-- SVG индустриально-новогодней коробки -->
+            <svg viewBox="0 0 200 200" class="w-44 h-44 drop-shadow-[0_14px_24px_rgba(249,115,22,0.35)]">
+              <!-- Корпус коробки -->
+              <rect x="32" y="78" width="136" height="98" rx="12" fill="#1f1f27" stroke="#f97316" stroke-width="4"/>
+              <rect x="88" y="78" width="24" height="98" fill="#ea580c"/>
+              <rect x="32" y="116" width="136" height="20" fill="#ea580c"/>
+              <!-- Крышка коробки (улетает при открытии) -->
+              <g id="gift-box-lid">
+                <rect x="24" y="54" width="152" height="28" rx="8" fill="#272730" stroke="#fb923c" stroke-width="4"/>
+                <rect x="88" y="54" width="24" height="28" fill="#f97316"/>
+                <!-- Бант сверху -->
+                <path d="M100 54 C76 24, 48 34, 66 54 Z" fill="#f97316" stroke="#fdba74" stroke-width="2.5"/>
+                <path d="M100 54 C124 24, 152 34, 134 54 Z" fill="#f97316" stroke="#fdba74" stroke-width="2.5"/>
+                <circle cx="100" cy="52" r="8" fill="#fbbf24"/>
+              </g>
+            </svg>
+          </div>
+          <button
+            id="btn-unbox-now"
+            type="button"
+            class="btn-press mt-3 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-steel-950 font-extrabold text-sm shadow-lg shadow-orange-500/30 transition cursor-pointer"
+          >
+            🎉 Распаковать подарок!
+          </button>
+        </div>
+
+        <!-- Этап 2: Распакованный приз -->
+        <div id="gift-revealed-stage" class="hidden flex-col items-center justify-center w-full animate-prize-reveal">
+          <div id="gift-illustration-container" class="w-48 h-48 sm:w-52 sm:h-52 rounded-2xl bg-steel-950 border-2 border-orange-500/60 p-3 flex items-center justify-center shadow-[0_0_40px_rgba(249,115,22,0.28)]">
+            <!-- Сюда рендерится SVG иллюстрация одного из 5 призов -->
+          </div>
+
+          <div class="mt-4">
+            <span id="gift-tier-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-orange-500/20 text-orange-300 font-mono text-xs font-bold mb-1">
+              Уровень 1 из 5
+            </span>
+            <h4 id="gift-prize-name" class="text-2xl font-black text-white tracking-tight">
+              Пассатижи
+            </h4>
+            <p id="gift-prize-desc" class="text-xs sm:text-sm text-zinc-300 mt-1.5 max-w-sm mx-auto leading-relaxed">
+              Описание приза
+            </p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <button
+              id="btn-replay-fireworks"
+              type="button"
+              class="btn-press px-3.5 py-2 rounded-xl bg-steel-800 hover:bg-steel-700 text-orange-300 border border-steel-700 text-xs font-bold transition cursor-pointer"
+            >
+              🎆 Ещё залп салюта
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Переключатель предпросмотра всех 5 уровней подарков (по фану протестировать призы) -->
+      <div class="mt-4 pt-3.5 border-t border-steel-800">
+        <div class="text-[11px] font-mono text-zinc-500 mb-2">
+          Предпросмотр призов по уровням диагноза (1–5):
+        </div>
+        <div id="gift-preview-tiers" class="grid grid-cols-5 gap-1.5">
+          <!-- Кнопки 1..5 генерируются через JS -->
+        </div>
       </div>
     </div>
   </div>
@@ -578,7 +768,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ЛОГИКА ПРИЛОЖЕНИЯ: FIREBASE REALTIME DATABASE REST API + PERSISTENCE   -->
+  <!-- ЛОГИКА ПРИЛОЖЕНИЯ: FIREBASE REST + ДИАГНОЗЫ + ГРАФИКИ + ПОДАРКИ       -->
   <!-- ===================================================================== -->
   <script>
     const DB_BASE_URL = 'https://vtuhanie-default-rtdb.europe-west1.firebasedatabase.app';
@@ -600,9 +790,9 @@
     const INTENSITY_LABELS = {
       0: 'Не втухал',
       1: 'Лёгкий затуп',
-      2: 'Плановое втухание',
+      2: 'Средний тупняк',
       3: 'Плотный тупняк',
-      4: 'Вязкий ступор',
+      4: 'Вязкий затуп',
       5: 'Тотальный втух'
     };
 
@@ -614,16 +804,52 @@
       5: 'bg-red-600'
     };
 
-    // Глобальное состояние приложения
-    let allUsers = {};          // { [userKey]: { userKey, name, pass, days, updatedAt } }
-    let currentSession = null;  // { userKey, name, pass }
-    let viewingUserKey = null;  // Чей календарь открыт
+    // 5 новогодних подарков под 5 уровней диагноза месяца
+    const GIFTS_CATALOG = {
+      1: {
+        tier: 1,
+        name: 'Пассатижи',
+        shortLabel: '1. Пассатижи',
+        desc: 'Лёгкий рабочий затуп (0–30 б.). Ты почти не втухал, поэтому держи надёжные пассатижи с оранжевыми ручками — подкручивать гайки в новом году!'
+      },
+      2: {
+        tier: 2,
+        name: 'Мышеловка',
+        shortLabel: '2. Мышеловка',
+        desc: 'Средний тупняк (31–62 б.). Ты регулярно попадался в ловушку прокрастинации. Классическая пружинная мышеловка — чтобы мозг не дремал!'
+      },
+      3: {
+        tier: 3,
+        name: 'Мешок цемента М500',
+        shortLabel: '3. Цемент',
+        desc: 'Плотный, вязкий затуп (63–93 б.). Мысли ворочались тяжело и густо, как свежезамешанный бетон. Отличный мешок цемента для фундаментальности!'
+      },
+      4: {
+        tier: 4,
+        name: 'Верёвка с петлёй (Удавка)',
+        shortLabel: '4. Верёвка',
+        desc: 'Критическое втухание (94–124 б.). Декабрь затянул узел потуже! Крепкая пеньковая верёвка с морской петлёй внизу — символ того, как сжимались дедлайны.'
+      },
+      5: {
+        tier: 5,
+        name: 'Две красные розы',
+        shortLabel: '5. 2 розы',
+        desc: 'Тотальный, терминальный втух (125–155 б.). Ты перевтухал сам декабрь! Две алые розы на чёрном фоне — торжественные проводы ушедших в никуда нервных клеток.'
+      }
+    };
+
+    let allUsers = {};
+    let currentSession = null;
+    let viewingUserKey = null;
+    let chartInspectedUserKey = null;
     let activeModalDay = null;
     let modalSelectedIntensity = 0;
+
+    // Защита от затирания локальных правок фоновым поллингом
     let isSavingOwnData = false;
+    let lastLocalEditTimestamp = 0;
     let pollTimer = null;
 
-    // Генерация пустых 31 дня
     function createEmptyDays() {
       const days = {};
       for (let d = 1; d <= 31; d++) {
@@ -632,7 +858,6 @@
       return days;
     }
 
-    // Нормализация объекта дней из Firebase (Firebase может вернуть массив или объект с пропусками)
     function normalizeDays(rawDays) {
       const result = createEmptyDays();
       if (!rawDays) return result;
@@ -641,9 +866,10 @@
         const entry = Array.isArray(rawDays) ? rawDays[d] : rawDays[key];
         if (entry && typeof entry === 'object') {
           const intensity = Math.min(5, Math.max(0, Number(entry.intensity) || 0));
+          const savedLast = Number(entry.lastIntensity);
           result[key] = {
             intensity,
-            lastIntensity: Math.min(5, Math.max(1, Number(entry.lastIntensity) || (intensity > 0 ? intensity : 3))),
+            lastIntensity: Math.min(5, Math.max(1, savedLast || (intensity > 0 ? intensity : 3))),
             note: typeof entry.note === 'string' ? entry.note : ''
           };
         }
@@ -651,7 +877,6 @@
       return result;
     }
 
-    // Безопасный ключ пользователя для пути /users/{userKey}.json (без запрещённых символов Firebase . # $ [ ] /)
     function makeSafeUserKey(name) {
       const cleaned = name
         .trim()
@@ -670,12 +895,10 @@
       return hash;
     }
 
-    // Проверка пароля: строго 3 буквы (кириллица или латиница)
     function isValidThreeLetterPassword(val) {
       return /^[А-Яа-яЁёA-Za-z]{3}$/.test(val);
     }
 
-    // Индикаторы статуса подключения к Firebase
     function setConnectionStatus(status, customText) {
       const authBadge = document.getElementById('auth-db-badge');
       const livePill = document.getElementById('live-sync-pill');
@@ -695,7 +918,6 @@
       }
     }
 
-    // Загрузка кэша из localStorage для мгновенного отображения
     function loadCachedUsers() {
       try {
         const raw = localStorage.getItem(USERS_CACHE_STORAGE_KEY);
@@ -717,7 +939,7 @@
           }
         }
       } catch (e) {
-        console.warn('Не удалось прочитать локальный кэш:', e);
+        console.warn('Ошибка чтения локального кэша:', e);
       }
     }
 
@@ -725,11 +947,11 @@
       try {
         localStorage.setItem(USERS_CACHE_STORAGE_KEY, JSON.stringify(allUsers));
       } catch (e) {
-        console.warn('Не удалось сохранить локальный кэш:', e);
+        console.warn('Ошибка записи локального кэша:', e);
       }
     }
 
-    // Загрузка всех пользователей из Firebase Realtime Database (/users.json)
+    // Загрузка всех пользователей из Firebase с защитой от перезаписи свежих локальных правок
     async function fetchAllUsersFromFirebase(silent = false) {
       if (!silent) {
         setConnectionStatus('syncing', 'Синхронизация...');
@@ -748,14 +970,16 @@
 
         const data = await response.json();
         const freshUsers = {};
+        const recentlyEdited = (Date.now() - lastLocalEditTimestamp) < 6000;
 
         if (data && typeof data === 'object') {
           Object.keys(data).forEach((key) => {
             const item = data[key];
             if (item && item.name) {
-              // Если прямо сейчас сохраняем свои данные, не затираем свой профиль устаревшим ответом
-              if (isSavingOwnData && currentSession && key === currentSession.userKey && allUsers[key]) {
-                freshUsers[key] = allUsers[key];
+              const localMe = currentSession && key === currentSession.userKey ? allUsers[key] : null;
+              // Если пользователь прямо сейчас сохраняет или редактировал менее 6 сек назад — оставляем локальную версию
+              if (localMe && (isSavingOwnData || recentlyEdited || (localMe.updatedAt > (Number(item.updatedAt) || 0)))) {
+                freshUsers[key] = localMe;
               } else {
                 freshUsers[key] = {
                   userKey: key,
@@ -769,7 +993,6 @@
           });
         }
 
-        // Если текущий пользователь авторизован, но его ещё нет в свежем снимке (например, локальный кэш), сохраняем его
         if (currentSession && !freshUsers[currentSession.userKey] && allUsers[currentSession.userKey]) {
           freshUsers[currentSession.userKey] = allUsers[currentSession.userKey];
         }
@@ -786,26 +1009,29 @@
         refreshAllUI();
         return true;
       } catch (err) {
-        console.error('Ошибка чтения Firebase Realtime Database:', err);
+        console.error('Ошибка чтения Firebase:', err);
         setConnectionStatus('error', 'Ошибка базы — проверь Rules в Firebase');
         refreshAllUI();
         return false;
       }
     }
 
-    // Сохранение конкретного пользователя в Firebase Realtime Database (/users/{userKey}.json)
+    // Надёжное сохранение пользователя (включая все текстовые заметки и уровни 1..5) в Firebase + localStorage
     async function saveUserToFirebase(userObj) {
+      userObj.updatedAt = Date.now();
+      lastLocalEditTimestamp = userObj.updatedAt;
       allUsers[userObj.userKey] = userObj;
       saveCachedUsers();
+
       isSavingOwnData = true;
-      setConnectionStatus('syncing', 'Сохранение в базу...');
+      setConnectionStatus('syncing', 'Сохранение...');
 
       try {
         const payload = {
           name: userObj.name,
           pass: userObj.pass,
           days: userObj.days,
-          updatedAt: Date.now()
+          updatedAt: userObj.updatedAt
         };
 
         const response = await fetch(`${DB_BASE_URL}/users/${encodeURIComponent(userObj.userKey)}.json`, {
@@ -818,14 +1044,15 @@
           throw new Error(`HTTP ${response.status}`);
         }
 
-        setConnectionStatus('online', 'Онлайн-цех подключён');
+        lastLocalEditTimestamp = Date.now();
+        setConnectionStatus('online', 'Сохранено в цех');
         const now = new Date();
         const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         const syncTimeEl = document.getElementById('last-sync-time');
         if (syncTimeEl) syncTimeEl.textContent = `Сохранено в ${timeStr}`;
         return true;
       } catch (err) {
-        console.error('Ошибка записи в Firebase Realtime Database:', err);
+        console.error('Ошибка записи в Firebase:', err);
         setConnectionStatus('error', 'Ошибка базы — проверь Rules в Firebase');
         showToast('Не удалось записать в базу! Проверь Rules в Firebase.');
         return false;
@@ -834,7 +1061,6 @@
       }
     }
 
-    // Обновление всего интерфейса
     function refreshAllUI() {
       renderAuthExistingUsers();
 
@@ -842,15 +1068,20 @@
         if (!viewingUserKey || !allUsers[viewingUserKey]) {
           viewingUserKey = currentSession.userKey;
         }
+        if (!chartInspectedUserKey || !allUsers[chartInspectedUserKey]) {
+          chartInspectedUserKey = viewingUserKey;
+        }
         renderNeighborsBar();
         renderHeaderStatus();
         renderCalendar();
         updateStats();
+        renderWorkshopComparisonChart();
+        renderIndividualChartSelector();
+        renderIndividualDailyChart();
         renderLeaderboard();
       }
     }
 
-    // Чипы зарегистрированных участников на экране входа
     function renderAuthExistingUsers() {
       const wrap = document.getElementById('auth-existing-users-wrap');
       const container = document.getElementById('auth-existing-users');
@@ -889,7 +1120,6 @@
       document.getElementById('auth-error').classList.add('hidden');
     }
 
-    // Обновление 3 слотов пароля
     function updatePasswordSlots(rawValue) {
       const cleaned = rawValue.replace(/[^А-Яа-яЁёA-Za-z]/g, '').slice(0, 3).toUpperCase();
       const inputEl = document.getElementById('input-password');
@@ -916,7 +1146,6 @@
       }
     }
 
-    // Сохранение и чтение постоянной сессии в localStorage (чтобы вход не слетал)
     function persistSessionLocally(sessionObj) {
       currentSession = sessionObj;
       try {
@@ -925,20 +1154,18 @@
           name: sessionObj.name,
           pass: sessionObj.pass
         }));
-      } catch (e) {
-        console.warn('Ошибка сохранения сессии:', e);
-      }
+      } catch (e) {}
     }
 
     function clearActiveSessionLocally() {
       currentSession = null;
       viewingUserKey = null;
+      chartInspectedUserKey = null;
       try {
         localStorage.removeItem(SESSION_STORAGE_KEY);
       } catch (e) {}
     }
 
-    // Обработка входа или регистрации нового пользователя
     async function handleLoginSubmit(e) {
       e.preventDefault();
       hideAuthError();
@@ -962,11 +1189,9 @@
       btnLabel.textContent = 'Проверяем пропуск...';
 
       try {
-        // Сначала подтягиваем свежий список из Firebase
         await fetchAllUsersFromFirebase(true);
 
         const userKey = makeSafeUserKey(rawName);
-        // Ищем по ключу или по совпадению имени без учёта регистра
         let existingUser = allUsers[userKey];
         if (!existingUser) {
           existingUser = Object.values(allUsers).find(
@@ -986,10 +1211,10 @@
             pass: existingUser.pass.toUpperCase()
           });
           viewingUserKey = existingUser.userKey;
+          chartInspectedUserKey = existingUser.userKey;
           openAppScreen();
           showToast(`С возвращением в цех, ${existingUser.name}!`);
         } else {
-          // Создаём нового пользователя и сразу записываем в Firebase
           const newUser = {
             userKey,
             name: rawName,
@@ -1005,6 +1230,7 @@
             pass: newUser.pass
           });
           viewingUserKey = newUser.userKey;
+          chartInspectedUserKey = newUser.userKey;
           openAppScreen();
 
           if (savedOk) {
@@ -1031,7 +1257,6 @@
       stopBackgroundPolling();
       clearActiveSessionLocally();
 
-      // Подставляем последние данные в поля, чтобы было удобно зайти обратно при необходимости
       document.getElementById('input-username').value = lastName;
       document.getElementById('input-password').value = lastPass;
       updatePasswordSlots(lastPass);
@@ -1041,11 +1266,12 @@
       document.getElementById('auth-screen').classList.remove('hidden');
     }
 
-    // Фоновая синхронизация каждые 4 секунды
     function startBackgroundPolling() {
       stopBackgroundPolling();
       pollTimer = setInterval(() => {
-        if (currentSession && !document.hidden) {
+        // Не перезагружаем во время открытой модалки заметки, чтобы не сбить ввод текста
+        const modalOpen = !document.getElementById('note-modal').classList.contains('hidden');
+        if (currentSession && !document.hidden && !modalOpen) {
           fetchAllUsersFromFirebase(true);
         }
       }, 4000);
@@ -1058,7 +1284,6 @@
       }
     }
 
-    // Подсчёт суммы баллов пользователя
     function calcUserPoints(userObj) {
       if (!userObj || !userObj.days) return 0;
       let sum = 0;
@@ -1068,7 +1293,63 @@
       return sum;
     }
 
-    // Шапка приложения
+    function calcUserCheckedDays(userObj) {
+      if (!userObj || !userObj.days) return 0;
+      let count = 0;
+      for (let d = 1; d <= 31; d++) {
+        if ((Number(userObj.days[String(d)]?.intensity) || 0) > 0) count++;
+      }
+      return count;
+    }
+
+    // Определение диагноза месяца и соответствующего уровня подарка (1..5)
+    function getDiagnosisInfo(totalPoints) {
+      const percent = Math.round((totalPoints / 155) * 100);
+      if (totalPoints <= 30) {
+        return {
+          tier: 1,
+          percent,
+          emoji: '🥒',
+          title: 'Свежий огурчик',
+          desc: 'Лёгкий рабочий затуп. Подозрительно бодр для декабря.'
+        };
+      }
+      if (totalPoints <= 62) {
+        return {
+          tier: 2,
+          percent,
+          emoji: '🪤',
+          title: 'Жертва мышеловки',
+          desc: 'Средний тупняк: периодически залипаешь на ровном месте.'
+        };
+      }
+      if (totalPoints <= 93) {
+        return {
+          tier: 3,
+          percent,
+          emoji: '🧱',
+          title: 'Бетонный монолит',
+          desc: 'Плотный вязкий затуп. Мысли ворочаются как цемент М500.'
+        };
+      }
+      if (totalPoints <= 124) {
+        return {
+          tier: 4,
+          percent,
+          emoji: '🪢',
+          title: 'На грани петли дедлайнов',
+          desc: 'Критический втух! Декабрь затянул узел максимально туго.'
+        };
+      }
+      return {
+        tier: 5,
+        percent,
+        emoji: '🥀',
+        title: 'Тотальный терминальный втух',
+        desc: 'Абсолютный рекорд цеха. Нервные клетки торжественно провожены.'
+      };
+    }
+
     function renderHeaderStatus() {
       if (!currentSession) return;
       const target = allUsers[viewingUserKey] || allUsers[currentSession.userKey] || {
@@ -1091,7 +1372,7 @@
         badge.className = 'px-2.5 py-0.5 text-xs font-mono font-bold rounded-lg bg-orange-500/15 text-orange-400 border border-orange-500/35';
         myBtn.classList.add('hidden');
         readonlyBanner.classList.add('hidden');
-        hint.textContent = 'Жми на галочку «Втух!» или деления 1–5 внутри дня';
+        hint.textContent = 'Жми на деления 1–5 или галочку «Втух!» внутри дня';
       } else {
         badge.textContent = 'Режим просмотра соседа — только чтение';
         badge.className = 'px-2.5 py-0.5 text-xs font-mono font-bold rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-600';
@@ -1102,7 +1383,6 @@
       }
     }
 
-    // Вкладки соседей по цеху
     function renderNeighborsBar() {
       const listEl = document.getElementById('neighbors-list');
       const usersArr = Object.values(allUsers).sort((a, b) => {
@@ -1136,6 +1416,7 @@
 
         btn.addEventListener('click', () => {
           viewingUserKey = u.userKey;
+          chartInspectedUserKey = u.userKey;
           refreshAllUI();
         });
 
@@ -1143,12 +1424,11 @@
       });
     }
 
-    // День недели для декабря 2026 (1 дек = Втухторник, индекс 1)
     function getWeekdayIndex(dayOfMonth) {
       return (dayOfMonth - 1 + 1) % 7;
     }
 
-    // Изменение интенсивности своего дня с мгновенной отправкой в Firebase
+    // Установка любой глубины втухания (0..5) для своего дня
     async function setMyDayIntensity(day, newIntensity) {
       if (!currentSession || viewingUserKey !== currentSession.userKey) return;
       let me = allUsers[currentSession.userKey];
@@ -1163,26 +1443,30 @@
       }
 
       const key = String(day);
-      const clamped = Math.min(5, Math.max(0, newIntensity));
+      if (!me.days[key]) {
+        me.days[key] = { intensity: 0, lastIntensity: 3, note: '' };
+      }
+
+      const clamped = Math.min(5, Math.max(0, Number(newIntensity) || 0));
       me.days[key].intensity = clamped;
       if (clamped > 0) {
         me.days[key].lastIntensity = clamped;
       }
 
-      // Мгновенно обновляем UI (оптимистичный апдейт)
       refreshAllUI();
-      // Отправляем в Firebase Realtime Database
       await saveUserToFirebase(me);
     }
 
     function toggleMyDayCheck(day) {
       if (!currentSession || viewingUserKey !== currentSession.userKey) return;
       const me = allUsers[currentSession.userKey];
-      const current = me?.days[String(day)]?.intensity || 0;
+      const dayObj = me?.days[String(day)];
+      const current = Number(dayObj?.intensity) || 0;
       if (current > 0) {
         setMyDayIntensity(day, 0);
       } else {
-        setMyDayIntensity(day, me?.days[String(day)]?.lastIntensity || 3);
+        const preferred = Math.min(5, Math.max(1, Number(dayObj?.lastIntensity) || 1));
+        setMyDayIntensity(day, preferred);
       }
     }
 
@@ -1195,9 +1479,8 @@
       if (!targetUser) return;
       const isEditable = currentSession && viewingUserKey === currentSession.userKey;
 
-      // Пустая ячейка 30 ноября (Втухнедельник)
       const leadEmpty = document.createElement('div');
-      leadEmpty.className = 'empty-slot rounded-xl border border-steel-800/60 p-3 min-h-[124px] flex flex-col justify-between opacity-50 select-none';
+      leadEmpty.className = 'empty-slot rounded-xl border border-steel-800/60 p-3 min-h-[132px] flex flex-col justify-between opacity-50 select-none';
       leadEmpty.innerHTML = `
         <div class="flex items-center justify-between">
           <span class="font-mono text-xs text-zinc-600">30 ноя</span>
@@ -1207,19 +1490,20 @@
       `;
       grid.appendChild(leadEmpty);
 
-      // Дни с 1 по 31 декабря
       for (let day = 1; day <= 31; day++) {
         const dayData = targetUser.days[String(day)] || { intensity: 0, lastIntensity: 3, note: '' };
-        const intensity = dayData.intensity;
+        const intensity = Number(dayData.intensity) || 0;
         const isChecked = intensity > 0;
         const weekdayIdx = getWeekdayIndex(day);
         const isWeekend = weekdayIdx === 5 || weekdayIdx === 6;
         const hasNote = dayData.note && dayData.note.trim().length > 0;
+        const isDec31 = day === 31;
 
         const card = document.createElement('div');
-        card.className = `level-${intensity} rounded-xl border p-2.5 sm:p-3 min-h-[124px] flex flex-col justify-between transition-all duration-150 relative group`;
+        card.className = `level-${intensity} rounded-xl border p-2.5 sm:p-3 min-h-[132px] flex flex-col justify-between transition-all duration-150 relative group ${
+          isDec31 ? 'ring-1 ring-amber-400/50' : ''
+        }`;
 
-        // Верхняя строка: число + заметка + чекбокс
         const topRow = document.createElement('div');
         topRow.className = 'flex items-start justify-between gap-1';
 
@@ -1233,16 +1517,30 @@
         `;
 
         const controlsBlock = document.createElement('div');
-        controlsBlock.className = 'flex items-center gap-1.5';
+        controlsBlock.className = 'flex items-center gap-1';
+
+        // На 31 декабря добавляем специальную кнопку новогоднего подарка прямо в ячейку!
+        if (isDec31) {
+          const giftBtn = document.createElement('button');
+          giftBtn.type = 'button';
+          giftBtn.title = 'Открыть новогодний подарок по итогам декабря!';
+          giftBtn.className = 'btn-press px-1.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-steel-950 text-xs font-black shadow-sm cursor-pointer animate-pulse';
+          giftBtn.innerHTML = '🎁';
+          giftBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openGiftModal();
+          });
+          controlsBlock.appendChild(giftBtn);
+        }
 
         if (isEditable || hasNote) {
           const noteBtn = document.createElement('button');
           noteBtn.type = 'button';
-          noteBtn.title = hasNote ? `Заметка: ${dayData.note}` : 'Добавить заметку';
+          noteBtn.title = hasNote ? `Описание дня: ${dayData.note}` : 'Добавить описание дня';
           noteBtn.className = `p-1.5 rounded-lg transition cursor-pointer ${
             hasNote
-              ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40'
-              : 'text-zinc-500 hover:text-zinc-200 hover:bg-white/5 opacity-70 group-hover:opacity-100'
+              ? 'bg-orange-500/25 text-orange-300 border border-orange-500/50'
+              : 'text-zinc-500 hover:text-zinc-200 hover:bg-white/5 opacity-80 group-hover:opacity-100'
           }`;
           noteBtn.innerHTML = `
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1259,7 +1557,7 @@
         const checkBtn = document.createElement('button');
         checkBtn.type = 'button';
         checkBtn.disabled = !isEditable;
-        checkBtn.title = isChecked ? 'Втух засчитан!' : 'Отметить: Втух!';
+        checkBtn.title = isChecked ? 'Снять отметку втуха' : 'Отметить: Втух!';
         checkBtn.className = `w-7 h-7 rounded-lg border flex items-center justify-center transition ${
           isEditable ? 'btn-press cursor-pointer' : 'cursor-default'
         } ${
@@ -1273,19 +1571,26 @@
           </svg>
         `;
         if (isEditable) {
-          checkBtn.addEventListener('click', () => toggleMyDayCheck(day));
+          checkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMyDayCheck(day);
+          });
         }
 
         controlsBlock.appendChild(checkBtn);
         topRow.appendChild(dateBlock);
         topRow.appendChild(controlsBlock);
 
-        // Средняя часть: заметка или статус
+        // Средняя часть: текстовое описание дня или статус
         const middleRow = document.createElement('div');
-        middleRow.className = 'my-1.5 min-h-[28px] flex flex-col justify-center';
+        middleRow.className = `my-1.5 min-h-[30px] flex flex-col justify-center ${isEditable || hasNote ? 'cursor-pointer' : ''}`;
+        if (isEditable || hasNote) {
+          middleRow.addEventListener('click', () => openNoteModal(day, isEditable));
+        }
+
         if (hasNote) {
           middleRow.innerHTML = `
-            <p class="text-[11px] leading-tight text-zinc-200 line-clamp-2 break-words" title="${escapeHtml(dayData.note)}">
+            <p class="text-[11px] leading-snug text-zinc-100 font-medium line-clamp-2 break-words" title="${escapeHtml(dayData.note)}">
               ${escapeHtml(dayData.note)}
             </p>
           `;
@@ -1297,7 +1602,7 @@
           `;
         }
 
-        // Нижняя часть: шкала 1–5
+        // Нижняя часть: явные кликабельные кнопки 1, 2, 3, 4, 5 для выбора любой глубины затупа
         const scaleRow = document.createElement('div');
         scaleRow.className = 'pt-1';
 
@@ -1309,16 +1614,21 @@
           barBtn.type = 'button';
           barBtn.disabled = !isEditable;
           barBtn.title = `Уровень ${lvl}: ${INTENSITY_LABELS[lvl]}`;
+          barBtn.textContent = String(lvl);
 
           const isActive = lvl <= intensity;
           const activeColor = isActive
-            ? LEVEL_BAR_COLORS[intensity]
-            : 'bg-steel-800 ' + (isEditable ? 'hover:bg-steel-700' : '');
+            ? `${LEVEL_BAR_COLORS[intensity]} text-steel-950 font-black`
+            : `bg-steel-800/90 text-zinc-500 ${isEditable ? 'hover:bg-steel-700 hover:text-zinc-200' : ''}`;
 
-          barBtn.className = `h-2.5 rounded-sm transition-all ${isEditable ? 'cursor-pointer' : 'cursor-default'} ${activeColor}`;
+          barBtn.className = `h-4 rounded-[4px] font-mono text-[9px] leading-none flex items-center justify-center transition-all ${
+            isEditable ? 'cursor-pointer' : 'cursor-default'
+          } ${activeColor}`;
+
           if (isEditable) {
-            barBtn.addEventListener('click', () => {
-              if (intensity === lvl && lvl === 1) {
+            barBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (intensity === lvl) {
                 setMyDayIntensity(day, 0);
               } else {
                 setMyDayIntensity(day, lvl);
@@ -1331,7 +1641,7 @@
         const scaleFooter = document.createElement('div');
         scaleFooter.className = 'flex items-center justify-between mt-1 text-[10px] font-mono text-zinc-500';
         scaleFooter.innerHTML = `
-          <span>${isChecked ? `LVL ${intensity}/5` : '—'}</span>
+          <span>${isChecked ? `LVL ${intensity}/5` : (isDec31 ? '🎁 ФИНАЛ' : '—')}</span>
           <span>${isChecked ? `+${intensity} б.` : ''}</span>
         `;
 
@@ -1344,10 +1654,9 @@
         grid.appendChild(card);
       }
 
-      // Пустые ячейки 1–3 января 2027
       ['1 янв', '2 янв', '3 янв'].forEach((label) => {
         const tailEmpty = document.createElement('div');
-        tailEmpty.className = 'empty-slot rounded-xl border border-steel-800/60 p-3 min-h-[124px] flex flex-col justify-between opacity-50 select-none';
+        tailEmpty.className = 'empty-slot rounded-xl border border-steel-800/60 p-3 min-h-[132px] flex flex-col justify-between opacity-50 select-none';
         tailEmpty.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="font-mono text-xs text-zinc-600">${label}</span>
@@ -1359,7 +1668,6 @@
       });
     }
 
-    // Статистика открытого календаря
     function updateStats() {
       const targetUser = allUsers[viewingUserKey];
       if (!targetUser) return;
@@ -1384,12 +1692,12 @@
         }
       }
 
-      const percent = Math.round((totalPoints / maxPoints) * 100);
+      const diagnosis = getDiagnosisInfo(totalPoints);
       const avgIntensity = checkedDays > 0 ? (totalPoints / checkedDays).toFixed(1) : '0.0';
 
       document.getElementById('stat-total-points').textContent = totalPoints;
-      document.getElementById('stat-percent-badge').textContent = `${percent}%`;
-      document.getElementById('stat-progress-bar').style.width = `${percent}%`;
+      document.getElementById('stat-percent-badge').textContent = `${diagnosis.percent}%`;
+      document.getElementById('stat-progress-bar').style.width = `${diagnosis.percent}%`;
       document.getElementById('stat-days-count').textContent = checkedDays;
       document.getElementById('stat-streak').textContent = `${maxStreak} дн.`;
       document.getElementById('stat-avg-intensity').textContent = `${avgIntensity} / 5.0`;
@@ -1427,52 +1735,237 @@
         miniBarsContainer.appendChild(col);
       });
 
-      const rank = getRankInfo(percent);
-      document.getElementById('stat-rank-emoji').textContent = rank.emoji;
-      document.getElementById('stat-rank-title').textContent = rank.title;
-      document.getElementById('stat-rank-desc').textContent = rank.desc;
+      document.getElementById('stat-rank-emoji').textContent = diagnosis.emoji;
+      document.getElementById('stat-rank-title').textContent = diagnosis.title;
+      document.getElementById('stat-rank-desc').textContent = diagnosis.desc;
     }
 
-    function getRankInfo(percent) {
-      if (percent === 0) {
-        return { emoji: '🥒', title: 'Свежий огурчик', desc: 'Подозрительно бодр. Декабрь только начался.' };
+    // =========================================================================
+    // ГРАФИК 1: Сравнительный график всех участников цеха
+    // =========================================================================
+    function renderWorkshopComparisonChart() {
+      const container = document.getElementById('workshop-comparison-chart');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const usersData = Object.values(allUsers)
+        .map((u) => {
+          const points = calcUserPoints(u);
+          const days = calcUserCheckedDays(u);
+          const diag = getDiagnosisInfo(points);
+          return { user: u, points, days, diag };
+        })
+        .sort((a, b) => b.points - a.points);
+
+      if (usersData.length === 0) {
+        container.innerHTML = `<div class="text-xs text-zinc-500 py-6 text-center">Пока нет данных по участникам</div>`;
+        return;
       }
-      if (percent <= 20) {
-        return { emoji: '😶‍🌫️', title: 'Лёгкое помутнение', desc: 'Редкие аккуратные затупы. Полёт нормальный.' };
-      }
-      if (percent <= 45) {
-        return { emoji: '🔋', title: 'Уверенный втухатель', desc: 'Стабильный цеховой ритм декабрьского затупа.' };
-      }
-      if (percent <= 70) {
-        return { emoji: '🫠', title: 'Мастер вязкого ступора', desc: 'Взгляд в монитор обрёл философскую глубину.' };
-      }
-      if (percent <= 90) {
-        return { emoji: '🗿', title: 'Абсолютный монолит', desc: 'Втухание на автопилоте, гирлянды гипнотизируют.' };
-      }
-      return { emoji: '🏆', title: 'Легенда цеха (100%)', desc: 'Эталонный уровень! Перевтухал сам декабрь.' };
+
+      usersData.forEach((item, idx) => {
+        const isInspected = item.user.userKey === chartInspectedUserKey;
+        const barWidth = item.points > 0 ? Math.max(4, Math.round((item.points / 155) * 100)) : 0;
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = `w-full text-left p-2.5 rounded-xl border transition cursor-pointer ${
+          isInspected
+            ? 'bg-orange-500/12 border-orange-500/50'
+            : 'bg-steel-950/90 hover:bg-steel-800/70 border-steel-800'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono font-bold text-zinc-500">#${idx + 1}</span>
+              <span class="font-bold text-white truncate">${escapeHtml(item.user.name)}</span>
+              <span class="text-[11px] text-zinc-400 truncate hidden sm:inline">${item.diag.emoji} ${item.diag.title}</span>
+            </div>
+            <div class="font-mono font-bold text-orange-400 shrink-0 tabular-nums">
+              ${item.points} б. <span class="text-zinc-500 font-normal">(${item.days} дн.)</span>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-steel-800 rounded-full overflow-hidden p-0.5">
+            <div class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 transition-all duration-500" style="width: ${barWidth}%"></div>
+          </div>
+        `;
+
+        row.addEventListener('click', () => {
+          chartInspectedUserKey = item.user.userKey;
+          viewingUserKey = item.user.userKey;
+          refreshAllUI();
+        });
+
+        container.appendChild(row);
+      });
     }
 
-    // Общий рейтинг цеха внизу страницы
+    function renderIndividualChartSelector() {
+      const select = document.getElementById('chart-user-select');
+      if (!select) return;
+
+      const usersArr = Object.values(allUsers).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+      select.innerHTML = '';
+
+      usersArr.forEach((u) => {
+        const opt = document.createElement('option');
+        opt.value = u.userKey;
+        opt.textContent = `${u.name} (${calcUserPoints(u)} б.)`;
+        if (u.userKey === chartInspectedUserKey) {
+          opt.selected = true;
+        }
+        select.appendChild(opt);
+      });
+    }
+
+    // =========================================================================
+    // ГРАФИК 2: Индивидуальная кривая и столбцы по дням 1–31 декабря (SVG)
+    // =========================================================================
+    function renderIndividualDailyChart() {
+      const host = document.getElementById('individual-daily-chart');
+      const tooltip = document.getElementById('individual-chart-tooltip');
+      if (!host) return;
+
+      const user = allUsers[chartInspectedUserKey] || allUsers[viewingUserKey];
+      if (!user) {
+        host.innerHTML = '';
+        return;
+      }
+
+      const values = [];
+      for (let d = 1; d <= 31; d++) {
+        values.push(Number(user.days[String(d)]?.intensity) || 0);
+      }
+
+      const W = 620;
+      const H = 195;
+      const padL = 26;
+      const padR = 12;
+      const padT = 16;
+      const padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const stepX = plotW / 31;
+
+      const getX = (idx) => padL + idx * stepX + stepX / 2;
+      const getY = (val) => padT + plotH - (val / 5) * plotH;
+
+      let gridLines = '';
+      for (let lvl = 0; lvl <= 5; lvl++) {
+        const y = getY(lvl);
+        gridLines += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#27272a" stroke-width="1" stroke-dasharray="${lvl === 0 ? '0' : '3 3'}" />
+          <text x="${padL - 7}" y="${y + 3.5}" text-anchor="end" fill="#71717a" font-size="10" font-family="JetBrains Mono, monospace">${lvl}</text>
+        `;
+      }
+
+      let barsSvg = '';
+      let linePoints = [];
+      let areaPoints = [`${getX(0)},${getY(0)}`];
+      let dotsSvg = '';
+      let labelsSvg = '';
+
+      values.forEach((val, idx) => {
+        const dayNum = idx + 1;
+        const cx = getX(idx);
+        const cy = getY(val);
+        const barH = (val / 5) * plotH;
+        const barW = Math.max(6, stepX * 0.56);
+
+        linePoints.push(`${cx},${cy}`);
+        areaPoints.push(`${cx},${cy}`);
+
+        if (val > 0) {
+          barsSvg += `
+            <rect x="${cx - barW / 2}" y="${cy}" width="${barW}" height="${barH}" rx="2.5" fill="rgba(249, 115, 22, 0.28)" />
+          `;
+        }
+
+        dotsSvg += `
+          <circle
+            cx="${cx}"
+            cy="${cy}"
+            r="${val > 0 ? 3.8 : 2.2}"
+            fill="${val > 0 ? '#f97316' : '#3f3f46'}"
+            stroke="#09090b"
+            stroke-width="1.2"
+          />
+          <rect
+            data-day="${dayNum}"
+            data-val="${val}"
+            class="chart-hover-zone cursor-pointer"
+            x="${padL + idx * stepX}"
+            y="${padT}"
+            width="${stepX}"
+            height="${plotH + 14}"
+            fill="transparent"
+          />
+        `;
+
+        if (dayNum === 1 || dayNum % 5 === 0 || dayNum === 31) {
+          labelsSvg += `
+            <text x="${cx}" y="${H - 6}" text-anchor="middle" fill="#71717a" font-size="10" font-family="JetBrains Mono, monospace">${dayNum}</text>
+          `;
+        }
+      });
+
+      areaPoints.push(`${getX(30)},${getY(0)}`);
+
+      host.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible select-none">
+          <defs>
+            <linearGradient id="vtuhAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f97316" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#f97316" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${barsSvg}
+          <polygon points="${areaPoints.join(' ')}" fill="url(#vtuhAreaGrad)" />
+          <polyline
+            fill="none"
+            stroke="#fb923c"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            points="${linePoints.join(' ')}"
+          />
+          ${labelsSvg}
+          ${dotsSvg}
+        </svg>
+      `;
+
+      host.querySelectorAll('.chart-hover-zone').forEach((zone) => {
+        const showTip = () => {
+          const d = Number(zone.getAttribute('data-day'));
+          const v = Number(zone.getAttribute('data-val'));
+          const note = user.days[String(d)]?.note;
+          tooltip.textContent = `${d} дек: ${v}/5 (${INTENSITY_LABELS[v]})${note ? ' • ' + note : ''}`;
+          tooltip.classList.remove('hidden');
+        };
+        zone.addEventListener('mouseenter', showTip);
+        zone.addEventListener('click', showTip);
+      });
+
+      host.addEventListener('mouseleave', () => {
+        tooltip.classList.add('hidden');
+      });
+    }
+
     function renderLeaderboard() {
       const grid = document.getElementById('leaderboard-grid');
       grid.innerHTML = '';
 
       const ranked = Object.values(allUsers)
         .map((u) => {
-          let checked = 0;
-          let pts = 0;
-          for (let d = 1; d <= 31; d++) {
-            const val = Number(u.days[String(d)]?.intensity) || 0;
-            pts += val;
-            if (val > 0) checked++;
-          }
+          const pts = calcUserPoints(u);
+          const checked = calcUserCheckedDays(u);
           return { user: u, points: pts, checkedDays: checked };
         })
         .sort((a, b) => b.points - a.points);
 
       ranked.forEach((item, index) => {
-        const pct = Math.round((item.points / 155) * 100);
-        const rank = getRankInfo(pct);
+        const diag = getDiagnosisInfo(item.points);
         const isViewing = item.user.userKey === viewingUserKey;
 
         const card = document.createElement('button');
@@ -1490,17 +1983,18 @@
             }">#${index + 1}</span>
             <div class="min-w-0">
               <div class="font-bold text-sm text-white truncate">${escapeHtml(item.user.name)}</div>
-              <div class="text-[11px] text-zinc-400 truncate">${rank.emoji} ${rank.title} • ${item.checkedDays} дн.</div>
+              <div class="text-[11px] text-zinc-400 truncate">${diag.emoji} ${diag.title} • ${item.checkedDays} дн.</div>
             </div>
           </div>
           <div class="text-right shrink-0">
             <div class="font-mono text-sm font-black text-orange-400 tabular-nums">${item.points} б.</div>
-            <div class="font-mono text-[10px] text-zinc-500 tabular-nums">${pct}%</div>
+            <div class="font-mono text-[10px] text-zinc-500 tabular-nums">${diag.percent}%</div>
           </div>
         `;
 
         card.addEventListener('click', () => {
           viewingUserKey = item.user.userKey;
+          chartInspectedUserKey = item.user.userKey;
           refreshAllUI();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -1509,14 +2003,16 @@
       });
     }
 
-    // Модалка заметки к дню
+    // =========================================================================
+    // МОДАЛКА ЗАМЕТКИ И ВЫБОРА ГЛУБИНЫ ЗАТУПА
+    // =========================================================================
     function openNoteModal(day, isEditable) {
       activeModalDay = day;
       const targetUser = allUsers[viewingUserKey];
       if (!targetUser) return;
 
       const dayData = targetUser.days[String(day)] || { intensity: 0, note: '' };
-      modalSelectedIntensity = dayData.intensity;
+      modalSelectedIntensity = Number(dayData.intensity) || 0;
 
       const weekdayName = WEEKDAYS[getWeekdayIndex(day)];
       document.getElementById('modal-subtitle').textContent = `${day} декабря 2026 • ${weekdayName} (${targetUser.name})`;
@@ -1544,7 +2040,9 @@
 
     function renderModalIntensityButtons(isEditable) {
       const container = document.getElementById('modal-intensity-buttons');
+      const labelEl = document.getElementById('modal-intensity-label');
       container.innerHTML = '';
+      labelEl.textContent = `${modalSelectedIntensity} — ${INTENSITY_LABELS[modalSelectedIntensity]}`;
 
       for (let lvl = 0; lvl <= 5; lvl++) {
         const btn = document.createElement('button');
@@ -1556,7 +2054,7 @@
         } ${
           isSelected
             ? 'bg-orange-500 text-steel-950 border-orange-400 shadow-sm'
-            : 'bg-steel-950 text-zinc-400 border-steel-800'
+            : 'bg-steel-950 text-zinc-400 border-steel-800 hover:border-zinc-600'
         }`;
         btn.textContent = String(lvl);
         btn.title = INTENSITY_LABELS[lvl];
@@ -1570,28 +2068,375 @@
       }
     }
 
+    // =========================================================================
+    // НОВОГОДНИЙ ПОДАРОК (5 ИЛЛЮСТРАЦИЙ + АНИМАЦИЯ РАСПАКОВКИ + ФЕЙЕРВЕРК)
+    // =========================================================================
+    function getGiftSvgIllustration(tier) {
+      switch (tier) {
+        case 1:
+          // 1. ПАССАТИЖИ (индустриальные, с оранжевыми диэлектрическими ручками)
+          return `
+            <svg viewBox="0 0 220 220" class="w-full h-full">
+              <defs>
+                <linearGradient id="steelMetal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e4e4e7"/>
+                  <stop offset="50%" stop-color="#71717a"/>
+                  <stop offset="100%" stop-color="#3f3f46"/>
+                </linearGradient>
+                <linearGradient id="orangeGrip" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fb923c"/>
+                  <stop offset="100%" stop-color="#c2410c"/>
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-35 110 110)">
+                <!-- Губки пассатижей -->
+                <path d="M94 28 L104 28 L107 78 L91 78 Z" fill="url(#steelMetal)" stroke="#27272a" stroke-width="2"/>
+                <path d="M116 28 L126 28 L129 78 L113 78 Z" fill="url(#steelMetal)" stroke="#27272a" stroke-width="2"/>
+                <!-- Зубцы захвата -->
+                <line x1="105" y1="36" x2="115" y2="36" stroke="#18181b" stroke-width="2.5"/>
+                <line x1="105" y1="43" x2="115" y2="43" stroke="#18181b" stroke-width="2.5"/>
+                <line x1="105" y1="50" x2="115" y2="50" stroke="#18181b" stroke-width="2.5"/>
+                <!-- Шарнирный узел -->
+                <circle cx="110" cy="86" r="18" fill="url(#steelMetal)" stroke="#18181b" stroke-width="2.5"/>
+                <circle cx="110" cy="86" r="6" fill="#27272a" stroke="#a1a1aa" stroke-width="1.5"/>
+                <!-- Оранжевые рукоятки -->
+                <path d="M96 100 C82 132, 74 166, 80 194 C82 201, 93 200, 95 192 C98 166, 102 132, 107 102 Z" fill="url(#orangeGrip)" stroke="#7c2d12" stroke-width="2.5"/>
+                <path d="M124 100 C138 132, 146 166, 140 194 C138 201, 127 200, 125 192 C122 166, 118 132, 113 102 Z" fill="url(#orangeGrip)" stroke="#7c2d12" stroke-width="2.5"/>
+                <!-- Упоры на ручках -->
+                <path d="M88 112 L104 114" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+                <path d="M132 112 L116 114" stroke="#fed7aa" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </svg>
+          `;
+
+        case 2:
+          // 2. МЫШЕЛОВКА (деревянная дощечка + стальная пружинная рамка)
+          return `
+            <svg viewBox="0 0 220 220" class="w-full h-full">
+              <defs>
+                <linearGradient id="woodBase" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="50%" stop-color="#92400e"/>
+                  <stop offset="100%" stop-color="#451a03"/>
+                </linearGradient>
+              </defs>
+              <!-- Основание мышеловки -->
+              <polygon points="36,132 146,84 192,118 82,168" fill="url(#woodBase)" stroke="#fbbf24" stroke-width="2"/>
+              <polygon points="36,132 82,168 82,182 36,146" fill="#78350f"/>
+              <polygon points="82,168 192,118 192,132 82,182" fill="#451a03"/>
+              <!-- Приманка (кусочек сыра) -->
+              <polygon points="68,128 92,118 96,134 74,142" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+              <circle cx="82" cy="130" r="2.2" fill="#a16207"/>
+              <circle cx="89" cy="126" r="1.6" fill="#a16207"/>
+              <!-- Пружинный механизм -->
+              <circle cx="122" cy="124" r="9" fill="none" stroke="#d4d4d8" stroke-width="4"/>
+              <circle cx="132" cy="119" r="9" fill="none" stroke="#a1a1aa" stroke-width="4"/>
+              <!-- Взведённая дуга-ударник -->
+              <path d="M118 118 L148 64 L182 88 L144 126" fill="none" stroke="#e4e4e7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Фиксирующий стержень -->
+              <line x1="88" y1="126" x2="152" y2="66" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          `;
+
+        case 3:
+          // 3. МЕШОК ЦЕМЕНТА М500
+          return `
+            <svg viewBox="0 0 220 220" class="w-full h-full">
+              <defs>
+                <linearGradient id="cementBag" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#a8a29e"/>
+                  <stop offset="55%" stop-color="#78716c"/>
+                  <stop offset="100%" stop-color="#44403c"/>
+                </linearGradient>
+              </defs>
+              <!-- Ушки мешка -->
+              <polygon points="48,36 74,46 58,64 42,50" fill="#57534e" stroke="#292524" stroke-width="2"/>
+              <polygon points="172,36 146,46 162,64 178,50" fill="#57534e" stroke="#292524" stroke-width="2"/>
+              <polygon points="44,186 68,174 58,158 38,170" fill="#44403c" stroke="#292524" stroke-width="2"/>
+              <polygon points="176,186 152,174 162,158 182,170" fill="#44403c" stroke="#292524" stroke-width="2"/>
+              <!-- Тело мешка -->
+              <path d="M56 46 Q110 54 164 46 Q176 110 164 176 Q110 168 56 176 Q44 110 56 46 Z" fill="url(#cementBag)" stroke="#292524" stroke-width="3"/>
+              <!-- Оранжевая промышленная полоса -->
+              <path d="M51 86 Q110 92 169 86 L169 138 Q110 144 51 138 Z" fill="#ea580c"/>
+              <!-- Надписи на мешке -->
+              <text x="110" y="110" text-anchor="middle" fill="#09090b" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="1">ЦЕМЕНТ</text>
+              <text x="110" y="130" text-anchor="middle" fill="#fef3c7" font-family="JetBrains Mono, monospace" font-weight="800" font-size="15">М500 • 50 КГ</text>
+              <text x="110" y="72" text-anchor="middle" fill="#292524" font-family="JetBrains Mono, monospace" font-weight="800" font-size="10">ДЛЯ ТЯЖЁЛОГО ВТУХА</text>
+            </svg>
+          `;
+
+        case 4:
+          // 4. ВЕРЁВКА С ПЕТЛЁЙ ВНИЗУ (УДАВКА)
+          return `
+            <svg viewBox="0 0 220 220" class="w-full h-full">
+              <defs>
+                <linearGradient id="hempRope" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#d6b37c"/>
+                  <stop offset="50%" stop-color="#a17a43"/>
+                  <stop offset="100%" stop-color="#6b4c23"/>
+                </linearGradient>
+              </defs>
+              <!-- Верхний подвес верёвки -->
+              <line x1="110" y1="12" x2="110" y2="74" stroke="url(#hempRope)" stroke-width="11" stroke-linecap="round"/>
+              <!-- Витки текстуры на вертикальной части -->
+              <line x1="104" y1="24" x2="116" y2="30" stroke="#452c10" stroke-width="2"/>
+              <line x1="104" y1="38" x2="116" y2="44" stroke="#452c10" stroke-width="2"/>
+              <line x1="104" y1="52" x2="116" y2="58" stroke="#452c10" stroke-width="2"/>
+              <!-- Нижняя большая петля -->
+              <path d="M110 112 C68 112, 66 196, 110 196 C154 196, 152 112, 110 112 Z" fill="none" stroke="url(#hempRope)" stroke-width="11"/>
+              <!-- Характерный многовитковый узел над петлёй -->
+              <rect x="97" y="68" width="26" height="10" rx="5" fill="#c29b61" stroke="#452c10" stroke-width="2"/>
+              <rect x="96" y="78" width="28" height="10" rx="5" fill="#b3884c" stroke="#452c10" stroke-width="2"/>
+              <rect x="96" y="88" width="28" height="10" rx="5" fill="#c29b61" stroke="#452c10" stroke-width="2"/>
+              <rect x="97" y="98" width="26" height="10" rx="5" fill="#9e743b" stroke="#452c10" stroke-width="2"/>
+              <rect x="98" y="108" width="24" height="9" rx="4.5" fill="#b3884c" stroke="#452c10" stroke-width="2"/>
+            </svg>
+          `;
+
+        case 5:
+        default:
+          // 5. ДВЕ КРАСНЫЕ РОЗЫ (строго 2 бутона, перевязанные лентой)
+          return `
+            <svg viewBox="0 0 220 220" class="w-full h-full">
+              <defs>
+                <radialGradient id="crimsonRose" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f87171"/>
+                  <stop offset="45%" stop-color="#dc2626"/>
+                  <stop offset="100%" stop-color="#7f1d1d"/>
+                </radialGradient>
+              </defs>
+              <!-- Стебли двух роз -->
+              <path d="M84 82 Q96 140 116 198" fill="none" stroke="#15803d" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M138 74 Q122 138 102 198" fill="none" stroke="#166534" stroke-width="5.5" stroke-linecap="round"/>
+              <!-- Шипы -->
+              <polygon points="90,115 81,113 91,122" fill="#15803d"/>
+              <polygon points="129,112 138,110 128,119" fill="#166534"/>
+              <!-- Листья -->
+              <path d="M93 130 C68 122, 58 136, 76 146 C86 150, 92 140, 93 130 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+              <path d="M126 126 C152 118, 162 132, 144 142 C134 146, 128 136, 126 126 Z" fill="#15803d" stroke="#14532d" stroke-width="1.5"/>
+              <!-- Траурно-праздничная лента на перекрестии -->
+              <path d="M96 164 L122 164 L118 174 L100 174 Z" fill="#09090b" stroke="#f97316" stroke-width="1.5"/>
+              <path d="M104 174 L92 194" stroke="#09090b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M114 174 L126 194" stroke="#09090b" stroke-width="4" stroke-linecap="round"/>
+              <!-- Бутон 1 (Левая красная роза) -->
+              <g transform="translate(82, 68) rotate(-14)">
+                <path d="M-22 4 C-26 -18, 26 -18, 22 4 C20 22, -20 22, -22 4 Z" fill="url(#crimsonRose)" stroke="#450a0a" stroke-width="2"/>
+                <path d="M-15 -2 C-12 -16, 12 -16, 15 -2 C10 10, -10 10, -15 -2 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+                <path d="M-7 -4 C-4 -11, 6 -11, 7 -4 C4 2, -4 2, -7 -4 Z" fill="#991b1b"/>
+                <!-- Чашелистики -->
+                <path d="M-14 18 L0 26 L14 18 L0 21 Z" fill="#15803d"/>
+              </g>
+              <!-- Бутон 2 (Правая красная роза) -->
+              <g transform="translate(138, 60) rotate(14)">
+                <path d="M-22 4 C-26 -18, 26 -18, 22 4 C20 22, -20 22, -22 4 Z" fill="url(#crimsonRose)" stroke="#450a0a" stroke-width="2"/>
+                <path d="M-15 -2 C-12 -16, 12 -16, 15 -2 C10 10, -10 10, -15 -2 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+                <path d="M-7 -4 C-4 -11, 6 -11, 7 -4 C4 2, -4 2, -7 -4 Z" fill="#991b1b"/>
+                <path d="M-14 18 L0 26 L14 18 L0 21 Z" fill="#166534"/>
+              </g>
+            </svg>
+          `;
+      }
+    }
+
+    // Движок фейерверков на Canvas для модального окна подарка
+    let fwAnimId = null;
+    let fwParticles = [];
+
+    function triggerFireworksBurst() {
+      const canvas = document.getElementById('fireworks-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+
+      const palette = ['#f97316', '#fbbf24', '#ef4444', '#fb7185', '#34d399', '#ffffff'];
+      const bursts = 5;
+
+      for (let b = 0; b < bursts; b++) {
+        const bx = canvas.width * (0.2 + Math.random() * 0.6);
+        const by = canvas.height * (0.18 + Math.random() * 0.42);
+        const color = palette[b % palette.length];
+        const count = 46;
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 2.2 + Math.random() * 5.2;
+          fwParticles.push({
+            x: bx,
+            y: by,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.012,
+            color,
+            size: 2 + Math.random() * 2.5
+          });
+        }
+      }
+
+      if (!fwAnimId) {
+        const loop = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = fwParticles.length - 1; i >= 0; i--) {
+            const p = fwParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.07; // гравитация
+            p.vx *= 0.985;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              fwParticles.splice(i, 1);
+            } else {
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+
+          if (fwParticles.length > 0) {
+            fwAnimId = requestAnimationFrame(loop);
+          } else {
+            fwAnimId = null;
+          }
+        };
+        fwAnimId = requestAnimationFrame(loop);
+      }
+    }
+
+    function stopFireworks() {
+      if (fwAnimId) {
+        cancelAnimationFrame(fwAnimId);
+        fwAnimId = null;
+      }
+      fwParticles = [];
+      const canvas = document.getElementById('fireworks-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function showGiftPrizeForTier(tier, ownerName) {
+      const gift = GIFTS_CATALOG[tier] || GIFTS_CATALOG[1];
+      document.getElementById('gift-illustration-container').innerHTML = getGiftSvgIllustration(gift.tier);
+      document.getElementById('gift-tier-badge').textContent = `Уровень диагноза ${gift.tier} из 5 • ${ownerName}`;
+      document.getElementById('gift-prize-name').textContent = gift.name;
+      document.getElementById('gift-prize-desc').textContent = gift.desc;
+
+      // Подсветка активной кнопки предпросмотра 1..5
+      document.querySelectorAll('.gift-tier-preview-btn').forEach((btn) => {
+        const btnTier = Number(btn.getAttribute('data-tier'));
+        if (btnTier === gift.tier) {
+          btn.className = 'gift-tier-preview-btn py-1.5 px-1 rounded-lg font-mono text-[10px] font-bold bg-orange-500 text-steel-950 border border-orange-400 transition cursor-pointer truncate';
+        } else {
+          btn.className = 'gift-tier-preview-btn py-1.5 px-1 rounded-lg font-mono text-[10px] font-medium bg-steel-950 hover:bg-steel-800 text-zinc-400 border border-steel-800 transition cursor-pointer truncate';
+        }
+      });
+    }
+
+    function unboxGiftAnimation(tier, ownerName) {
+      const boxStage = document.getElementById('gift-box-stage');
+      const revealedStage = document.getElementById('gift-revealed-stage');
+      const lid = document.getElementById('gift-box-lid');
+      const wrapper = document.getElementById('gift-box-wrapper');
+
+      wrapper.classList.remove('animate-gift-shake');
+      lid.classList.add('animate-lid-pop');
+      triggerFireworksBurst();
+
+      setTimeout(() => {
+        boxStage.classList.add('hidden');
+        revealedStage.classList.remove('hidden');
+        revealedStage.classList.add('flex');
+        showGiftPrizeForTier(tier, ownerName);
+        triggerFireworksBurst();
+      }, 520);
+    }
+
+    function openGiftModal() {
+      const targetUser = allUsers[viewingUserKey];
+      if (!targetUser) return;
+
+      const points = calcUserPoints(targetUser);
+      const diagnosis = getDiagnosisInfo(points);
+
+      document.getElementById('gift-owner-title').textContent = `Новогодний подарок: ${targetUser.name}`;
+      document.getElementById('gift-diagnosis-summary').textContent = `Диагноз месяца: ${diagnosis.emoji} ${diagnosis.title} (${points} / 155 баллов)`;
+
+      // Сбрасываем состояние коробки в закрытое перед распаковкой
+      const boxStage = document.getElementById('gift-box-stage');
+      const revealedStage = document.getElementById('gift-revealed-stage');
+      const lid = document.getElementById('gift-box-lid');
+      const wrapper = document.getElementById('gift-box-wrapper');
+
+      boxStage.classList.remove('hidden');
+      revealedStage.classList.add('hidden');
+      revealedStage.classList.remove('flex');
+      lid.classList.remove('animate-lid-pop');
+      wrapper.classList.add('animate-gift-shake');
+
+      // Кнопки предпросмотра всех 5 подарков
+      const previewContainer = document.getElementById('gift-preview-tiers');
+      previewContainer.innerHTML = '';
+      for (let t = 1; t <= 5; t++) {
+        const g = GIFTS_CATALOG[t];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-tier', String(t));
+        btn.className = 'gift-tier-preview-btn py-1.5 px-1 rounded-lg font-mono text-[10px] font-medium bg-steel-950 hover:bg-steel-800 text-zinc-400 border border-steel-800 transition cursor-pointer truncate';
+        btn.textContent = g.shortLabel;
+        btn.title = `Проверить подарок уровня ${t}: ${g.name}`;
+        btn.addEventListener('click', () => {
+          boxStage.classList.add('hidden');
+          revealedStage.classList.remove('hidden');
+          revealedStage.classList.add('flex');
+          // Перезапуск анимации появления
+          revealedStage.classList.remove('animate-prize-reveal');
+          void revealedStage.offsetWidth;
+          revealedStage.classList.add('animate-prize-reveal');
+          showGiftPrizeForTier(t, targetUser.name);
+          triggerFireworksBurst();
+        });
+        previewContainer.appendChild(btn);
+      }
+
+      const startUnbox = () => unboxGiftAnimation(diagnosis.tier, targetUser.name);
+      document.getElementById('btn-unbox-now').onclick = startUnbox;
+      boxStage.onclick = startUnbox;
+
+      const modal = document.getElementById('gift-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGiftModal() {
+      stopFireworks();
+      const modal = document.getElementById('gift-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     // Копирование текстовой сводки
     function copyReportToClipboard() {
       const targetUser = allUsers[viewingUserKey];
       if (!targetUser) return;
 
-      let totalPoints = 0;
-      let checkedDays = 0;
-      for (let d = 1; d <= 31; d++) {
-        const val = Number(targetUser.days[String(d)]?.intensity) || 0;
-        totalPoints += val;
-        if (val > 0) checkedDays++;
-      }
-
-      const percent = Math.round((totalPoints / 155) * 100);
-      const rank = getRankInfo(percent);
+      const totalPoints = calcUserPoints(targetUser);
+      const checkedDays = calcUserCheckedDays(targetUser);
+      const diag = getDiagnosisInfo(totalPoints);
+      const gift = GIFTS_CATALOG[diag.tier];
 
       const reportText = [
         `⚙️ ВТУХОМЕТР — Декабрь 2026`,
         `Участник: ${targetUser.name}`,
-        `Диагноз: ${rank.emoji} ${rank.title}`,
+        `Диагноз: ${diag.emoji} ${diag.title}`,
         `• Отмечено дней: ${checkedDays} из 31`,
-        `• Общий индекс: ${totalPoints} / 155 баллов (${percent}%)`
+        `• Общий индекс: ${totalPoints} / 155 баллов (${diag.percent}%)`,
+        `• Новогодний подарок: ${gift.name}`
       ].join('\n');
 
       const textarea = document.createElement('textarea');
@@ -1630,7 +2475,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Каскадный фолбэк для картинки логотипа (1796144090374.jpg -> logo.jpg -> текстовый логотип)
     function setupLogoFallbacks() {
       const authImg = document.getElementById('brand-logo-img');
       const authFallback = document.getElementById('brand-logo-fallback');
@@ -1661,12 +2505,10 @@
       });
     }
 
-    // Инициализация приложения при загрузке страницы
     document.addEventListener('DOMContentLoaded', async () => {
       setupLogoFallbacks();
       loadCachedUsers();
 
-      // Подставляем последние сохранённые имя и пароль в форму входа
       try {
         const lastCreds = JSON.parse(localStorage.getItem(LAST_CREDS_STORAGE_KEY) || 'null');
         if (lastCreds) {
@@ -1676,7 +2518,6 @@
         }
       } catch (e) {}
 
-      // Обработчики формы входа
       document.getElementById('input-password').addEventListener('input', (e) => {
         hideAuthError();
         updatePasswordSlots(e.target.value);
@@ -1684,9 +2525,9 @@
       document.getElementById('input-username').addEventListener('input', hideAuthError);
       document.getElementById('auth-form').addEventListener('submit', handleLoginSubmit);
 
-      // Кнопки шапки
       document.getElementById('btn-logout').addEventListener('click', logoutUser);
       document.getElementById('btn-copy-report').addEventListener('click', copyReportToClipboard);
+      document.getElementById('btn-open-gift-header').addEventListener('click', openGiftModal);
       document.getElementById('btn-refresh-sync').addEventListener('click', async () => {
         const icon = document.getElementById('refresh-icon');
         icon.classList.add('animate-spin');
@@ -1698,12 +2539,20 @@
       const backToMe = () => {
         if (!currentSession) return;
         viewingUserKey = currentSession.userKey;
+        chartInspectedUserKey = currentSession.userKey;
         refreshAllUI();
       };
       document.getElementById('btn-my-calendar').addEventListener('click', backToMe);
       document.getElementById('btn-banner-back').addEventListener('click', backToMe);
 
-      // Модалка заметки
+      // Селектор участника на индивидуальном графике
+      document.getElementById('chart-user-select').addEventListener('change', (e) => {
+        chartInspectedUserKey = e.target.value;
+        renderWorkshopComparisonChart();
+        renderIndividualDailyChart();
+      });
+
+      // Модалка заметки и глубины затупа
       document.getElementById('modal-close').addEventListener('click', closeNoteModal);
       document.getElementById('note-modal').addEventListener('click', (e) => {
         if (e.target.id === 'note-modal') closeNoteModal();
@@ -1716,11 +2565,13 @@
           const input = document.getElementById('modal-note-input');
           input.value = tagBtn.textContent;
           if (modalSelectedIntensity === 0) {
-            modalSelectedIntensity = 3;
+            modalSelectedIntensity = 1;
             renderModalIntensityButtons(true);
           }
         });
       });
+
+      // Надёжное сохранение описания дня и выбранной глубины затупа (1..5)
       document.getElementById('modal-save').addEventListener('click', async () => {
         if (activeModalDay !== null && currentSession && viewingUserKey === currentSession.userKey) {
           let me = allUsers[currentSession.userKey];
@@ -1733,26 +2584,51 @@
               updatedAt: Date.now()
             };
           }
+          const dayToSave = activeModalDay;
           const noteText = document.getElementById('modal-note-input').value.trim();
-          const key = String(activeModalDay);
+          const key = String(dayToSave);
+          if (!me.days[key]) {
+            me.days[key] = { intensity: 0, lastIntensity: 1, note: '' };
+          }
           me.days[key].note = noteText;
+
+          // Если ввели текст, но оставили глубину 0 — ставим 1, иначе сохраняем ровно выбранную глубину (0..5)
           const finalIntensity = (noteText.length > 0 && modalSelectedIntensity === 0) ? 1 : modalSelectedIntensity;
+          me.days[key].intensity = finalIntensity;
+          if (finalIntensity > 0) {
+            me.days[key].lastIntensity = finalIntensity;
+          }
+
           closeNoteModal();
-          await setMyDayIntensity(activeModalDay, finalIntensity);
-          showToast(`Запись на ${activeModalDay} декабря сохранена`);
+          refreshAllUI();
+          const ok = await saveUserToFirebase(me);
+          if (ok) {
+            showToast(`Описание на ${dayToSave} декабря сохранено!`);
+          }
         }
       });
 
+      // Модалка новогоднего подарка
+      document.getElementById('gift-modal-close').addEventListener('click', closeGiftModal);
+      document.getElementById('gift-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'gift-modal') closeGiftModal();
+      });
+      document.getElementById('btn-replay-fireworks').addEventListener('click', triggerFireworksBurst);
+
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeNoteModal();
+        if (e.key === 'Escape') {
+          closeNoteModal();
+          closeGiftModal();
+        }
       });
 
-      // Проверяем постоянную сессию в localStorage: если юзер уже входил, открываем календарь сразу!
+      // Восстановление постоянной сессии из localStorage
       try {
         const savedSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || 'null');
         if (savedSession && savedSession.userKey && savedSession.name && savedSession.pass) {
           currentSession = savedSession;
           viewingUserKey = savedSession.userKey;
+          chartInspectedUserKey = savedSession.userKey;
           if (!allUsers[savedSession.userKey]) {
             allUsers[savedSession.userKey] = {
               userKey: savedSession.userKey,
@@ -1766,7 +2642,6 @@
         }
       } catch (e) {}
 
-      // Первичная синхронизация с твоей Firebase Realtime Database
       await fetchAllUsersFromFirebase(false);
     });
   </script>
