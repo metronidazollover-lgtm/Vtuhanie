@@ -95,18 +95,52 @@
     }
 
     .calendar-scroll::-webkit-scrollbar,
-    .neighbors-scroll::-webkit-scrollbar {
+    .neighbors-scroll::-webkit-scrollbar,
+    .chat-scroll::-webkit-scrollbar {
       height: 6px;
+      width: 6px;
     }
     .calendar-scroll::-webkit-scrollbar-track,
-    .neighbors-scroll::-webkit-scrollbar-track {
+    .neighbors-scroll::-webkit-scrollbar-track,
+    .chat-scroll::-webkit-scrollbar-track {
       background: #121215;
       border-radius: 999px;
     }
     .calendar-scroll::-webkit-scrollbar-thumb,
-    .neighbors-scroll::-webkit-scrollbar-thumb {
+    .neighbors-scroll::-webkit-scrollbar-thumb,
+    .chat-scroll::-webkit-scrollbar-thumb {
       background: #2e2e38;
       border-radius: 999px;
+    }
+
+    /* Пульсация ячейки календаря при одобренном совместном втухании */
+    @keyframes jointDayPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.75), 0 0 22px rgba(251, 191, 36, 0.45);
+        border-color: #fbbf24;
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(249, 115, 22, 0.18), 0 0 34px rgba(249, 115, 22, 0.85);
+        border-color: #f97316;
+        transform: scale(1.018);
+      }
+    }
+
+    .joint-pulse-active {
+      animation: jointDayPulse 1.35s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    /* Моргание надписи «Кто мы то?» по центру экрана (10 сек) */
+    @keyframes ktoMyToBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      45% { opacity: 0.08; transform: scale(0.96); }
+      55% { opacity: 0.08; transform: scale(0.96); }
+    }
+
+    .animate-kto-my-to {
+      animation: ktoMyToBlink 0.65s ease-in-out infinite;
     }
 
     /* Анимации распаковки новогоднего подарка */
@@ -189,15 +223,18 @@
 
         <form id="auth-form" class="space-y-4" novalidate>
           <div>
-            <label for="input-username" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
-              Имя (позывной)
-            </label>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-username" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                Имя (позывной)
+              </label>
+              <span id="username-counter" class="font-mono text-xs font-bold text-zinc-500 tabular-nums">0 / 60</span>
+            </div>
             <input
               id="input-username"
               type="text"
-              maxlength="20"
+              maxlength="60"
               autocomplete="username"
-              placeholder="Например: Михалыч, Токарь, Урса"
+              placeholder="Например: Михалыч, Главный Токарь Цеха, Урса"
               class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 px-4 py-3 text-sm sm:text-base text-white placeholder-zinc-600 outline-none transition"
             />
           </div>
@@ -305,6 +342,29 @@
 
         <!-- Кнопки управления -->
         <div class="flex flex-wrap items-center gap-2">
+          <!-- Кнопка «Предложить втухнуть» -->
+          <button
+            id="btn-propose-vtuh-header"
+            type="button"
+            class="btn-press inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/45 transition shadow-md shadow-orange-500/10 cursor-pointer"
+          >
+            <span class="text-base leading-none">🤝</span>
+            <span>Предложить втухнуть</span>
+          </button>
+
+          <!-- Кнопка открытия выезжающего чата со счётчиком новых сообщений -->
+          <button
+            id="btn-open-chat-header"
+            type="button"
+            class="btn-press relative inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-steel-800 hover:bg-steel-700 text-zinc-100 border border-steel-700 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Чат цеха</span>
+            <span id="chat-header-unread-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-orange-500 text-steel-950 font-mono text-[11px] font-black items-center justify-center tabular-nums">0</span>
+          </button>
+
           <!-- Кнопка новогоднего подарка по итогам декабря -->
           <button
             id="btn-open-gift-header"
@@ -324,6 +384,16 @@
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
             </svg>
             <span>Мой календарь</span>
+          </button>
+
+          <button
+            id="btn-open-profile"
+            type="button"
+            title="Изменить имя и аватарку"
+            class="btn-press inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-steel-850 hover:bg-steel-800 text-zinc-200 border border-steel-700 transition cursor-pointer"
+          >
+            <span id="btn-profile-mini-avatar" class="w-5 h-5 rounded-full bg-steel-700 border border-orange-500/40 flex items-center justify-center overflow-hidden text-[10px] font-mono font-bold text-orange-300 shrink-0">Я</span>
+            <span class="hidden sm:inline">Профиль</span>
           </button>
 
           <button
@@ -485,6 +555,24 @@
       </div>
     </div>
 
+    <!-- Баннер выбора даты в своём календаре для «Предложить втухнуть» -->
+    <div id="invite-pick-banner" class="hidden mb-3 rounded-2xl bg-gradient-to-r from-orange-500/20 via-amber-500/15 to-orange-500/20 border-2 border-orange-500 px-4 py-3.5 shadow-lg shadow-orange-500/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <span class="text-2xl leading-none animate-bounce">🤝</span>
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-white">
+            Шаг 2: Кликни на нужную дату (1–31 декабря) в своём календаре!
+          </div>
+          <div class="text-xs text-orange-200 mt-0.5">
+            Предложение втухнуть улетит в чат для: <strong id="invite-pick-targets" class="text-amber-300">—</strong>
+          </div>
+        </div>
+      </div>
+      <button id="btn-cancel-invite-pick" type="button" class="btn-press self-start sm:self-auto px-3.5 py-2 rounded-xl bg-steel-900 hover:bg-steel-800 text-zinc-200 border border-steel-700 font-bold text-xs transition cursor-pointer shrink-0">
+        Отмена
+      </button>
+    </div>
+
     <!-- КАЛЕНДАРНАЯ СЕТКА ДЕКАБРЯ 2026 -->
     <main class="bg-steel-900/85 border border-steel-800 rounded-2xl p-2.5 sm:p-4 shadow-2xl">
       <div class="calendar-scroll overflow-x-auto pb-1">
@@ -609,18 +697,23 @@
   <!-- ===================================================================== -->
   <!-- МОДАЛЬНОЕ ОКНО ЗАМЕТКИ И ГЛУБИНЫ ЗАТУПА К ДНЮ                         -->
   <!-- ===================================================================== -->
-  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-steel-900 border border-steel-700 rounded-2xl max-w-md w-full p-5 shadow-2xl" role="dialog" aria-modal="true">
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-steel-900 border border-steel-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto" role="dialog" aria-modal="true">
       <div class="flex items-center justify-between pb-3 border-b border-steel-800">
-        <div>
+        <div class="min-w-0 pr-2">
           <h3 id="modal-title" class="text-lg font-bold text-white">Запись в бортжурнал</h3>
-          <p id="modal-subtitle" class="text-xs text-orange-400 font-mono mt-0.5">1 декабря • Втухторник</p>
+          <p id="modal-subtitle" class="text-xs text-orange-400 font-mono mt-0.5 truncate">1 декабря • Втухторник</p>
         </div>
-        <button id="modal-close" type="button" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-steel-800 transition cursor-pointer">
+        <button id="modal-close" type="button" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-steel-800 transition cursor-pointer shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
         </button>
+      </div>
+
+      <div id="modal-joint-badge" class="hidden mt-3 rounded-xl bg-orange-500/15 border border-orange-500/40 px-3 py-2 text-xs text-orange-200 flex items-center gap-2">
+        <span class="text-base leading-none">🤝</span>
+        <span id="modal-joint-badge-text">Совместный втух</span>
       </div>
 
       <div class="mt-4 space-y-4">
@@ -644,8 +737,11 @@
         </div>
 
         <div>
-          <label for="modal-note-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Описание дня (каким втухом был наполнен)</label>
-          <textarea id="modal-note-input" rows="3" maxlength="220" placeholder="Опиши, как именно и во что ты сегодня втухал..." class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 text-sm text-zinc-100 placeholder-zinc-600 p-3 outline-none transition resize-none"></textarea>
+          <div class="flex items-center justify-between mb-1.5">
+            <label id="modal-note-label" for="modal-note-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Описание дня (каким втухом был наполнен)</label>
+            <span id="modal-note-counter" class="font-mono text-[11px] text-zinc-500 tabular-nums">0 / 1100</span>
+          </div>
+          <textarea id="modal-note-input" rows="7" maxlength="1100" placeholder="Опиши подробно, как именно и во что ты сегодня втухал..." class="chat-scroll w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 text-sm leading-relaxed text-zinc-100 placeholder-zinc-600 p-3.5 outline-none transition resize-y min-h-[150px] max-h-[360px]"></textarea>
         </div>
       </div>
 
@@ -655,6 +751,12 @@
         </button>
         <button id="modal-save" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 hover:bg-orange-400 text-steel-950 transition cursor-pointer">
           Сохранить
+        </button>
+      </div>
+
+      <div id="modal-readonly-footer" class="hidden mt-5 flex items-center justify-end">
+        <button id="modal-readonly-close-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-steel-800 hover:bg-steel-700 text-zinc-200 border border-steel-700 transition cursor-pointer">
+          Закрыть
         </button>
       </div>
     </div>
@@ -759,6 +861,265 @@
     </div>
   </div>
 
+  <!-- Боковой ярлык открытия общего чата со счётчиком непрочитанных -->
+  <button
+    id="btn-floating-chat-tab"
+    type="button"
+    title="Открыть общий чат цеха"
+    class="hidden fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-steel-900/95 hover:bg-steel-800 border-y border-l border-orange-500/50 rounded-l-2xl px-2.5 py-3.5 shadow-[0_8px_30px_rgba(0,0,0,0.65)] flex flex-col items-center gap-2 transition cursor-pointer group"
+  >
+    <div class="relative">
+      <svg class="w-5 h-5 text-orange-400 group-hover:scale-110 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span id="chat-floating-unread-badge" class="hidden -top-2 -right-2 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-orange-500 text-steel-950 font-mono text-[10px] font-black items-center justify-center tabular-nums shadow">0</span>
+    </div>
+    <span class="text-[10px] font-mono font-extrabold uppercase tracking-widest text-zinc-300 [writing-mode:vertical-rl] rotate-180">
+      Чат цеха
+    </span>
+  </button>
+
+  <!-- ВЫЕЗЖАЮЩАЯ БОКОВАЯ ПАНЕЛЬ ОБЩЕГО ЧАТА ВСЕХ ВТУХАЮЩИХ -->
+  <div id="chat-drawer-backdrop" class="fixed inset-0 z-40 bg-black/55 backdrop-blur-[2px] hidden transition-opacity"></div>
+  <aside
+    id="chat-drawer"
+    aria-label="Общий чат цеха"
+    class="fixed inset-y-0 right-0 z-50 w-full sm:w-[440px] md:w-[470px] bg-steel-900 border-l border-steel-700 shadow-[-16px_0_50px_rgba(0,0,0,0.75)] flex flex-col translate-x-full transition-transform duration-300 ease-out"
+  >
+    <!-- Шапка чата + плашки всех участников для адресации -->
+    <div class="p-3.5 sm:p-4 border-b border-steel-800 bg-steel-950/80 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
+          <h2 class="text-base font-extrabold text-white truncate">Общий диалог цеха</h2>
+          <span id="chat-total-count" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-steel-900 border border-steel-800 text-zinc-400 tabular-nums">0</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-propose-vtuh-chat"
+            type="button"
+            title="Предложить втухнуть выбранным участникам"
+            class="btn-press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/45 text-orange-300 text-xs font-bold transition cursor-pointer"
+          >
+            <span>🤝</span>
+            <span>Предложить втухнуть</span>
+          </button>
+
+          <button
+            id="btn-open-profile-chat"
+            type="button"
+            title="Настроить свою аватарку и имя"
+            class="btn-press p-1.5 rounded-xl bg-steel-900 hover:bg-steel-800 border border-steel-700 text-zinc-300 hover:text-white transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </button>
+
+          <button
+            id="btn-close-chat"
+            type="button"
+            title="Свернуть чат"
+            class="p-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-steel-800 transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Плашки всех участников наверху в шапке чата -->
+      <div class="mt-3 pt-2.5 border-t border-steel-800/80">
+        <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5">
+          <span>Кликни на плашку участника, чтобы адресовать текст:</span>
+        </div>
+        <div id="chat-users-chips" class="chat-scroll flex items-center gap-1.5 overflow-x-auto pb-1">
+          <!-- Генерируется через JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Лента сообщений -->
+    <div id="chat-messages-list" class="chat-scroll flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-3 bg-steel-950/40">
+      <div class="text-xs text-zinc-500 text-center py-8">Загрузка сообщений цеха...</div>
+    </div>
+
+    <!-- Панель ввода сообщения + плашка выбранного адресата -->
+    <div class="p-3 sm:p-3.5 border-t border-steel-800 bg-steel-900 shrink-0">
+      <div id="chat-recipient-bar" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/40 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-orange-400 font-mono font-bold shrink-0">Кому:</span>
+          <span id="chat-recipient-avatar-wrap" class="w-5 h-5 rounded-full overflow-hidden shrink-0 inline-flex items-center justify-center bg-steel-800 text-[10px] font-bold"></span>
+          <strong id="chat-recipient-name" class="text-white truncate">—</strong>
+        </div>
+        <button id="btn-clear-chat-recipient" type="button" class="text-zinc-400 hover:text-white text-xs font-mono px-1.5 py-0.5 rounded hover:bg-black/30 cursor-pointer">
+          ✕ Сброс
+        </button>
+      </div>
+
+      <form id="chat-form" class="flex items-end gap-2">
+        <textarea
+          id="chat-message-input"
+          rows="2"
+          maxlength="1000"
+          placeholder="Напиши в общий чат цеха... (Enter — отправить, Shift+Enter — перенос)"
+          class="chat-scroll flex-1 rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-100 placeholder-zinc-600 outline-none transition resize-none"
+        ></textarea>
+        <button
+          id="btn-send-chat"
+          type="submit"
+          class="btn-press h-[46px] px-4 rounded-xl bg-orange-500 hover:bg-orange-400 text-steel-950 font-extrabold text-xs sm:text-sm transition shadow-md shadow-orange-500/20 flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+        >
+          <span>Отпр.</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРОФИЛЯ (СМЕНА АВАТАРКИ И ИМЕНИ ДО 60 СИМВОЛОВ) -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-steel-900 border border-steel-700 rounded-2xl max-w-md w-full p-5 shadow-2xl my-auto" role="dialog" aria-modal="true">
+      <div class="flex items-center justify-between pb-3 border-b border-steel-800">
+        <div>
+          <h3 class="text-lg font-bold text-white">Профиль втухателя</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">Аватарка и имя синхронизируются со всем цехом</p>
+        </div>
+        <button id="profile-modal-close" type="button" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-steel-800 transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <!-- Предпросмотр и загрузка аватарки -->
+        <div class="flex items-center gap-4">
+          <div id="profile-avatar-preview" class="w-20 h-20 rounded-2xl bg-steel-950 border-2 border-orange-500/50 flex items-center justify-center overflow-hidden shrink-0 text-2xl font-black text-orange-400">
+            Я
+          </div>
+          <div class="flex-1 space-y-2">
+            <input id="profile-avatar-file" type="file" accept="image/*" class="hidden" />
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-upload-avatar" type="button" class="btn-press px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-steel-950 font-bold text-xs transition cursor-pointer">
+                📷 Загрузить фото
+              </button>
+              <button id="btn-clear-avatar" type="button" class="px-3 py-2 rounded-xl bg-steel-800 hover:bg-steel-700 text-zinc-300 border border-steel-700 text-xs font-medium transition cursor-pointer">
+                Сбросить
+              </button>
+            </div>
+            <p class="text-[11px] text-zinc-500">Фото автоматически аккуратно сжимается под формат базы.</p>
+          </div>
+        </div>
+
+        <!-- Быстрые цеховые значки на аватарку -->
+        <div>
+          <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5">Или выбери цеховой значок:</label>
+          <div id="profile-preset-avatars" class="grid grid-cols-8 gap-1.5">
+            <!-- Генерируется через JS -->
+          </div>
+        </div>
+
+        <!-- Ссылка на картинку (по желанию) -->
+        <div>
+          <label for="profile-avatar-url" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">Или ссылка на картинку (URL)</label>
+          <input
+            id="profile-avatar-url"
+            type="url"
+            placeholder="https://..."
+            class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 px-3 py-2 text-xs text-zinc-200 placeholder-zinc-600 outline-none transition"
+          />
+        </div>
+
+        <!-- Имя участника (до 60 символов) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="profile-name-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300">Имя (позывной)</label>
+            <span id="profile-name-counter" class="font-mono text-xs text-zinc-500 tabular-nums">0 / 60</span>
+          </div>
+          <input
+            id="profile-name-input"
+            type="text"
+            maxlength="60"
+            placeholder="Твоё имя в цеху"
+            class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition"
+          />
+        </div>
+
+        <div id="profile-error" class="hidden rounded-xl bg-red-950/70 border border-red-700/80 px-3 py-2 text-xs text-red-200"></div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button id="profile-cancel-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-zinc-200 hover:bg-steel-800 transition cursor-pointer">
+          Отмена
+        </button>
+        <button id="profile-save-btn" type="button" class="btn-press px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 hover:bg-orange-400 text-steel-950 transition cursor-pointer">
+          Сохранить профиль
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО «ПРЕДЛОЖИТЬ ВТУХНУТЬ» — ШАГ 1: ВЫБОР УЧАСТНИКОВ -->
+  <div id="propose-vtuh-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-steel-900 border border-steel-700 rounded-2xl max-w-md w-full p-5 shadow-2xl my-auto" role="dialog" aria-modal="true">
+      <div class="flex items-center justify-between pb-3 border-b border-steel-800">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span>🤝</span>
+            <span>Предложить втухнуть</span>
+          </h3>
+          <p class="text-xs text-zinc-400 mt-0.5">Шаг 1: выбери одного или нескольких втухающих</p>
+        </div>
+        <button id="propose-modal-close" type="button" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-steel-800 transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Зарегистрированные в цеху:</span>
+          <button id="btn-propose-toggle-all" type="button" class="text-xs font-mono text-orange-400 hover:text-orange-300 cursor-pointer">
+            Выбрать всех
+          </button>
+        </div>
+        <div id="propose-users-list" class="chat-scroll max-h-[280px] overflow-y-auto space-y-2 pr-1">
+          <!-- Генерируется через JS -->
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between gap-2 pt-3 border-t border-steel-800">
+        <span id="propose-selected-count" class="text-xs font-mono text-zinc-400">Выбрано: 0</span>
+        <div class="flex items-center gap-2">
+          <button id="propose-cancel-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-zinc-200 hover:bg-steel-800 transition cursor-pointer">
+            Отмена
+          </button>
+          <button id="propose-next-pick-date-btn" type="button" disabled class="btn-press px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-orange-500 hover:bg-orange-400 disabled:opacity-40 disabled:cursor-not-allowed text-steel-950 transition cursor-pointer">
+            Далее: выбрать дату в календаре →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- КОНТЕЙНЕР ЗАМЕТНЫХ УВЕДОМЛЕНИЙ О СОВМЕСТНОМ ВТУХАНИИ -->
+  <div id="joint-alerts-container" class="fixed top-4 right-4 z-[70] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ЦЕНТРАЛЬНАЯ МОРГАЮЩАЯ НАДПИСЬ «КТО МЫ ТО?» НА 10 СЕКУНД -->
+  <div id="kto-my-to-overlay" class="hidden fixed inset-0 z-[90] pointer-events-none items-center justify-center p-6">
+    <div class="px-8 py-6 rounded-3xl bg-black/85 border-2 border-orange-500 shadow-[0_0_80px_rgba(249,115,22,0.65)] text-center animate-kto-my-to">
+      <div class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-orange-400 drop-shadow-[0_4px_24px_rgba(249,115,22,0.8)]">
+        Кто мы то?
+      </div>
+    </div>
+  </div>
+
   <!-- Всплывающее уведомление (Toast) -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
     <div class="bg-steel-800 border border-orange-500/45 text-zinc-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
@@ -775,6 +1136,10 @@
     const SESSION_STORAGE_KEY = 'vtuhanie_session_v2';
     const LAST_CREDS_STORAGE_KEY = 'vtuhanie_last_creds_v2';
     const USERS_CACHE_STORAGE_KEY = 'vtuhanie_cache_users_v2';
+    const CHAT_CACHE_STORAGE_KEY = 'vtuhanie_cache_chat_v1';
+    const NOTE_MAX_LENGTH = 1100;
+    const USERNAME_MAX_LENGTH = 60;
+    const PRESET_AVATARS = ['🔧', '⚙️', '🔩', '🔥', '🧱', '🥒', '🦊', '🐻'];
 
     const WEEKDAYS = [
       'Втухнедельник',
@@ -839,6 +1204,15 @@
     };
 
     let allUsers = {};
+    let chatMessages = [];
+    let lastRenderedChatSig = '';
+    let isChatDrawerOpen = false;
+    let selectedChatRecipientKey = null;
+    let profileDraftAvatar = '';
+    let proposeSelectedKeys = new Set();
+    let invitePickState = { active: false, targetKeys: [] };
+    let ktoMyToTimer = null;
+
     let currentSession = null;
     let viewingUserKey = null;
     let chartInspectedUserKey = null;
@@ -853,7 +1227,7 @@
     function createEmptyDays() {
       const days = {};
       for (let d = 1; d <= 31; d++) {
-        days[String(d)] = { intensity: 0, lastIntensity: 3, note: '' };
+        days[String(d)] = { intensity: 0, lastIntensity: 3, note: '', jointPartners: [], jointUpdatedAt: 0 };
       }
       return days;
     }
@@ -867,14 +1241,40 @@
         if (entry && typeof entry === 'object') {
           const intensity = Math.min(5, Math.max(0, Number(entry.intensity) || 0));
           const savedLast = Number(entry.lastIntensity);
+          const rawPartners = Array.isArray(entry.jointPartners) ? entry.jointPartners : [];
           result[key] = {
             intensity,
             lastIntensity: Math.min(5, Math.max(1, savedLast || (intensity > 0 ? intensity : 3))),
-            note: typeof entry.note === 'string' ? entry.note : ''
+            note: typeof entry.note === 'string' ? entry.note.slice(0, NOTE_MAX_LENGTH) : '',
+            jointPartners: rawPartners.filter((p) => p && typeof p === 'string').slice(0, 20),
+            jointUpdatedAt: Number(entry.jointUpdatedAt) || 0
           };
         }
       }
       return result;
+    }
+
+    function getUserInitials(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return '?';
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function renderAvatarInnerHtml(avatarStr, fallbackName, textSizeClass = 'text-xs') {
+      const av = String(avatarStr || '').trim();
+      if (av.startsWith('emoji:')) {
+        const em = av.slice(6).trim() || '⚙️';
+        return `<span class="${textSizeClass} leading-none select-none">${escapeHtml(em)}</span>`;
+      }
+      if (av.startsWith('data:image/') || av.startsWith('https://') || av.startsWith('http://')) {
+        const initials = escapeHtml(getUserInitials(fallbackName));
+        return `<img src="${escapeHtml(av)}" alt="" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=\\'font-mono font-bold ${textSizeClass}\\'>${initials}</span>'" />`;
+      }
+      return `<span class="font-mono font-bold ${textSizeClass} select-none">${escapeHtml(getUserInitials(fallbackName))}</span>`;
     }
 
     function makeSafeUserKey(name) {
@@ -929,8 +1329,9 @@
               if (u && u.name) {
                 allUsers[k] = {
                   userKey: k,
-                  name: String(u.name),
+                  name: String(u.name).slice(0, USERNAME_MAX_LENGTH),
                   pass: String(u.pass || u.password || '').toUpperCase(),
+                  avatar: typeof u.avatar === 'string' ? u.avatar : '',
                   days: normalizeDays(u.days),
                   updatedAt: Number(u.updatedAt) || 0
                 };
@@ -983,8 +1384,9 @@
               } else {
                 freshUsers[key] = {
                   userKey: key,
-                  name: String(item.name),
+                  name: String(item.name).slice(0, USERNAME_MAX_LENGTH),
                   pass: String(item.pass || item.password || '').toUpperCase(),
+                  avatar: typeof item.avatar === 'string' ? item.avatar : '',
                   days: normalizeDays(item.days),
                   updatedAt: Number(item.updatedAt) || 0
                 };
@@ -998,6 +1400,9 @@
         }
 
         allUsers = freshUsers;
+        if (currentSession && allUsers[currentSession.userKey]) {
+          currentSession.name = allUsers[currentSession.userKey].name;
+        }
         saveCachedUsers();
         setConnectionStatus('online', 'Онлайн-цех подключён');
 
@@ -1016,7 +1421,7 @@
       }
     }
 
-    // Надёжное сохранение пользователя (включая все текстовые заметки и уровни 1..5) в Firebase + localStorage
+    // Надёжное сохранение пользователя (включая аватарку, все текстовые заметки и уровни 1..5) в Firebase + localStorage
     async function saveUserToFirebase(userObj) {
       userObj.updatedAt = Date.now();
       lastLocalEditTimestamp = userObj.updatedAt;
@@ -1030,6 +1435,7 @@
         const payload = {
           name: userObj.name,
           pass: userObj.pass,
+          avatar: userObj.avatar || '',
           days: userObj.days,
           updatedAt: userObj.updatedAt
         };
@@ -1073,12 +1479,25 @@
         }
         renderNeighborsBar();
         renderHeaderStatus();
+        renderInvitePickBanner();
         renderCalendar();
         updateStats();
         renderWorkshopComparisonChart();
         renderIndividualChartSelector();
         renderIndividualDailyChart();
         renderLeaderboard();
+        renderChatUsersChips();
+        renderChatRecipientBar();
+        renderChatMessages(false);
+        updateChatUnreadBadges();
+        checkNewJointApprovalNotifications();
+      }
+    }
+
+    function updateUsernameCounter(val) {
+      const counter = document.getElementById('username-counter');
+      if (counter) {
+        counter.textContent = `${String(val || '').length} / ${USERNAME_MAX_LENGTH}`;
       }
     }
 
@@ -1099,10 +1518,16 @@
         .forEach((u) => {
           const chip = document.createElement('button');
           chip.type = 'button';
-          chip.className = 'px-2.5 py-1 rounded-lg bg-steel-950 hover:bg-steel-800 border border-steel-700 text-xs text-zinc-300 hover:text-orange-300 transition cursor-pointer';
-          chip.textContent = u.name;
+          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-steel-950 hover:bg-steel-800 border border-steel-700 text-xs text-zinc-300 hover:text-orange-300 transition cursor-pointer max-w-full';
+          chip.innerHTML = `
+            <span class="w-4 h-4 rounded-full bg-steel-800 border border-steel-700 flex items-center justify-center overflow-hidden shrink-0 text-[9px] text-orange-300">
+              ${renderAvatarInnerHtml(u.avatar, u.name, 'text-[9px]')}
+            </span>
+            <span class="truncate">${escapeHtml(u.name)}</span>
+          `;
           chip.addEventListener('click', () => {
             document.getElementById('input-username').value = u.name;
+            updateUsernameCounter(u.name);
             document.getElementById('input-password').focus();
             hideAuthError();
           });
@@ -1189,14 +1614,16 @@
       btnLabel.textContent = 'Проверяем пропуск...';
 
       try {
-        await fetchAllUsersFromFirebase(true);
+        await Promise.all([fetchAllUsersFromFirebase(true), fetchChatFromFirebase(true)]);
 
-        const userKey = makeSafeUserKey(rawName);
-        let existingUser = allUsers[userKey];
+        let existingUser = Object.values(allUsers).find(
+          (u) => u.name.trim().toLowerCase() === rawName.toLowerCase()
+        );
         if (!existingUser) {
-          existingUser = Object.values(allUsers).find(
-            (u) => u.name.trim().toLowerCase() === rawName.toLowerCase()
-          );
+          const candidateKey = makeSafeUserKey(rawName);
+          if (allUsers[candidateKey] && allUsers[candidateKey].name.trim().toLowerCase() === rawName.toLowerCase()) {
+            existingUser = allUsers[candidateKey];
+          }
         }
 
         if (existingUser) {
@@ -1215,10 +1642,16 @@
           openAppScreen();
           showToast(`С возвращением в цех, ${existingUser.name}!`);
         } else {
+          let userKey = makeSafeUserKey(rawName);
+          while (allUsers[userKey]) {
+            userKey = `${makeSafeUserKey(rawName)}_${Math.floor(100 + Math.random() * 900)}`;
+          }
+
           const newUser = {
             userKey,
-            name: rawName,
+            name: rawName.slice(0, USERNAME_MAX_LENGTH),
             pass: rawPass,
+            avatar: '',
             days: createEmptyDays(),
             updatedAt: Date.now()
           };
@@ -1246,6 +1679,7 @@
     function openAppScreen() {
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-screen').classList.remove('hidden');
+      document.getElementById('btn-floating-chat-tab').classList.remove('hidden');
       refreshAllUI();
       startBackgroundPolling();
     }
@@ -1254,14 +1688,18 @@
       const lastName = currentSession?.name || '';
       const lastPass = currentSession?.pass || '';
 
+      cancelInviteDatePickMode();
+      closeChatDrawer();
       stopBackgroundPolling();
       clearActiveSessionLocally();
 
       document.getElementById('input-username').value = lastName;
+      updateUsernameCounter(lastName);
       document.getElementById('input-password').value = lastPass;
       updatePasswordSlots(lastPass);
       hideAuthError();
 
+      document.getElementById('btn-floating-chat-tab').classList.add('hidden');
       document.getElementById('app-screen').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
     }
@@ -1269,10 +1707,13 @@
     function startBackgroundPolling() {
       stopBackgroundPolling();
       pollTimer = setInterval(() => {
-        // Не перезагружаем во время открытой модалки заметки, чтобы не сбить ввод текста
         const modalOpen = !document.getElementById('note-modal').classList.contains('hidden');
-        if (currentSession && !document.hidden && !modalOpen) {
-          fetchAllUsersFromFirebase(true);
+        const profileOpen = !document.getElementById('profile-modal').classList.contains('hidden');
+        if (currentSession && !document.hidden) {
+          if (!modalOpen && !profileOpen) {
+            fetchAllUsersFromFirebase(true);
+          }
+          fetchChatFromFirebase(true);
         }
       }, 4000);
     }
@@ -1352,15 +1793,34 @@
 
     function renderHeaderStatus() {
       if (!currentSession) return;
-      const target = allUsers[viewingUserKey] || allUsers[currentSession.userKey] || {
+      const meObj = allUsers[currentSession.userKey] || {
         userKey: currentSession.userKey,
         name: currentSession.name,
+        avatar: '',
         days: createEmptyDays()
       };
+      const target = allUsers[viewingUserKey] || meObj;
 
       const isOwn = target.userKey === currentSession.userKey;
       document.getElementById('header-viewing-title').textContent = `Втухание: ${target.name}`;
-      document.getElementById('header-logged-as').innerHTML = `Авторизован как: <strong class="text-zinc-200">${escapeHtml(currentSession.name)}</strong>`;
+      document.getElementById('header-logged-as').innerHTML = `
+        <button type="button" id="header-inline-profile-trigger" title="Настроить профиль (аватарку и имя)" class="inline-flex items-center gap-1.5 hover:text-orange-300 transition cursor-pointer">
+          <span>Авторизован как:</span>
+          <span class="w-5 h-5 rounded-full bg-steel-800 border border-orange-500/40 inline-flex items-center justify-center overflow-hidden text-[9px] text-orange-300 shrink-0">
+            ${renderAvatarInnerHtml(meObj.avatar, meObj.name, 'text-[9px]')}
+          </span>
+          <strong class="text-zinc-200 underline decoration-dotted underline-offset-2">${escapeHtml(meObj.name)}</strong>
+        </button>
+      `;
+      const inlineTrig = document.getElementById('header-inline-profile-trigger');
+      if (inlineTrig) {
+        inlineTrig.onclick = openProfileModal;
+      }
+
+      const miniAv = document.getElementById('btn-profile-mini-avatar');
+      if (miniAv) {
+        miniAv.innerHTML = renderAvatarInnerHtml(meObj.avatar, meObj.name, 'text-[10px]');
+      }
 
       const badge = document.getElementById('header-viewing-badge');
       const myBtn = document.getElementById('btn-my-calendar');
@@ -1368,18 +1828,22 @@
       const hint = document.getElementById('calendar-hint');
 
       if (isOwn) {
-        badge.textContent = 'Это ты — можно ставить галочки';
+        badge.textContent = invitePickState.active
+          ? '🤝 Выбери дату для совместного втуха!'
+          : 'Это ты — можно ставить галочки';
         badge.className = 'px-2.5 py-0.5 text-xs font-mono font-bold rounded-lg bg-orange-500/15 text-orange-400 border border-orange-500/35';
         myBtn.classList.add('hidden');
         readonlyBanner.classList.add('hidden');
-        hint.textContent = 'Жми на деления 1–5 или галочку «Втух!» внутри дня';
+        hint.textContent = invitePickState.active
+          ? 'Кликни по любой дате (1–31 декабря), чтобы отправить приглашение в чат'
+          : 'Жми на деления 1–5, галочку «Втух!» или саму дату для описания';
       } else {
-        badge.textContent = 'Режим просмотра соседа — только чтение';
+        badge.textContent = 'Режим просмотра соседа — кликни по дате для полного описания';
         badge.className = 'px-2.5 py-0.5 text-xs font-mono font-bold rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-600';
         myBtn.classList.remove('hidden');
         readonlyBanner.classList.remove('hidden');
         document.getElementById('readonly-owner-name').textContent = target.name;
-        hint.textContent = 'Просмотр чужого календаря (изменения заблокированы)';
+        hint.textContent = 'Кликни по любой дате соседа, чтобы полностью прочитать описание втухания';
       }
     }
 
@@ -1408,13 +1872,21 @@
         }`;
 
         btn.innerHTML = `
-          <span>${escapeHtml(u.name)}${isMe ? ' (ты)' : ''}</span>
+          <span class="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0 ${
+            isSelected ? 'bg-black/25 text-steel-950' : 'bg-steel-800 text-orange-300 border border-steel-700'
+          }">
+            ${renderAvatarInnerHtml(u.avatar, u.name, 'text-[9px]')}
+          </span>
+          <span class="max-w-[180px] truncate">${escapeHtml(u.name)}${isMe ? ' (ты)' : ''}</span>
           <span class="font-mono text-[11px] px-1.5 py-0.5 rounded-md tabular-nums ${
             isSelected ? 'bg-black/20 text-steel-950' : 'bg-steel-800 text-orange-400'
           }">${pts} б.</span>
         `;
 
         btn.addEventListener('click', () => {
+          if (invitePickState.active && !isMe) {
+            cancelInviteDatePickMode();
+          }
           viewingUserKey = u.userKey;
           chartInspectedUserKey = u.userKey;
           refreshAllUI();
@@ -1491,36 +1963,59 @@
       grid.appendChild(leadEmpty);
 
       for (let day = 1; day <= 31; day++) {
-        const dayData = targetUser.days[String(day)] || { intensity: 0, lastIntensity: 3, note: '' };
+        const dayData = targetUser.days[String(day)] || { intensity: 0, lastIntensity: 3, note: '', jointPartners: [], jointUpdatedAt: 0 };
         const intensity = Number(dayData.intensity) || 0;
         const isChecked = intensity > 0;
         const weekdayIdx = getWeekdayIndex(day);
         const isWeekend = weekdayIdx === 5 || weekdayIdx === 6;
         const hasNote = dayData.note && dayData.note.trim().length > 0;
         const isDec31 = day === 31;
+        const isPickingInviteDate = invitePickState.active && isEditable;
+
+        const jointInfo = getJointStateForUserDay(targetUser.userKey, day);
+        const seenJointTs = isEditable && currentSession ? getSeenJointDayTs(currentSession.userKey, day) : Infinity;
+        const isPulsingJoint = isEditable && jointInfo.isJoint && jointInfo.latestTs > seenJointTs;
 
         const card = document.createElement('div');
-        card.className = `level-${intensity} rounded-xl border p-2.5 sm:p-3 min-h-[132px] flex flex-col justify-between transition-all duration-150 relative group ${
+        card.id = `calendar-day-card-${day}`;
+        card.className = `level-${intensity} rounded-xl border p-2.5 sm:p-3 min-h-[132px] flex flex-col justify-between transition-all duration-150 relative group cursor-pointer ${
           isDec31 ? 'ring-1 ring-amber-400/50' : ''
+        } ${
+          isPickingInviteDate
+            ? 'ring-2 ring-orange-400/70 hover:ring-amber-300 hover:scale-[1.02]'
+            : (!isEditable ? 'hover:border-orange-400/60' : '')
+        } ${
+          isPulsingJoint
+            ? 'joint-pulse-active'
+            : (jointInfo.isJoint ? 'ring-1 ring-orange-400/55' : '')
         }`;
+
+        card.addEventListener('click', () => {
+          if (isPickingInviteDate) {
+            sendVtuhInviteForDay(day);
+            return;
+          }
+          openNoteModal(day, isEditable);
+        });
 
         const topRow = document.createElement('div');
         topRow.className = 'flex items-start justify-between gap-1';
 
         const dateBlock = document.createElement('div');
-        dateBlock.className = 'flex items-center gap-1.5';
+        dateBlock.className = 'flex items-center gap-1.5 flex-wrap';
         dateBlock.innerHTML = `
           <span class="font-mono text-lg sm:text-xl font-black tabular-nums ${isChecked ? 'text-white' : (isWeekend ? 'text-orange-300/90' : 'text-zinc-300')}">
             ${day}
           </span>
           ${isWeekend ? '<span class="w-1.5 h-1.5 rounded-full bg-orange-400/80" title="Выходной втух"></span>' : ''}
+          ${jointInfo.isJoint ? `<span class="px-1.5 py-0.5 rounded-md bg-orange-500/25 border border-orange-400/50 text-[9px] font-mono font-bold text-amber-200 leading-none" title="Совместный втух: ${escapeHtml(jointInfo.partners.join(', '))}">🤝</span>` : ''}
         `;
 
         const controlsBlock = document.createElement('div');
         controlsBlock.className = 'flex items-center gap-1';
 
         // На 31 декабря добавляем специальную кнопку новогоднего подарка прямо в ячейку!
-        if (isDec31) {
+        if (isDec31 && !isPickingInviteDate) {
           const giftBtn = document.createElement('button');
           giftBtn.type = 'button';
           giftBtn.title = 'Открыть новогодний подарок по итогам декабря!';
@@ -1533,10 +2028,10 @@
           controlsBlock.appendChild(giftBtn);
         }
 
-        if (isEditable || hasNote) {
+        if (!isPickingInviteDate && (isEditable || hasNote)) {
           const noteBtn = document.createElement('button');
           noteBtn.type = 'button';
-          noteBtn.title = hasNote ? `Описание дня: ${dayData.note}` : 'Добавить описание дня';
+          noteBtn.title = hasNote ? `Открыть полное описание дня` : 'Добавить описание дня';
           noteBtn.className = `p-1.5 rounded-lg transition cursor-pointer ${
             hasNote
               ? 'bg-orange-500/25 text-orange-300 border border-orange-500/50'
@@ -1556,21 +2051,21 @@
 
         const checkBtn = document.createElement('button');
         checkBtn.type = 'button';
-        checkBtn.disabled = !isEditable;
+        checkBtn.disabled = !isEditable || isPickingInviteDate;
         checkBtn.title = isChecked ? 'Снять отметку втуха' : 'Отметить: Втух!';
         checkBtn.className = `w-7 h-7 rounded-lg border flex items-center justify-center transition ${
-          isEditable ? 'btn-press cursor-pointer' : 'cursor-default'
+          isEditable && !isPickingInviteDate ? 'btn-press cursor-pointer' : 'cursor-default'
         } ${
           isChecked
             ? 'bg-orange-500 border-orange-400 text-steel-950 shadow-sm shadow-orange-500/30'
-            : 'bg-steel-950/85 border-steel-700 text-transparent ' + (isEditable ? 'hover:border-orange-500/60 hover:text-zinc-600' : '')
+            : 'bg-steel-950/85 border-steel-700 text-transparent ' + (isEditable && !isPickingInviteDate ? 'hover:border-orange-500/60 hover:text-zinc-600' : '')
         }`;
         checkBtn.innerHTML = `
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         `;
-        if (isEditable) {
+        if (isEditable && !isPickingInviteDate) {
           checkBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             toggleMyDayCheck(day);
@@ -1583,14 +2078,17 @@
 
         // Средняя часть: текстовое описание дня или статус
         const middleRow = document.createElement('div');
-        middleRow.className = `my-1.5 min-h-[30px] flex flex-col justify-center ${isEditable || hasNote ? 'cursor-pointer' : ''}`;
-        if (isEditable || hasNote) {
-          middleRow.addEventListener('click', () => openNoteModal(day, isEditable));
-        }
+        middleRow.className = 'my-1.5 min-h-[30px] flex flex-col justify-center cursor-pointer';
 
-        if (hasNote) {
+        if (isPickingInviteDate) {
           middleRow.innerHTML = `
-            <p class="text-[11px] leading-snug text-zinc-100 font-medium line-clamp-2 break-words" title="${escapeHtml(dayData.note)}">
+            <span class="text-[11px] font-bold text-amber-300">
+              🤝 Позвать втухнуть ${day} дек.
+            </span>
+          `;
+        } else if (hasNote) {
+          middleRow.innerHTML = `
+            <p class="text-[11px] leading-snug text-zinc-100 font-medium line-clamp-2 break-words" title="Кликни для полного чтения">
               ${escapeHtml(dayData.note)}
             </p>
           `;
@@ -1612,20 +2110,20 @@
         for (let lvl = 1; lvl <= 5; lvl++) {
           const barBtn = document.createElement('button');
           barBtn.type = 'button';
-          barBtn.disabled = !isEditable;
+          barBtn.disabled = !isEditable || isPickingInviteDate;
           barBtn.title = `Уровень ${lvl}: ${INTENSITY_LABELS[lvl]}`;
           barBtn.textContent = String(lvl);
 
           const isActive = lvl <= intensity;
           const activeColor = isActive
             ? `${LEVEL_BAR_COLORS[intensity]} text-steel-950 font-black`
-            : `bg-steel-800/90 text-zinc-500 ${isEditable ? 'hover:bg-steel-700 hover:text-zinc-200' : ''}`;
+            : `bg-steel-800/90 text-zinc-500 ${isEditable && !isPickingInviteDate ? 'hover:bg-steel-700 hover:text-zinc-200' : ''}`;
 
           barBtn.className = `h-4 rounded-[4px] font-mono text-[9px] leading-none flex items-center justify-center transition-all ${
-            isEditable ? 'cursor-pointer' : 'cursor-default'
+            isEditable && !isPickingInviteDate ? 'cursor-pointer' : 'cursor-default'
           } ${activeColor}`;
 
-          if (isEditable) {
+          if (isEditable && !isPickingInviteDate) {
             barBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               if (intensity === lvl) {
@@ -1778,6 +2276,9 @@
           <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
             <div class="flex items-center gap-2 min-w-0">
               <span class="font-mono font-bold text-zinc-500">#${idx + 1}</span>
+              <span class="w-5 h-5 rounded-full bg-steel-800 border border-steel-700 flex items-center justify-center overflow-hidden shrink-0 text-[9px] text-orange-300">
+                ${renderAvatarInnerHtml(item.user.avatar, item.user.name, 'text-[9px]')}
+              </span>
               <span class="font-bold text-white truncate">${escapeHtml(item.user.name)}</span>
               <span class="text-[11px] text-zinc-400 truncate hidden sm:inline">${item.diag.emoji} ${item.diag.title}</span>
             </div>
@@ -1981,6 +2482,9 @@
             <span class="w-7 h-7 rounded-lg font-mono text-xs font-black flex items-center justify-center shrink-0 ${
               index === 0 ? 'bg-orange-500 text-steel-950' : 'bg-steel-800 text-zinc-400'
             }">#${index + 1}</span>
+            <span class="w-8 h-8 rounded-full bg-steel-800 border border-steel-700 flex items-center justify-center overflow-hidden shrink-0 text-xs text-orange-300">
+              ${renderAvatarInnerHtml(item.user.avatar, item.user.name, 'text-xs')}
+            </span>
             <div class="min-w-0">
               <div class="font-bold text-sm text-white truncate">${escapeHtml(item.user.name)}</div>
               <div class="text-[11px] text-zinc-400 truncate">${diag.emoji} ${diag.title} • ${item.checkedDays} дн.</div>
@@ -2006,23 +2510,57 @@
     // =========================================================================
     // МОДАЛКА ЗАМЕТКИ И ВЫБОРА ГЛУБИНЫ ЗАТУПА
     // =========================================================================
+    function updateNoteModalCounter() {
+      const noteInput = document.getElementById('modal-note-input');
+      const counter = document.getElementById('modal-note-counter');
+      if (noteInput && counter) {
+        counter.textContent = `${noteInput.value.length} / ${NOTE_MAX_LENGTH}`;
+      }
+    }
+
     function openNoteModal(day, isEditable) {
       activeModalDay = day;
       const targetUser = allUsers[viewingUserKey];
       if (!targetUser) return;
 
+      if (isEditable && currentSession) {
+        const jointNow = getJointStateForUserDay(currentSession.userKey, day);
+        if (jointNow.isJoint && jointNow.latestTs > getSeenJointDayTs(currentSession.userKey, day)) {
+          markJointDaySeen(currentSession.userKey, day, jointNow.latestTs);
+          renderCalendar();
+        }
+      }
+
       const dayData = targetUser.days[String(day)] || { intensity: 0, note: '' };
       modalSelectedIntensity = Number(dayData.intensity) || 0;
 
       const weekdayName = WEEKDAYS[getWeekdayIndex(day)];
+      document.getElementById('modal-title').textContent = isEditable
+        ? 'Запись в бортжурнал'
+        : `Описание втухания: ${targetUser.name}`;
       document.getElementById('modal-subtitle').textContent = `${day} декабря 2026 • ${weekdayName} (${targetUser.name})`;
+
+      const jointInfo = getJointStateForUserDay(targetUser.userKey, day);
+      const jointBadge = document.getElementById('modal-joint-badge');
+      const jointBadgeText = document.getElementById('modal-joint-badge-text');
+      if (jointInfo.isJoint) {
+        jointBadgeText.textContent = `Совместный втух с: ${jointInfo.partners.join(', ')}`;
+        jointBadge.classList.remove('hidden');
+      } else {
+        jointBadge.classList.add('hidden');
+      }
 
       const noteInput = document.getElementById('modal-note-input');
       noteInput.value = dayData.note || '';
       noteInput.readOnly = !isEditable;
+      noteInput.placeholder = isEditable
+        ? 'Опиши подробно, как именно и во что ты сегодня втухал...'
+        : 'Участник пока не оставил текстового описания на этот день.';
+      updateNoteModalCounter();
 
       document.getElementById('modal-tags-section').classList.toggle('hidden', !isEditable);
       document.getElementById('modal-footer-actions').classList.toggle('hidden', !isEditable);
+      document.getElementById('modal-readonly-footer').classList.toggle('hidden', isEditable);
 
       renderModalIntensityButtons(isEditable);
 
@@ -2475,6 +3013,1132 @@
         .replace(/"/g, '&quot;');
     }
 
+    // =========================================================================
+    // ПРОФИЛЬ ВТУХАТЕЛЯ: АВАТАРКА (ФОТО / ЗНАЧОК / URL) И СМЕНА ИМЕНИ (ДО 60)
+    // =========================================================================
+    function renderProfileDraftAvatar(nameFallback) {
+      const preview = document.getElementById('profile-avatar-preview');
+      if (!preview) return;
+      preview.innerHTML = renderAvatarInnerHtml(profileDraftAvatar, nameFallback || currentSession?.name || 'Я', 'text-2xl');
+    }
+
+    function openProfileModal() {
+      if (!currentSession) return;
+      const me = allUsers[currentSession.userKey] || {
+        userKey: currentSession.userKey,
+        name: currentSession.name,
+        avatar: ''
+      };
+
+      profileDraftAvatar = me.avatar || '';
+      const nameInput = document.getElementById('profile-name-input');
+      const urlInput = document.getElementById('profile-avatar-url');
+      const errBox = document.getElementById('profile-error');
+
+      nameInput.value = me.name || '';
+      document.getElementById('profile-name-counter').textContent = `${nameInput.value.length} / ${USERNAME_MAX_LENGTH}`;
+      urlInput.value = (profileDraftAvatar.startsWith('http://') || profileDraftAvatar.startsWith('https://')) ? profileDraftAvatar : '';
+      errBox.classList.add('hidden');
+
+      renderProfileDraftAvatar(me.name);
+
+      const presetsWrap = document.getElementById('profile-preset-avatars');
+      presetsWrap.innerHTML = '';
+      PRESET_AVATARS.forEach((em) => {
+        const val = `emoji:${em}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = profileDraftAvatar === val;
+        btn.className = `h-9 rounded-xl border flex items-center justify-center text-base transition cursor-pointer ${
+          active ? 'bg-orange-500/25 border-orange-400' : 'bg-steel-950 hover:bg-steel-800 border-steel-800'
+        }`;
+        btn.textContent = em;
+        btn.addEventListener('click', () => {
+          profileDraftAvatar = val;
+          urlInput.value = '';
+          renderProfileDraftAvatar(nameInput.value);
+          openProfilePresetsHighlight();
+        });
+        btn.setAttribute('data-preset-val', val);
+        presetsWrap.appendChild(btn);
+      });
+
+      const modal = document.getElementById('profile-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openProfilePresetsHighlight() {
+      document.querySelectorAll('#profile-preset-avatars button').forEach((btn) => {
+        const active = btn.getAttribute('data-preset-val') === profileDraftAvatar;
+        btn.className = `h-9 rounded-xl border flex items-center justify-center text-base transition cursor-pointer ${
+          active ? 'bg-orange-500/25 border-orange-400' : 'bg-steel-950 hover:bg-steel-800 border-steel-800'
+        }`;
+      });
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function compressImageToAvatarDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Выбери файл изображения'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Не удалось прочитать файл'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Не удалось декодировать картинку'));
+          img.onload = () => {
+            const size = 128;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minSide = Math.min(img.width, img.height);
+            const sx = Math.floor((img.width - minSide) / 2);
+            const sy = Math.floor((img.height - minSide) / 2);
+            ctx.fillStyle = '#121215';
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveProfileChanges() {
+      if (!currentSession) return;
+      const errBox = document.getElementById('profile-error');
+      errBox.classList.add('hidden');
+
+      const newName = document.getElementById('profile-name-input').value.trim().slice(0, USERNAME_MAX_LENGTH);
+      const urlVal = document.getElementById('profile-avatar-url').value.trim();
+
+      if (newName.length < 2) {
+        errBox.textContent = 'Имя должно содержать минимум 2 символа.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const duplicate = Object.values(allUsers).find(
+        (u) => u.userKey !== currentSession.userKey && u.name.trim().toLowerCase() === newName.toLowerCase()
+      );
+      if (duplicate) {
+        errBox.textContent = `Имя «${duplicate.name}» уже занято другим участником цеха.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      let finalAvatar = profileDraftAvatar;
+      if (urlVal) {
+        if (!/^https?:\/\/.+/i.test(urlVal)) {
+          errBox.textContent = 'Ссылка на картинку должна начинаться с http:// или https://';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        finalAvatar = urlVal;
+      }
+
+      let me = allUsers[currentSession.userKey];
+      if (!me) {
+        me = {
+          userKey: currentSession.userKey,
+          name: newName,
+          pass: currentSession.pass,
+          avatar: finalAvatar,
+          days: createEmptyDays(),
+          updatedAt: Date.now()
+        };
+      } else {
+        me.name = newName;
+        me.avatar = finalAvatar;
+      }
+
+      persistSessionLocally({
+        userKey: me.userKey,
+        name: me.name,
+        pass: me.pass
+      });
+
+      closeProfileModal();
+      lastRenderedChatSig = '';
+      refreshAllUI();
+
+      const ok = await saveUserToFirebase(me);
+      if (ok) {
+        showToast('Профиль обновлён!');
+      }
+    }
+
+    // =========================================================================
+    // ОБЩИЙ ЧАТ ЦЕХА (FIREBASE /chat) + СЧЁТЧИК + АДРЕСАЦИЯ ПО ПЛАШКАМ
+    // =========================================================================
+    function normalizeChatMessage(id, raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      return {
+        id: String(id),
+        type: raw.type === 'invite' ? 'invite' : 'text',
+        authorKey: String(raw.authorKey || ''),
+        authorName: String(raw.authorName || 'Втухатель').slice(0, USERNAME_MAX_LENGTH),
+        createdAt: Number(raw.createdAt) || 0,
+        text: typeof raw.text === 'string' ? raw.text.slice(0, 1200) : '',
+        toUserKey: raw.toUserKey ? String(raw.toUserKey) : '',
+        toUserName: raw.toUserName ? String(raw.toUserName).slice(0, USERNAME_MAX_LENGTH) : '',
+        inviteDay: Number(raw.inviteDay) || 0,
+        invitedKeys: Array.isArray(raw.invitedKeys) ? raw.invitedKeys.map(String) : [],
+        invitedNamesMap: (raw.invitedNamesMap && typeof raw.invitedNamesMap === 'object') ? raw.invitedNamesMap : {},
+        senderNoteSnapshot: typeof raw.senderNoteSnapshot === 'string' ? raw.senderNoteSnapshot.slice(0, NOTE_MAX_LENGTH) : '',
+        senderIntensitySnapshot: Number(raw.senderIntensitySnapshot) || 0,
+        responses: (raw.responses && typeof raw.responses === 'object') ? raw.responses : {}
+      };
+    }
+
+    function loadCachedChat() {
+      try {
+        const raw = localStorage.getItem(CHAT_CACHE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            chatMessages = parsed.map((m) => normalizeChatMessage(m.id, m)).filter(Boolean);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveCachedChat() {
+      try {
+        localStorage.setItem(CHAT_CACHE_STORAGE_KEY, JSON.stringify(chatMessages.slice(-250)));
+      } catch (e) {}
+    }
+
+    async function fetchChatFromFirebase(silent = true) {
+      try {
+        const response = await fetch(`${DB_BASE_URL}/chat.json`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store'
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        const list = [];
+        if (data && typeof data === 'object') {
+          Object.keys(data).forEach((id) => {
+            const norm = normalizeChatMessage(id, data[id]);
+            if (norm && norm.authorKey) {
+              list.push(norm);
+            }
+          });
+        }
+        list.sort((a, b) => a.createdAt - b.createdAt);
+        chatMessages = list;
+        saveCachedChat();
+
+        if (currentSession) {
+          if (isChatDrawerOpen) {
+            markChatAsRead(currentSession.userKey);
+          }
+          renderChatMessages(false);
+          updateChatUnreadBadges();
+          renderCalendar();
+          checkNewJointApprovalNotifications();
+        }
+        return true;
+      } catch (err) {
+        if (!silent) {
+          console.error('Ошибка чтения чата Firebase:', err);
+        }
+        return false;
+      }
+    }
+
+    async function postMessageToFirebaseChat(payload) {
+      const response = await fetch(`${DB_BASE_URL}/chat.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const resData = await response.json();
+      return resData && resData.name ? String(resData.name) : String(Date.now());
+    }
+
+    function getChatLastReadTs(userKey) {
+      if (!userKey) return 0;
+      try {
+        return Number(localStorage.getItem(`vtuhanie_chat_read_${userKey}`)) || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function markChatAsRead(userKey) {
+      if (!userKey) return;
+      const latestMsgTs = chatMessages.reduce((mx, m) => Math.max(mx, m.createdAt || 0), 0);
+      const stamp = Math.max(Date.now(), latestMsgTs);
+      try {
+        localStorage.setItem(`vtuhanie_chat_read_${userKey}`, String(stamp));
+      } catch (e) {}
+    }
+
+    function updateChatUnreadBadges() {
+      const headerBadge = document.getElementById('chat-header-unread-badge');
+      const floatingBadge = document.getElementById('chat-floating-unread-badge');
+      const totalEl = document.getElementById('chat-total-count');
+      if (totalEl) {
+        totalEl.textContent = String(chatMessages.length);
+      }
+      if (!currentSession) return;
+
+      if (isChatDrawerOpen) {
+        markChatAsRead(currentSession.userKey);
+      }
+
+      const lastRead = getChatLastReadTs(currentSession.userKey);
+      let unreadCount = 0;
+      let hasPersonalUnread = false;
+
+      chatMessages.forEach((m) => {
+        if (m.createdAt > lastRead && m.authorKey !== currentSession.userKey) {
+          unreadCount++;
+          if (
+            m.toUserKey === currentSession.userKey ||
+            (m.type === 'invite' && m.invitedKeys.includes(currentSession.userKey))
+          ) {
+            hasPersonalUnread = true;
+          }
+        }
+      });
+
+      const label = unreadCount > 99 ? '99+' : String(unreadCount);
+      [headerBadge, floatingBadge].forEach((badge) => {
+        if (!badge) return;
+        if (unreadCount > 0) {
+          badge.textContent = label;
+          badge.classList.remove('hidden');
+          badge.classList.add('inline-flex');
+          badge.classList.toggle('animate-bounce', hasPersonalUnread);
+        } else {
+          badge.classList.add('hidden');
+          badge.classList.remove('inline-flex', 'animate-bounce');
+        }
+      });
+    }
+
+    function openChatDrawer() {
+      if (!currentSession) return;
+      isChatDrawerOpen = true;
+      document.getElementById('chat-drawer').classList.remove('translate-x-full');
+      document.getElementById('chat-drawer-backdrop').classList.remove('hidden');
+      markChatAsRead(currentSession.userKey);
+      updateChatUnreadBadges();
+      renderChatUsersChips();
+      renderChatRecipientBar();
+      renderChatMessages(true);
+      setTimeout(() => {
+        const inp = document.getElementById('chat-message-input');
+        if (inp && window.innerWidth >= 640) inp.focus();
+      }, 180);
+    }
+
+    function closeChatDrawer() {
+      isChatDrawerOpen = false;
+      const drawer = document.getElementById('chat-drawer');
+      const backdrop = document.getElementById('chat-drawer-backdrop');
+      if (drawer) drawer.classList.add('translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    function renderChatUsersChips() {
+      const container = document.getElementById('chat-users-chips');
+      if (!container || !currentSession) return;
+
+      const usersArr = Object.values(allUsers).sort((a, b) => {
+        if (a.userKey === currentSession.userKey) return -1;
+        if (b.userKey === currentSession.userKey) return 1;
+        return a.name.localeCompare(b.name, 'ru');
+      });
+
+      container.innerHTML = '';
+      usersArr.forEach((u) => {
+        const isMe = u.userKey === currentSession.userKey;
+        const isSelected = selectedChatRecipientKey === u.userKey;
+
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.title = isMe
+          ? 'Это твоя плашка (кликни, чтобы адресовать заметку себе, или жми иконку профиля выше)'
+          : `Кликни, чтобы адресовать сообщение для «${u.name}»`;
+        chip.className = `btn-press shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+          isSelected
+            ? 'bg-orange-500 text-steel-950 border-orange-400 font-extrabold shadow-sm'
+            : 'bg-steel-900 hover:bg-steel-800 text-zinc-200 border-steel-700'
+        }`;
+
+        chip.innerHTML = `
+          <span class="w-5 h-5 rounded-full overflow-hidden flex items-center justify-center shrink-0 ${
+            isSelected ? 'bg-black/25 text-steel-950' : 'bg-steel-800 text-orange-300 border border-steel-700'
+          }">
+            ${renderAvatarInnerHtml(u.avatar, u.name, 'text-[9px]')}
+          </span>
+          <span class="max-w-[140px] truncate">${escapeHtml(u.name)}${isMe ? ' (ты)' : ''}</span>
+        `;
+
+        chip.addEventListener('click', () => {
+          if (selectedChatRecipientKey === u.userKey) {
+            selectedChatRecipientKey = null;
+          } else {
+            selectedChatRecipientKey = u.userKey;
+          }
+          renderChatUsersChips();
+          renderChatRecipientBar();
+          document.getElementById('chat-message-input')?.focus();
+        });
+
+        container.appendChild(chip);
+      });
+    }
+
+    function renderChatRecipientBar() {
+      const bar = document.getElementById('chat-recipient-bar');
+      if (!bar) return;
+      if (!selectedChatRecipientKey || !allUsers[selectedChatRecipientKey]) {
+        selectedChatRecipientKey = null;
+        bar.classList.add('hidden');
+        return;
+      }
+
+      const target = allUsers[selectedChatRecipientKey];
+      document.getElementById('chat-recipient-name').textContent = `@${target.name}`;
+      document.getElementById('chat-recipient-avatar-wrap').innerHTML = renderAvatarInnerHtml(target.avatar, target.name, 'text-[9px]');
+      bar.classList.remove('hidden');
+    }
+
+    function formatChatTimestamp(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      const day = String(d.getDate()).padStart(2, '0');
+      const mon = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${day}.${mon} ${hh}:${mm}`;
+    }
+
+    function renderChatMessages(forceScrollBottom = false) {
+      const listEl = document.getElementById('chat-messages-list');
+      if (!listEl || !currentSession) return;
+
+      const sig = JSON.stringify(
+        chatMessages.map((m) => [
+          m.id,
+          m.text,
+          m.responses,
+          allUsers[m.authorKey]?.name,
+          allUsers[m.authorKey]?.avatar,
+          m.toUserKey ? allUsers[m.toUserKey]?.name : ''
+        ])
+      ) + '|' + currentSession.userKey;
+
+      const wasNearBottom = (listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight) < 90;
+      if (!forceScrollBottom && sig === lastRenderedChatSig) {
+        return;
+      }
+      lastRenderedChatSig = sig;
+
+      if (chatMessages.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="text-3xl mb-2">💬</div>
+            <div class="text-sm font-bold text-zinc-300">В чате цеха пока тихо</div>
+            <p class="text-xs text-zinc-500 mt-1">Напиши первое сообщение или нажми «Предложить втухнуть»!</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = '';
+
+      chatMessages.forEach((msg) => {
+        const authorObj = allUsers[msg.authorKey];
+        const authorName = authorObj ? authorObj.name : msg.authorName;
+        const authorAvatar = authorObj ? authorObj.avatar : '';
+        const isMine = msg.authorKey === currentSession.userKey;
+        const isAddressedToMe = msg.toUserKey && msg.toUserKey === currentSession.userKey;
+        const toUserObj = msg.toUserKey ? allUsers[msg.toUserKey] : null;
+        const toDisplayName = toUserObj ? toUserObj.name : msg.toUserName;
+
+        const item = document.createElement('div');
+
+        if (msg.type === 'invite') {
+          const isInvited = msg.invitedKeys.includes(currentSession.userKey);
+          const myResp = msg.responses ? msg.responses[currentSession.userKey] : null;
+          const liveSenderNote = (allUsers[msg.authorKey]?.days?.[String(msg.inviteDay)]?.note ?? msg.senderNoteSnapshot ?? '').trim();
+
+          const invitedNamesHtml = msg.invitedKeys
+            .map((k) => {
+              const u = allUsers[k];
+              const nm = u ? u.name : (msg.invitedNamesMap[k] || k);
+              const highlight = k === currentSession.userKey
+                ? 'bg-orange-500/25 border-orange-400 text-orange-200 font-bold'
+                : 'bg-steel-900 border-steel-700 text-zinc-300';
+              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] ${highlight}">${escapeHtml(nm)}</span>`;
+            })
+            .join(' ');
+
+          const confirmedEntries = Object.entries(msg.responses || {}).filter(([, r]) => r && r.choice === 'definitely');
+          const confirmedHtml = confirmedEntries.length > 0
+            ? `<div class="mt-2 pt-2 border-t border-steel-800 text-[11px] text-emerald-300 flex flex-wrap items-center gap-1">
+                <span class="font-bold">✅ Обязательно втухнут:</span>
+                ${confirmedEntries.map(([rk, rv]) => `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">${escapeHtml(allUsers[rk]?.name || rv.userName || rk)}</span>`).join('')}
+              </div>`
+            : '';
+
+          item.className = `rounded-2xl border p-3.5 transition ${
+            isInvited
+              ? 'bg-gradient-to-br from-orange-500/15 via-steel-900 to-steel-900 border-orange-500/60 shadow-lg shadow-orange-500/10'
+              : 'bg-steel-900/95 border-steel-700/90'
+          }`;
+
+          item.innerHTML = `
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-full bg-steel-800 border border-orange-500/40 flex items-center justify-center overflow-hidden shrink-0 text-[10px] text-orange-300">
+                  ${renderAvatarInnerHtml(authorAvatar, authorName, 'text-[10px]')}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${escapeHtml(authorName)}</div>
+                  <div class="text-[10px] font-mono text-zinc-500">${formatChatTimestamp(msg.createdAt)}</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-orange-500/20 border border-orange-500/40 font-mono text-[10px] font-bold text-orange-300 shrink-0">
+                🤝 ${msg.inviteDay} декабря
+              </span>
+            </div>
+
+            <div class="text-xs sm:text-sm font-bold text-orange-200 leading-snug">
+              ${escapeHtml(authorName)} предлагает втухнуть <span class="text-white underline decoration-orange-400 underline-offset-2">${msg.inviteDay} декабря</span>!
+            </div>
+
+            <div class="mt-2 flex flex-wrap items-center gap-1">
+              <span class="text-[11px] text-zinc-400 mr-1">Приглашены:</span>
+              ${invitedNamesHtml}
+            </div>
+
+            ${liveSenderNote ? `
+              <div class="mt-2.5 p-2.5 rounded-xl bg-steel-950/90 border border-steel-800 text-[11px] text-zinc-300 leading-relaxed whitespace-pre-wrap break-words max-h-28 overflow-y-auto chat-scroll">
+                <span class="block text-[10px] font-mono uppercase text-zinc-500 mb-0.5">План втуха на ${msg.inviteDay} декабря:</span>${escapeHtml(liveSenderNote)}
+              </div>
+            ` : ''}
+
+            ${confirmedHtml}
+
+            <div class="invite-actions-slot mt-3"></div>
+          `;
+
+          const actionsSlot = item.querySelector('.invite-actions-slot');
+          if (isInvited) {
+            if (myResp && myResp.choice === 'definitely') {
+              actionsSlot.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-200 font-semibold">
+                  <span>✅ Запись дописана в твой календарь на ${msg.inviteDay} дек.!</span>
+                  <button type="button" class="jump-to-joint-day underline font-mono text-[11px] text-orange-300 hover:text-orange-200 cursor-pointer">Открыть дату →</button>
+                </div>
+              `;
+              actionsSlot.querySelector('.jump-to-joint-day')?.addEventListener('click', () => {
+                jumpToMyCalendarDay(msg.inviteDay);
+              });
+            } else {
+              const btnWrap = document.createElement('div');
+              btnWrap.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+
+              const btnWeWill = document.createElement('button');
+              btnWeWill.type = 'button';
+              btnWeWill.className = 'btn-press py-2 px-3 rounded-xl bg-steel-800 hover:bg-steel-700 text-zinc-200 border border-steel-700 text-xs font-bold transition cursor-pointer';
+              btnWeWill.textContent = 'Мы втухнем';
+              btnWeWill.addEventListener('click', () => {
+                triggerKtoMyToOverlay();
+              });
+
+              const btnDefinitely = document.createElement('button');
+              btnDefinitely.type = 'button';
+              btnDefinitely.className = 'btn-press py-2 px-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-steel-950 text-xs font-extrabold shadow-md shadow-orange-500/20 transition cursor-pointer';
+              btnDefinitely.textContent = 'Мы обязательно втухнем';
+              btnDefinitely.addEventListener('click', async () => {
+                btnDefinitely.disabled = true;
+                btnDefinitely.textContent = 'Записываем...';
+                await acceptVtuhInviteDefinitely(msg.id);
+              });
+
+              btnWrap.appendChild(btnWeWill);
+              btnWrap.appendChild(btnDefinitely);
+              actionsSlot.appendChild(btnWrap);
+            }
+          } else {
+            actionsSlot.innerHTML = `
+              <div class="text-[10px] font-mono text-zinc-500">
+                Кнопки ответа активны у приглашённых участников
+              </div>
+            `;
+          }
+        } else {
+          // Обычное или адресованное текстовое сообщение
+          item.className = `rounded-2xl border p-3 transition ${
+            isAddressedToMe
+              ? 'bg-orange-500/12 border-orange-500/55 shadow-md shadow-orange-500/10'
+              : (isMine ? 'bg-steel-850 border-steel-700 ml-4' : 'bg-steel-900/95 border-steel-800 mr-4')
+          }`;
+
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <button type="button" class="msg-author-chip inline-flex items-center gap-2 min-w-0 text-left hover:opacity-90 cursor-pointer" title="Кликни, чтобы ответить «${escapeHtml(authorName)}»">
+                <span class="w-6 h-6 rounded-full bg-steel-800 border border-steel-700 flex items-center justify-center overflow-hidden shrink-0 text-[10px] text-orange-300">
+                  ${renderAvatarInnerHtml(authorAvatar, authorName, 'text-[10px]')}
+                </span>
+                <span class="text-xs font-bold ${isMine ? 'text-orange-300' : 'text-white'} truncate">${escapeHtml(authorName)}</span>
+              </button>
+              <span class="text-[10px] font-mono text-zinc-500 shrink-0">${formatChatTimestamp(msg.createdAt)}</span>
+            </div>
+            ${toDisplayName ? `
+              <div class="mb-1">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                  isAddressedToMe
+                    ? 'bg-orange-500 text-steel-950'
+                    : 'bg-orange-500/15 text-orange-300 border border-orange-500/30'
+                }">
+                  @${escapeHtml(toDisplayName)}${isAddressedToMe ? ' • тебе' : ''}
+                </span>
+              </div>
+            ` : ''}
+            <div class="text-xs sm:text-sm text-zinc-100 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(msg.text)}</div>
+          `;
+
+          item.querySelector('.msg-author-chip')?.addEventListener('click', () => {
+            if (allUsers[msg.authorKey]) {
+              selectedChatRecipientKey = msg.authorKey;
+              renderChatUsersChips();
+              renderChatRecipientBar();
+              document.getElementById('chat-message-input')?.focus();
+            }
+          });
+        }
+
+        listEl.appendChild(item);
+      });
+
+      if (forceScrollBottom || wasNearBottom) {
+        listEl.scrollTop = listEl.scrollHeight;
+      }
+    }
+
+    async function handleChatSendSubmit(e) {
+      e.preventDefault();
+      if (!currentSession) return;
+
+      const input = document.getElementById('chat-message-input');
+      const sendBtn = document.getElementById('btn-send-chat');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const me = allUsers[currentSession.userKey] || { name: currentSession.name };
+      const recipientObj = selectedChatRecipientKey ? allUsers[selectedChatRecipientKey] : null;
+
+      const payload = {
+        type: 'text',
+        authorKey: currentSession.userKey,
+        authorName: me.name,
+        createdAt: Date.now(),
+        text: text.slice(0, 1000),
+        toUserKey: recipientObj ? recipientObj.userKey : '',
+        toUserName: recipientObj ? recipientObj.name : ''
+      };
+
+      input.value = '';
+      sendBtn.disabled = true;
+
+      try {
+        const newId = await postMessageToFirebaseChat(payload);
+        chatMessages.push(normalizeChatMessage(newId, payload));
+        saveCachedChat();
+        markChatAsRead(currentSession.userKey);
+        renderChatMessages(true);
+        updateChatUnreadBadges();
+      } catch (err) {
+        console.error('Ошибка отправки сообщения:', err);
+        input.value = text;
+        showToast('Не удалось отправить сообщение в базу Firebase');
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    // =========================================================================
+    // «ПРЕДЛОЖИТЬ ВТУХНУТЬ» + «КТО МЫ ТО?» (10 СЕК) + ПУЛЬСАЦИЯ И УВЕДОМЛЕНИЯ
+    // =========================================================================
+    function openProposeVtuhModal() {
+      if (!currentSession) return;
+      proposeSelectedKeys.clear();
+      renderProposeUsersList();
+
+      const modal = document.getElementById('propose-vtuh-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProposeVtuhModal() {
+      const modal = document.getElementById('propose-vtuh-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderProposeUsersList() {
+      const listEl = document.getElementById('propose-users-list');
+      const countEl = document.getElementById('propose-selected-count');
+      const nextBtn = document.getElementById('propose-next-pick-date-btn');
+      const toggleAllBtn = document.getElementById('btn-propose-toggle-all');
+      if (!listEl || !currentSession) return;
+
+      const others = Object.values(allUsers)
+        .filter((u) => u.userKey !== currentSession.userKey)
+        .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+
+      countEl.textContent = `Выбрано: ${proposeSelectedKeys.size}`;
+      nextBtn.disabled = proposeSelectedKeys.size === 0;
+
+      if (others.length === 0) {
+        toggleAllBtn.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="text-xs text-zinc-400 bg-steel-950 border border-steel-800 rounded-xl p-4 text-center">
+            В базе пока нет других зарегистрированных участников. Как только друзья войдут в цех — они появятся здесь!
+          </div>
+        `;
+        return;
+      }
+
+      toggleAllBtn.classList.remove('hidden');
+      toggleAllBtn.textContent = proposeSelectedKeys.size === others.length ? 'Снять выбор' : 'Выбрать всех';
+
+      listEl.innerHTML = '';
+      others.forEach((u) => {
+        const checked = proposeSelectedKeys.has(u.userKey);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = `w-full flex items-center justify-between gap-3 p-2.5 rounded-xl border text-left transition cursor-pointer ${
+          checked
+            ? 'bg-orange-500/15 border-orange-500 text-white'
+            : 'bg-steel-950 hover:bg-steel-800 border-steel-800 text-zinc-300'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-full bg-steel-800 border border-steel-700 flex items-center justify-center overflow-hidden shrink-0 text-xs text-orange-300">
+              ${renderAvatarInnerHtml(u.avatar, u.name, 'text-xs')}
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold truncate">${escapeHtml(u.name)}</div>
+              <div class="text-[11px] font-mono text-zinc-500">${calcUserPoints(u)} б. • ${calcUserCheckedDays(u)} дн.</div>
+            </div>
+          </div>
+          <span class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${
+            checked ? 'bg-orange-500 border-orange-400 text-steel-950' : 'bg-steel-900 border-steel-700 text-transparent'
+          }">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+        `;
+
+        row.addEventListener('click', () => {
+          if (proposeSelectedKeys.has(u.userKey)) {
+            proposeSelectedKeys.delete(u.userKey);
+          } else {
+            proposeSelectedKeys.add(u.userKey);
+          }
+          renderProposeUsersList();
+        });
+
+        listEl.appendChild(row);
+      });
+    }
+
+    function startInviteDatePickMode() {
+      if (!currentSession || proposeSelectedKeys.size === 0) return;
+      invitePickState = {
+        active: true,
+        targetKeys: Array.from(proposeSelectedKeys)
+      };
+      viewingUserKey = currentSession.userKey;
+      chartInspectedUserKey = currentSession.userKey;
+
+      closeProposeVtuhModal();
+      closeChatDrawer();
+      refreshAllUI();
+
+      const banner = document.getElementById('invite-pick-banner');
+      if (banner) {
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      showToast('Кликни на нужную дату в своём календаре!');
+    }
+
+    function cancelInviteDatePickMode() {
+      if (!invitePickState.active) return;
+      invitePickState = { active: false, targetKeys: [] };
+      refreshAllUI();
+    }
+
+    function renderInvitePickBanner() {
+      const banner = document.getElementById('invite-pick-banner');
+      const targetsEl = document.getElementById('invite-pick-targets');
+      if (!banner || !targetsEl) return;
+
+      if (!invitePickState.active || !currentSession || viewingUserKey !== currentSession.userKey) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const names = invitePickState.targetKeys
+        .map((k) => allUsers[k]?.name || k)
+        .join(', ');
+      targetsEl.textContent = names;
+      banner.classList.remove('hidden');
+    }
+
+    async function sendVtuhInviteForDay(day) {
+      if (!currentSession || !invitePickState.active || invitePickState.targetKeys.length === 0) return;
+
+      const targetKeys = [...invitePickState.targetKeys];
+      invitePickState = { active: false, targetKeys: [] };
+
+      const me = allUsers[currentSession.userKey] || {
+        userKey: currentSession.userKey,
+        name: currentSession.name,
+        days: createEmptyDays()
+      };
+      const myDay = me.days?.[String(day)] || { intensity: 0, note: '' };
+      const invitedNamesMap = {};
+      targetKeys.forEach((k) => {
+        invitedNamesMap[k] = allUsers[k]?.name || k;
+      });
+
+      const payload = {
+        type: 'invite',
+        authorKey: currentSession.userKey,
+        authorName: me.name,
+        createdAt: Date.now(),
+        text: `${me.name} предлагает втухнуть ${day} декабря`,
+        inviteDay: day,
+        invitedKeys: targetKeys,
+        invitedNamesMap,
+        senderNoteSnapshot: (myDay.note || '').slice(0, NOTE_MAX_LENGTH),
+        senderIntensitySnapshot: Number(myDay.intensity) || 0,
+        responses: {}
+      };
+
+      refreshAllUI();
+
+      try {
+        const newId = await postMessageToFirebaseChat(payload);
+        chatMessages.push(normalizeChatMessage(newId, payload));
+        saveCachedChat();
+        openChatDrawer();
+        showToast(`Предложение втухнуть ${day} декабря отправлено в чат!`);
+      } catch (err) {
+        console.error('Ошибка отправки приглашения:', err);
+        showToast('Не удалось отправить приглашение в базу Firebase');
+      }
+    }
+
+    function triggerKtoMyToOverlay() {
+      const overlay = document.getElementById('kto-my-to-overlay');
+      if (!overlay) return;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+
+      if (ktoMyToTimer) {
+        clearTimeout(ktoMyToTimer);
+      }
+      ktoMyToTimer = setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        ktoMyToTimer = null;
+      }, 10000);
+    }
+
+    async function acceptVtuhInviteDefinitely(msgId) {
+      if (!currentSession) return;
+
+      await Promise.all([fetchAllUsersFromFirebase(true), fetchChatFromFirebase(true)]);
+      const msg = chatMessages.find((m) => m.id === msgId);
+      if (!msg || msg.type !== 'invite') return;
+      if (!msg.invitedKeys.includes(currentSession.userKey)) return;
+
+      const day = Number(msg.inviteDay);
+      if (!day || day < 1 || day > 31) return;
+
+      let me = allUsers[currentSession.userKey];
+      if (!me) {
+        me = {
+          userKey: currentSession.userKey,
+          name: currentSession.name,
+          pass: currentSession.pass,
+          avatar: '',
+          days: createEmptyDays(),
+          updatedAt: Date.now()
+        };
+      }
+
+      const senderObj = allUsers[msg.authorKey];
+      const senderName = senderObj?.name || msg.authorName || 'Сосед';
+      const senderDayObj = senderObj?.days?.[String(day)];
+      const senderLiveNote = (senderDayObj?.note ?? msg.senderNoteSnapshot ?? '').trim();
+      const senderIntensity = Number(senderDayObj?.intensity) || Number(msg.senderIntensitySnapshot) || 1;
+
+      const key = String(day);
+      if (!me.days[key]) {
+        me.days[key] = { intensity: 0, lastIntensity: 3, note: '', jointPartners: [], jointUpdatedAt: 0 };
+      }
+
+      const textToAppend = senderLiveNote
+        ? senderLiveNote
+        : `Совместный втух с ${senderName}`;
+
+      const existingNote = (me.days[key].note || '').trim();
+      if (!existingNote) {
+        me.days[key].note = textToAppend.slice(0, NOTE_MAX_LENGTH);
+      } else if (!existingNote.includes(textToAppend)) {
+        const combined = `${existingNote}\n\n[Совместно с ${senderName}]: ${textToAppend}`;
+        me.days[key].note = combined.slice(0, NOTE_MAX_LENGTH);
+      }
+
+      if ((Number(me.days[key].intensity) || 0) === 0) {
+        const newLvl = Math.min(5, Math.max(1, senderIntensity));
+        me.days[key].intensity = newLvl;
+        me.days[key].lastIntensity = newLvl;
+      }
+
+      const now = Date.now();
+      const partnersSet = new Set(Array.isArray(me.days[key].jointPartners) ? me.days[key].jointPartners : []);
+      partnersSet.add(senderName);
+      me.days[key].jointPartners = Array.from(partnersSet);
+      me.days[key].jointUpdatedAt = now;
+
+      const responseRecord = {
+        choice: 'definitely',
+        userKey: currentSession.userKey,
+        userName: me.name,
+        respondedAt: now
+      };
+
+      try {
+        await Promise.all([
+          saveUserToFirebase(me),
+          fetch(`${DB_BASE_URL}/chat/${encodeURIComponent(msg.id)}/responses/${encodeURIComponent(currentSession.userKey)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(responseRecord)
+          })
+        ]);
+
+        if (!msg.responses) msg.responses = {};
+        msg.responses[currentSession.userKey] = responseRecord;
+        lastRenderedChatSig = '';
+        saveCachedChat();
+
+        const eventKey = `${msg.id}_${currentSession.userKey}`;
+        markJointEventNotified(currentSession.userKey, eventKey);
+
+        viewingUserKey = currentSession.userKey;
+        chartInspectedUserKey = currentSession.userKey;
+        refreshAllUI();
+
+        showJointAlertCard(
+          `🤝 Совместный втух на ${day} декабря!`,
+          `Данные из описания «${senderName}» дописаны в твой календарь. Дата ${day} декабря теперь пульсирует!`,
+          day
+        );
+      } catch (err) {
+        console.error('Ошибка подтверждения совместного втуха:', err);
+        showToast('Ошибка сохранения в Firebase');
+        lastRenderedChatSig = '';
+        renderChatMessages(false);
+      }
+    }
+
+    function getJointStateForUserDay(userKey, day) {
+      const partnersSet = new Set();
+      let latestTs = 0;
+
+      const u = allUsers[userKey];
+      const dayEntry = u?.days?.[String(day)];
+      if (dayEntry) {
+        if (Array.isArray(dayEntry.jointPartners)) {
+          dayEntry.jointPartners.forEach((p) => { if (p) partnersSet.add(p); });
+        }
+        if (Number(dayEntry.jointUpdatedAt) > latestTs) {
+          latestTs = Number(dayEntry.jointUpdatedAt);
+        }
+      }
+
+      chatMessages.forEach((m) => {
+        if (m.type !== 'invite' || Number(m.inviteDay) !== Number(day) || !m.responses) return;
+
+        if (m.authorKey === userKey) {
+          Object.entries(m.responses).forEach(([rk, rv]) => {
+            if (rv && rv.choice === 'definitely') {
+              partnersSet.add(allUsers[rk]?.name || rv.userName || rk);
+              const rTs = Number(rv.respondedAt) || Number(m.createdAt) || 1;
+              if (rTs > latestTs) latestTs = rTs;
+            }
+          });
+        } else if (m.responses[userKey] && m.responses[userKey].choice === 'definitely') {
+          partnersSet.add(allUsers[m.authorKey]?.name || m.authorName || 'Сосед');
+          const rTs = Number(m.responses[userKey].respondedAt) || Number(m.createdAt) || 1;
+          if (rTs > latestTs) latestTs = rTs;
+        }
+      });
+
+      return {
+        isJoint: partnersSet.size > 0,
+        partners: Array.from(partnersSet),
+        latestTs
+      };
+    }
+
+    function getSeenJointDayTs(userKey, day) {
+      if (!userKey) return 0;
+      try {
+        const map = JSON.parse(localStorage.getItem(`vtuhanie_seen_joint_days_${userKey}`) || '{}');
+        return Number(map[String(day)]) || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function markJointDaySeen(userKey, day, ts = Date.now()) {
+      if (!userKey) return;
+      try {
+        const storageKey = `vtuhanie_seen_joint_days_${userKey}`;
+        const map = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        map[String(day)] = Math.max(Number(map[String(day)]) || 0, ts, Date.now());
+        localStorage.setItem(storageKey, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getNotifiedJointEventsMap(userKey) {
+      try {
+        return JSON.parse(localStorage.getItem(`vtuhanie_notified_joint_${userKey}`) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markJointEventNotified(userKey, eventKey) {
+      if (!userKey || !eventKey) return;
+      try {
+        const storageKey = `vtuhanie_notified_joint_${userKey}`;
+        const map = getNotifiedJointEventsMap(userKey);
+        map[eventKey] = Date.now();
+        localStorage.setItem(storageKey, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function checkNewJointApprovalNotifications() {
+      if (!currentSession) return;
+      const myKey = currentSession.userKey;
+      const notified = getNotifiedJointEventsMap(myKey);
+      const now = Date.now();
+
+      chatMessages.forEach((m) => {
+        if (m.type !== 'invite' || !m.responses) return;
+        const day = Number(m.inviteDay);
+        if (!day) return;
+
+        Object.entries(m.responses).forEach(([rk, rv]) => {
+          if (!rv || rv.choice !== 'definitely') return;
+          const involvesMe = (m.authorKey === myKey && rk !== myKey) || (rk === myKey);
+          if (!involvesMe) return;
+
+          const eventKey = `${m.id}_${rk}`;
+          if (notified[eventKey]) return;
+
+          markJointEventNotified(myKey, eventKey);
+          const respondedAt = Number(rv.respondedAt) || 0;
+          // Показываем всплывающее оповещение для свежих одобрений (до 48 часов)
+          if (now - respondedAt < 48 * 3600 * 1000) {
+            const partnerName = m.authorKey === myKey
+              ? (allUsers[rk]?.name || rv.userName || rk)
+              : (allUsers[m.authorKey]?.name || m.authorName || 'Сосед');
+
+            const title = `🤝 Совместный втух одобрен: ${day} декабря!`;
+            const body = m.authorKey === myKey
+              ? `Участник «${partnerName}» нажал «Мы обязательно втухнем»! Дата ${day} декабря пульсирует в календаре.`
+              : `Запись от «${partnerName}» добавлена на ${day} декабря!`;
+            showJointAlertCard(title, body, day);
+          }
+        });
+      });
+    }
+
+    function jumpToMyCalendarDay(day) {
+      if (!currentSession) return;
+      closeChatDrawer();
+      viewingUserKey = currentSession.userKey;
+      chartInspectedUserKey = currentSession.userKey;
+      refreshAllUI();
+      const cell = document.getElementById(`calendar-day-card-${day}`);
+      if (cell) {
+        cell.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function showJointAlertCard(title, body, day) {
+      const container = document.getElementById('joint-alerts-container');
+      if (!container) return;
+
+      const card = document.createElement('div');
+      card.className = 'pointer-events-auto bg-steel-900/95 border-2 border-orange-500 rounded-2xl p-4 shadow-[0_12px_40px_rgba(249,115,22,0.4)] backdrop-blur-md transition-all duration-300';
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="text-xs sm:text-sm font-extrabold text-orange-300">${escapeHtml(title)}</div>
+          <button type="button" class="alert-close-btn text-zinc-400 hover:text-white text-xs px-1.5 py-0.5 rounded hover:bg-steel-800 cursor-pointer">✕</button>
+        </div>
+        <p class="text-xs text-zinc-200 mt-1.5 leading-relaxed">${escapeHtml(body)}</p>
+        <div class="mt-3 flex items-center justify-end gap-2">
+          <button type="button" class="alert-jump-btn btn-press px-3 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-steel-950 font-extrabold text-xs cursor-pointer">
+            Перейти к ${day} декабря →
+          </button>
+        </div>
+      `;
+
+      const removeCard = () => {
+        card.classList.add('opacity-0', 'translate-x-4');
+        setTimeout(() => card.remove(), 220);
+      };
+
+      card.querySelector('.alert-close-btn')?.addEventListener('click', removeCard);
+      card.querySelector('.alert-jump-btn')?.addEventListener('click', () => {
+        jumpToMyCalendarDay(day);
+        removeCard();
+      });
+
+      container.appendChild(card);
+      setTimeout(() => {
+        if (card.parentNode) removeCard();
+      }, 14000);
+    }
+
     function setupLogoFallbacks() {
       const authImg = document.getElementById('brand-logo-img');
       const authFallback = document.getElementById('brand-logo-fallback');
@@ -2508,11 +4172,13 @@
     document.addEventListener('DOMContentLoaded', async () => {
       setupLogoFallbacks();
       loadCachedUsers();
+      loadCachedChat();
 
       try {
         const lastCreds = JSON.parse(localStorage.getItem(LAST_CREDS_STORAGE_KEY) || 'null');
         if (lastCreds) {
           document.getElementById('input-username').value = lastCreds.name || '';
+          updateUsernameCounter(lastCreds.name || '');
           document.getElementById('input-password').value = lastCreds.pass || '';
           updatePasswordSlots(lastCreds.pass || '');
         }
@@ -2522,7 +4188,10 @@
         hideAuthError();
         updatePasswordSlots(e.target.value);
       });
-      document.getElementById('input-username').addEventListener('input', hideAuthError);
+      document.getElementById('input-username').addEventListener('input', (e) => {
+        hideAuthError();
+        updateUsernameCounter(e.target.value);
+      });
       document.getElementById('auth-form').addEventListener('submit', handleLoginSubmit);
 
       document.getElementById('btn-logout').addEventListener('click', logoutUser);
@@ -2531,10 +4200,95 @@
       document.getElementById('btn-refresh-sync').addEventListener('click', async () => {
         const icon = document.getElementById('refresh-icon');
         icon.classList.add('animate-spin');
-        await fetchAllUsersFromFirebase(false);
+        await Promise.all([fetchAllUsersFromFirebase(false), fetchChatFromFirebase(false)]);
         setTimeout(() => icon.classList.remove('animate-spin'), 400);
-        showToast('Данные синхронизированы с цехом');
+        showToast('Данные и чат синхронизированы с цехом');
       });
+
+      // Кнопки открытия/закрытия бокового чата и адресации
+      document.getElementById('btn-open-chat-header').addEventListener('click', openChatDrawer);
+      document.getElementById('btn-floating-chat-tab').addEventListener('click', openChatDrawer);
+      document.getElementById('btn-close-chat').addEventListener('click', closeChatDrawer);
+      document.getElementById('chat-drawer-backdrop').addEventListener('click', closeChatDrawer);
+      document.getElementById('btn-clear-chat-recipient').addEventListener('click', () => {
+        selectedChatRecipientKey = null;
+        renderChatUsersChips();
+        renderChatRecipientBar();
+      });
+      document.getElementById('chat-form').addEventListener('submit', handleChatSendSubmit);
+      document.getElementById('chat-message-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          document.getElementById('chat-form').requestSubmit();
+        }
+      });
+
+      // Кнопки профиля и загрузки аватарки
+      document.getElementById('btn-open-profile').addEventListener('click', openProfileModal);
+      document.getElementById('btn-open-profile-chat').addEventListener('click', openProfileModal);
+      document.getElementById('profile-modal-close').addEventListener('click', closeProfileModal);
+      document.getElementById('profile-cancel-btn').addEventListener('click', closeProfileModal);
+      document.getElementById('profile-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'profile-modal') closeProfileModal();
+      });
+      document.getElementById('profile-name-input').addEventListener('input', (e) => {
+        document.getElementById('profile-name-counter').textContent = `${e.target.value.length} / ${USERNAME_MAX_LENGTH}`;
+        renderProfileDraftAvatar(e.target.value);
+      });
+      document.getElementById('btn-upload-avatar').addEventListener('click', () => {
+        document.getElementById('profile-avatar-file').click();
+      });
+      document.getElementById('profile-avatar-file').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          profileDraftAvatar = await compressImageToAvatarDataUrl(file);
+          document.getElementById('profile-avatar-url').value = '';
+          renderProfileDraftAvatar(document.getElementById('profile-name-input').value);
+          openProfilePresetsHighlight();
+        } catch (err) {
+          const errBox = document.getElementById('profile-error');
+          errBox.textContent = err.message || 'Не удалось обработать картинку';
+          errBox.classList.remove('hidden');
+        } finally {
+          e.target.value = '';
+        }
+      });
+      document.getElementById('profile-avatar-url').addEventListener('input', (e) => {
+        const v = e.target.value.trim();
+        if (/^https?:\/\/.+/i.test(v)) {
+          profileDraftAvatar = v;
+          renderProfileDraftAvatar(document.getElementById('profile-name-input').value);
+          openProfilePresetsHighlight();
+        }
+      });
+      document.getElementById('btn-clear-avatar').addEventListener('click', () => {
+        profileDraftAvatar = '';
+        document.getElementById('profile-avatar-url').value = '';
+        renderProfileDraftAvatar(document.getElementById('profile-name-input').value);
+        openProfilePresetsHighlight();
+      });
+      document.getElementById('profile-save-btn').addEventListener('click', saveProfileChanges);
+
+      // Кнопки «Предложить втухнуть»
+      document.getElementById('btn-propose-vtuh-header').addEventListener('click', openProposeVtuhModal);
+      document.getElementById('btn-propose-vtuh-chat').addEventListener('click', openProposeVtuhModal);
+      document.getElementById('propose-modal-close').addEventListener('click', closeProposeVtuhModal);
+      document.getElementById('propose-cancel-btn').addEventListener('click', closeProposeVtuhModal);
+      document.getElementById('propose-vtuh-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'propose-vtuh-modal') closeProposeVtuhModal();
+      });
+      document.getElementById('btn-propose-toggle-all').addEventListener('click', () => {
+        const others = Object.values(allUsers).filter((u) => currentSession && u.userKey !== currentSession.userKey);
+        if (proposeSelectedKeys.size === others.length) {
+          proposeSelectedKeys.clear();
+        } else {
+          others.forEach((u) => proposeSelectedKeys.add(u.userKey));
+        }
+        renderProposeUsersList();
+      });
+      document.getElementById('propose-next-pick-date-btn').addEventListener('click', startInviteDatePickMode);
+      document.getElementById('btn-cancel-invite-pick').addEventListener('click', cancelInviteDatePickMode);
 
       const backToMe = () => {
         if (!currentSession) return;
@@ -2554,16 +4308,22 @@
 
       // Модалка заметки и глубины затупа
       document.getElementById('modal-close').addEventListener('click', closeNoteModal);
+      document.getElementById('modal-readonly-close-btn').addEventListener('click', closeNoteModal);
       document.getElementById('note-modal').addEventListener('click', (e) => {
         if (e.target.id === 'note-modal') closeNoteModal();
       });
+      document.getElementById('modal-note-input').addEventListener('input', updateNoteModalCounter);
       document.getElementById('modal-clear-note').addEventListener('click', () => {
         document.getElementById('modal-note-input').value = '';
+        updateNoteModalCounter();
       });
       document.querySelectorAll('.quick-tag').forEach((tagBtn) => {
         tagBtn.addEventListener('click', () => {
           const input = document.getElementById('modal-note-input');
-          input.value = tagBtn.textContent;
+          const cur = input.value.trim();
+          const addition = tagBtn.textContent;
+          input.value = cur ? `${cur}\n${addition}`.slice(0, NOTE_MAX_LENGTH) : addition;
+          updateNoteModalCounter();
           if (modalSelectedIntensity === 0) {
             modalSelectedIntensity = 1;
             renderModalIntensityButtons(true);
@@ -2580,15 +4340,16 @@
               userKey: currentSession.userKey,
               name: currentSession.name,
               pass: currentSession.pass,
+              avatar: '',
               days: createEmptyDays(),
               updatedAt: Date.now()
             };
           }
           const dayToSave = activeModalDay;
-          const noteText = document.getElementById('modal-note-input').value.trim();
+          const noteText = document.getElementById('modal-note-input').value.trim().slice(0, NOTE_MAX_LENGTH);
           const key = String(dayToSave);
           if (!me.days[key]) {
-            me.days[key] = { intensity: 0, lastIntensity: 1, note: '' };
+            me.days[key] = { intensity: 0, lastIntensity: 1, note: '', jointPartners: [], jointUpdatedAt: 0 };
           }
           me.days[key].note = noteText;
 
@@ -2619,6 +4380,10 @@
         if (e.key === 'Escape') {
           closeNoteModal();
           closeGiftModal();
+          closeProfileModal();
+          closeProposeVtuhModal();
+          if (invitePickState.active) cancelInviteDatePickMode();
+          if (isChatDrawerOpen) closeChatDrawer();
         }
       });
 
@@ -2634,6 +4399,7 @@
               userKey: savedSession.userKey,
               name: savedSession.name,
               pass: savedSession.pass,
+              avatar: '',
               days: createEmptyDays(),
               updatedAt: Date.now()
             };
@@ -2642,7 +4408,7 @@
         }
       } catch (e) {}
 
-      await fetchAllUsersFromFirebase(false);
+      await Promise.all([fetchAllUsersFromFirebase(false), fetchChatFromFirebase(false)]);
     });
   </script>
 </body>
