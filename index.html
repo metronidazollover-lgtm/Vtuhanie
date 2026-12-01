@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Календарь втухания — Декабрь 2026</title>
+  <title>ВТУХОМЕТР — Календарь втухания (Декабрь 2026)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -18,12 +18,12 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            graphite: {
-              950: '#0d0e11',
-              900: '#13151a',
-              850: '#181b21',
-              800: '#1f232b',
-              700: '#2c313d',
+            steel: {
+              950: '#09090b',
+              900: '#111114',
+              850: '#16161b',
+              800: '#1e1e24',
+              700: '#2b2b34',
             }
           }
         }
@@ -31,10 +31,9 @@
     };
   </script>
   <style>
-    /* Плавные переходы и кастомный скроллбар */
     body {
-      background-color: #0d0e11;
-      color: #f3f4f6;
+      background-color: #09090b;
+      color: #f4f4f5;
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
@@ -43,281 +42,478 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Тепловая карта интенсивности для карточек дней */
-    .level-0 {
-      background: linear-gradient(180deg, rgba(24, 27, 33, 0.9) 0%, rgba(19, 21, 26, 0.95) 100%);
-      border-color: #262a34;
-    }
-    .level-1 {
-      background: linear-gradient(180deg, rgba(234, 179, 8, 0.12) 0%, rgba(24, 27, 33, 0.96) 100%);
-      border-color: rgba(234, 179, 8, 0.35);
-    }
-    .level-2 {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.20) 0%, rgba(26, 25, 22, 0.96) 100%);
-      border-color: rgba(245, 158, 11, 0.5);
-    }
-    .level-3 {
-      background: linear-gradient(180deg, rgba(249, 115, 22, 0.28) 0%, rgba(30, 23, 19, 0.96) 100%);
-      border-color: rgba(249, 115, 22, 0.65);
-    }
-    .level-4 {
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.34) 0%, rgba(34, 20, 20, 0.97) 100%);
-      border-color: rgba(239, 68, 68, 0.78);
-    }
-    .level-5 {
-      background: linear-gradient(180deg, rgba(220, 38, 38, 0.48) 0%, rgba(45, 16, 18, 0.98) 100%);
-      border-color: #ef4444;
-      box-shadow: 0 0 22px -6px rgba(239, 68, 68, 0.45);
+    /* Слияние чёрного фона логотипа с интерфейсом */
+    .logo-blend {
+      mix-blend-mode: lighten;
     }
 
-    /* Промышленная полосатая текстура для пустых ячеек */
+    /* Индустриальная металлическая текстура для фолбэк-логотипа */
+    .rust-text {
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 52%, #9a3412 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 24px rgba(234, 88, 12, 0.35);
+    }
+
+    /* Тепловая карта интенсивности для ячеек декабря */
+    .level-0 {
+      background: linear-gradient(180deg, rgba(22, 22, 27, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
+      border-color: #24242c;
+    }
+    .level-1 {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.14) 0%, rgba(22, 22, 27, 0.96) 100%);
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+    .level-2 {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.22) 0%, rgba(25, 22, 19, 0.96) 100%);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .level-3 {
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.32) 0%, rgba(30, 21, 16, 0.97) 100%);
+      border-color: rgba(249, 115, 22, 0.72);
+    }
+    .level-4 {
+      background: linear-gradient(180deg, rgba(234, 88, 12, 0.44) 0%, rgba(36, 18, 13, 0.98) 100%);
+      border-color: rgba(234, 88, 12, 0.88);
+    }
+    .level-5 {
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.52) 0%, rgba(44, 14, 14, 0.98) 100%);
+      border-color: #f97316;
+      box-shadow: 0 0 24px -6px rgba(249, 115, 22, 0.55);
+    }
+
+    /* Промышленная штриховка пустых ячеек */
     .empty-slot {
       background-image: repeating-linear-gradient(
         -45deg,
-        rgba(255, 255, 255, 0.015),
-        rgba(255, 255, 255, 0.015) 8px,
+        rgba(249, 115, 22, 0.03),
+        rgba(249, 115, 22, 0.03) 8px,
         transparent 8px,
         transparent 16px
       );
     }
 
-    /* Анимация нажатия */
     .btn-press:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
-    /* Кастомный скроллбар для горизонтальной прокрутки сетки на узких экранах */
-    .calendar-scroll::-webkit-scrollbar {
+    .calendar-scroll::-webkit-scrollbar,
+    .neighbors-scroll::-webkit-scrollbar {
       height: 6px;
     }
-    .calendar-scroll::-webkit-scrollbar-track {
-      background: #13151a;
+    .calendar-scroll::-webkit-scrollbar-track,
+    .neighbors-scroll::-webkit-scrollbar-track {
+      background: #111114;
       border-radius: 999px;
     }
-    .calendar-scroll::-webkit-scrollbar-thumb {
-      background: #2c313d;
+    .calendar-scroll::-webkit-scrollbar-thumb,
+    .neighbors-scroll::-webkit-scrollbar-thumb {
+      background: #2b2b34;
       border-radius: 999px;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body class="min-h-screen antialiased selection:bg-orange-500/30 selection:text-orange-200">
 
-  <!-- Основной контейнер -->
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+  <!-- ===================================================================== -->
+  <!-- ЭКРАН 1: АВТОРИЗАЦИЯ / РЕГИСТРАЦИЯ ПО ФАНУ                            -->
+  <!-- ===================================================================== -->
+  <section id="auth-screen" class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative overflow-hidden">
+    <!-- Фоновое индустриальное свечение -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="w-[520px] h-[320px] rounded-full bg-orange-600/10 blur-[120px]"></div>
+    </div>
 
-    <!-- Верхняя панель заголовка и управления -->
-    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-graphite-800">
-      <div class="flex items-start sm:items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/10">
-          <!-- Иконка индикатора втухания (батарея / молния) -->
-          <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-          </svg>
-        </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
-              Календарь втухания
-            </h1>
-            <span class="px-2.5 py-0.5 text-xs font-mono font-bold uppercase tracking-wider rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">
-              Декабрь 2026
-            </span>
+    <div class="w-full max-w-xl relative z-10 flex flex-col items-center">
+      <!-- Центральный логотип «ВТУХОМЕТР» -->
+      <div class="w-full flex flex-col items-center justify-center mb-4 sm:mb-6 select-none">
+        <img
+          id="brand-logo-img"
+          src="1796144090374.jpg"
+          alt="ВТУХОМЕТР"
+          class="w-full max-w-[460px] h-auto object-contain logo-blend drop-shadow-[0_10px_30px_rgba(234,88,12,0.22)]"
+          onerror="this.style.display='none'; document.getElementById('brand-logo-fallback').classList.remove('hidden');"
+        />
+        <!-- Фолбэк-логотип в индустриальном стиле, если картинка 1796144090374.jpg не найдена рядом с index.html -->
+        <div id="brand-logo-fallback" class="hidden text-center py-3">
+          <div class="inline-block px-4 py-1 mb-2 rounded-full border border-orange-500/30 bg-orange-500/10 text-[11px] font-mono uppercase tracking-[0.25em] text-orange-400">
+            ЦЕХОВОЙ УЧЁТ ЗАТУПОВ • 2026
           </div>
-          <p class="text-xs sm:text-sm text-gray-400 mt-1">
-            Ставь галочки, отмечай глубину затупа (1–5) и фиксируй декабрьский КПД втухания.
-          </p>
+          <h1 class="text-4xl sm:text-6xl font-black tracking-tighter uppercase rust-text">
+            ВТУХОМЕТР
+          </h1>
         </div>
       </div>
 
-      <!-- Кнопки действий -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-        <button id="btn-demo" type="button" class="btn-press inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-graphite-800 hover:bg-graphite-700 text-gray-200 border border-graphite-700 transition cursor-pointer">
-          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-          </svg>
-          <span>Демо-заполнение</span>
-        </button>
+      <!-- Карточка входа -->
+      <div class="w-full max-w-md bg-steel-900/95 border border-steel-700/80 rounded-2xl p-6 sm:p-7 shadow-2xl backdrop-blur-md">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Проходная втухания</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Никаких почт. Новое имя создастся само, старое — откроется по коду.</p>
+          </div>
+          <div id="db-status-dot" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-steel-950 border border-steel-800 text-[11px] font-mono text-zinc-400" title="Статус подключения к общей базе">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>Подключение...</span>
+          </div>
+        </div>
 
-        <button id="btn-copy-report" type="button" class="btn-press inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-500 hover:bg-amber-400 text-graphite-950 font-semibold transition shadow-md shadow-amber-500/15 cursor-pointer">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span>Скопировать отчёт</span>
-        </button>
+        <form id="auth-form" class="space-y-4" novalidate>
+          <!-- Поле 1: Имя (позывной) -->
+          <div>
+            <label for="input-username" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
+              Имя (позывной)
+            </label>
+            <input
+              id="input-username"
+              type="text"
+              maxlength="20"
+              autocomplete="off"
+              placeholder="Например: Михалыч, Токарь, Урса"
+              class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 px-4 py-3 text-sm sm:text-base text-white placeholder-zinc-600 outline-none transition"
+            />
+          </div>
 
-        <button id="btn-reset" type="button" class="btn-press inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-graphite-900 hover:bg-red-950/50 text-gray-400 hover:text-red-300 border border-graphite-800 hover:border-red-800/60 transition cursor-pointer">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-          </svg>
-          <span>Сбросить</span>
-        </button>
+          <!-- Поле 2: Пароль строго из 3 букв -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-password" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                Пароль (строго 3 буквы!)
+              </label>
+              <span id="pass-counter" class="font-mono text-xs font-bold text-zinc-500 tabular-nums">0 / 3</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <input
+                id="input-password"
+                type="text"
+                maxlength="3"
+                autocomplete="off"
+                placeholder="ВТУ"
+                class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 px-4 py-3 font-mono text-lg font-extrabold tracking-[0.35em] uppercase text-orange-400 placeholder-zinc-700 outline-none transition text-center"
+              />
+
+              <!-- Живой индикатор из 3 ячеек-букв -->
+              <div class="grid grid-cols-3 gap-2" aria-hidden="true">
+                <div id="char-slot-0" class="h-12 rounded-xl bg-steel-950 border border-steel-700 flex items-center justify-center font-mono text-lg font-black text-zinc-600 transition">
+                  •
+                </div>
+                <div id="char-slot-1" class="h-12 rounded-xl bg-steel-950 border border-steel-700 flex items-center justify-center font-mono text-lg font-black text-zinc-600 transition">
+                  •
+                </div>
+                <div id="char-slot-2" class="h-12 rounded-xl bg-steel-950 border border-steel-700 flex items-center justify-center font-mono text-lg font-black text-zinc-600 transition">
+                  •
+                </div>
+              </div>
+            </div>
+
+            <p id="pass-hint" class="text-[11px] text-zinc-500 mt-2">
+              Только 3 буквы (кириллица или латиница, без цифр и пробелов). Примеры: <span class="font-mono text-zinc-400">ВТУ, ЛОЛ, КЕК, XYZ</span>.
+            </p>
+          </div>
+
+          <!-- Сообщение об ошибке валидации / неверного пароля -->
+          <div id="auth-error" class="hidden rounded-xl bg-red-950/60 border border-red-700/70 px-3.5 py-2.5 text-xs text-red-200 flex items-center gap-2">
+            <svg class="w-4 h-4 text-red-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="auth-error-text">Ошибка</span>
+          </div>
+
+          <!-- Кнопка входа -->
+          <button
+            id="btn-login"
+            type="submit"
+            class="btn-press w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-steel-950 font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-orange-600/25 transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>Войти в цех втухания</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Быстрый список уже зарегистрированных участников (если есть в базе) -->
+        <div id="auth-existing-users-wrap" class="hidden mt-5 pt-4 border-t border-steel-800">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+            Уже в смене (кликни, чтобы подставить имя):
+          </div>
+          <div id="auth-existing-users" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ЭКРАН 2: ОСНОВНОЕ ПРИЛОЖЕНИЕ (КАЛЕНДАРЬ И СОСЕДИ)                     -->
+  <!-- ===================================================================== -->
+  <div id="app-screen" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7">
+
+    <!-- ШАПКА САЙТА -->
+    <header class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Лого + Текущий просматриваемый профиль -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-black border border-orange-500/35 flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              src="1796144090374.jpg"
+              alt="ВТУХОМЕТР"
+              class="w-full h-full object-cover logo-blend"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-mono font-black text-orange-500 text-sm">ВТХ</span>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 id="header-viewing-title" class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
+                Втухание: —
+              </h1>
+              <span id="header-viewing-badge" class="px-2.5 py-0.5 text-xs font-mono font-bold rounded-lg bg-orange-500/15 text-orange-400 border border-orange-500/35">
+                Это ты
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-0.5 flex flex-wrap items-center gap-x-2">
+              <span>Декабрь 2026</span>
+              <span class="text-zinc-600">•</span>
+              <span id="header-logged-as" class="text-zinc-400">Авторизован как: <strong class="text-zinc-200">—</strong></span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Кнопки управления в шапке -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-my-calendar"
+            type="button"
+            class="hidden btn-press inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 hover:bg-orange-400 text-steel-950 transition shadow-md shadow-orange-500/20 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Мой календарь</span>
+          </button>
+
+          <button
+            id="btn-copy-report"
+            type="button"
+            class="btn-press inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-steel-800 hover:bg-steel-700 text-zinc-200 border border-steel-700 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Скопировать сводку</span>
+          </button>
+
+          <button
+            id="btn-logout"
+            type="button"
+            class="btn-press inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-steel-950 hover:bg-red-950/50 text-zinc-400 hover:text-red-300 border border-steel-800 hover:border-red-800/60 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            <span>Выйти</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ПАНЕЛЬ СОСЕДЕЙ ПО ВТУХАНИЮ (вкладки всех зарегистрированных) -->
+      <div class="mt-4 pt-4 border-t border-steel-800">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+            Соседи по втуханию (<span id="neighbors-count">0</span>)
+          </span>
+          <span class="text-[11px] text-zinc-500 hidden sm:inline">Нажми на участника, чтобы посмотреть его декабрь</span>
+        </div>
+        <div id="neighbors-list" class="neighbors-scroll flex items-center gap-2 overflow-x-auto pb-1.5">
+          <!-- Вкладки участников рендерятся из базы -->
+        </div>
       </div>
     </header>
 
-    <!-- Дашборд статистики -->
-    <section aria-label="Статистика втухания" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4 my-6">
+    <!-- Баннер режима чтения при просмотре соседа -->
+    <div id="readonly-banner" class="hidden mt-4 rounded-xl bg-orange-500/10 border border-orange-500/35 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-orange-200">
+        <svg class="w-5 h-5 text-orange-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Ты смотришь чужой календарь (<strong id="readonly-owner-name" class="text-white">—</strong>) в режиме «только для чтения».</span>
+      </div>
+      <button id="btn-banner-back" type="button" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-steel-950 font-bold text-xs transition cursor-pointer">
+        Вернуться к себе
+      </button>
+    </div>
 
-      <!-- Карточка 1: Общий индекс втухания и шкала -->
-      <div class="bg-graphite-900 border border-graphite-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+    <!-- ДАШБОРД СТАТИСТИКИ ВЫБРАННОГО УЧАСТНИКА -->
+    <section aria-label="Статистика втухания" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5 my-5">
+
+      <!-- Карточка 1: Общий индекс -->
+      <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Общий индекс втухания</span>
-          <span id="stat-percent-badge" class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 tabular-nums">0%</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Общий индекс</span>
+          <span id="stat-percent-badge" class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-400 tabular-nums">0%</span>
         </div>
-        <div class="my-2.5 flex items-baseline gap-2">
-          <span id="stat-total-points" class="font-mono text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0</span>
-          <span class="font-mono text-sm text-gray-500 tabular-nums">/ 155 баллов</span>
+        <div class="my-2 flex items-baseline gap-2">
+          <span id="stat-total-points" class="font-mono text-3xl sm:text-4xl font-black text-white tabular-nums">0</span>
+          <span class="font-mono text-sm text-zinc-500 tabular-nums">/ 155 б.</span>
         </div>
         <div>
-          <div class="w-full h-2.5 bg-graphite-800 rounded-full overflow-hidden p-0.5 border border-graphite-700/60">
-            <div id="stat-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2.5 bg-steel-800 rounded-full overflow-hidden p-0.5 border border-steel-700/60">
+            <div id="stat-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <p class="text-[11px] text-gray-500 mt-1.5 flex justify-between">
+          <p class="text-[11px] text-zinc-500 mt-1.5 flex justify-between">
             <span>0 — огурчик</span>
             <span>155 — монолит</span>
           </p>
         </div>
       </div>
 
-      <!-- Карточка 2: Отмеченные дни и стрик -->
-      <div class="bg-graphite-900 border border-graphite-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+      <!-- Карточка 2: Отмеченные дни и серия -->
+      <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Дней втухнуто</span>
-          <span class="text-xs text-gray-500 font-mono">Декабрь</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Дней втухания</span>
+          <span class="text-xs text-zinc-500 font-mono">Декабрь</span>
         </div>
-        <div class="my-2.5 flex items-baseline justify-between gap-2">
+        <div class="my-2 flex items-baseline justify-between gap-2">
           <div>
-            <span id="stat-days-count" class="font-mono text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0</span>
-            <span class="font-mono text-sm text-gray-500 tabular-nums">/ 31</span>
+            <span id="stat-days-count" class="font-mono text-3xl sm:text-4xl font-black text-white tabular-nums">0</span>
+            <span class="font-mono text-sm text-zinc-500 tabular-nums">/ 31</span>
           </div>
           <div class="text-right">
-            <div class="text-[11px] text-gray-400">Макс. серия</div>
-            <div id="stat-streak" class="font-mono text-base font-bold text-amber-400 tabular-nums">0 дн.</div>
+            <div class="text-[11px] text-zinc-400">Макс. серия</div>
+            <div id="stat-streak" class="font-mono text-base font-bold text-orange-400 tabular-nums">0 дн.</div>
           </div>
         </div>
-        <div class="pt-2 border-t border-graphite-800/80 flex items-center justify-between text-xs text-gray-400">
+        <div class="pt-2 border-t border-steel-800/80 flex items-center justify-between text-xs text-zinc-400">
           <span>Средняя глубина:</span>
-          <span id="stat-avg-intensity" class="font-mono font-bold text-gray-200 tabular-nums">0.0 / 5.0</span>
+          <span id="stat-avg-intensity" class="font-mono font-bold text-zinc-200 tabular-nums">0.0 / 5.0</span>
         </div>
       </div>
 
-      <!-- Карточка 3: Самый втухающий день недели -->
-      <div class="bg-graphite-900 border border-graphite-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+      <!-- Карточка 3: Самый тяжёлый день недели -->
+      <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Лидер недели</span>
-          <svg class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-          </svg>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Лидер недели</span>
+          <span id="stat-top-weekday-pts" class="font-mono text-xs text-orange-400 font-bold">0 б.</span>
         </div>
-        <div class="my-2">
-          <div id="stat-top-weekday" class="text-xl sm:text-2xl font-extrabold text-amber-400 truncate">
+        <div class="my-1.5">
+          <div id="stat-top-weekday" class="text-lg sm:text-xl font-extrabold text-orange-400 truncate">
             Пока не выявлен
           </div>
-          <p id="stat-top-weekday-sub" class="text-xs text-gray-400 mt-0.5">
-            Отметь хотя бы один день в сетке
-          </p>
         </div>
         <div id="weekday-mini-bars" class="grid grid-cols-7 gap-1 pt-1" title="Распределение по дням недели">
-          <!-- Мини-столбики рендерятся через JS -->
+          <!-- Мини-столбики -->
         </div>
       </div>
 
-      <!-- Карточка 4: Текущий титул / Диагноз -->
-      <div class="bg-graphite-900 border border-graphite-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+      <!-- Карточка 4: Текущий ранг -->
+      <div class="bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Текущий статус</span>
-          <span id="stat-rank-emoji" class="text-lg">🥒</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Диагноз месяца</span>
+          <span id="stat-rank-emoji" class="text-xl">🥒</span>
         </div>
-        <div class="my-2">
-          <div id="stat-rank-title" class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+        <div class="my-1.5">
+          <div id="stat-rank-title" class="text-lg font-extrabold text-white leading-snug">
             Свежий огурчик
           </div>
-          <p id="stat-rank-desc" class="text-xs text-gray-400 mt-1 leading-relaxed">
-            Подозрительно бодр. Декабрь только начался, всё ещё впереди.
+          <p id="stat-rank-desc" class="text-xs text-zinc-400 mt-1 leading-relaxed">
+            Подозрительно бодр. Декабрь только начался.
           </p>
-        </div>
-        <div class="text-[11px] font-mono text-gray-500">
-          Кликни по шкале 1–5 внутри дня
         </div>
       </div>
 
     </section>
 
-    <!-- Легенда шкалы интенсивности -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-gray-400">
-        <span class="font-semibold text-gray-300">Шкала интенсивности:</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>1 — Лёгкий затуп</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>2 — Планово</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>3 — Плотно</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-500"></span>4 — Вязкий ступор</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-600 ring-2 ring-red-500/40"></span>5 — Тотальный втух</span>
+    <!-- Легенда шкалы -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-zinc-400">
+        <span class="font-semibold text-zinc-300">Глубина затупа:</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300"></span>1 — Лёгкий</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>2 — Плановый</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-500"></span>3 — Плотный</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-orange-600"></span>4 — Вязкий</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-600 ring-2 ring-orange-500/40"></span>5 — Тотальный втух</span>
       </div>
-      <div class="text-xs text-gray-500 hidden sm:block">
-        Подсказка: нажми на иконку заметки в карточке дня, чтобы записать причину втухания
+      <div id="calendar-hint" class="text-xs text-zinc-500">
+        Жми на галочку или деления 1–5 внутри дня
       </div>
     </div>
 
-    <!-- Календарная сетка (адаптивная с горизонтальной прокруткой на очень узких экранах) -->
-    <main class="bg-graphite-900/70 border border-graphite-800 rounded-2xl p-2.5 sm:p-4 shadow-2xl">
+    <!-- КАЛЕНДАРНАЯ СЕТКА ДЕКАБРЯ 2026 -->
+    <main class="bg-steel-900/80 border border-steel-800 rounded-2xl p-2.5 sm:p-4 shadow-2xl">
       <div class="calendar-scroll overflow-x-auto pb-1">
         <div class="min-w-[760px]">
           <!-- Заголовки дней недели -->
           <div class="grid grid-cols-7 gap-2 sm:gap-2.5 mb-2.5">
-            <div class="px-2.5 py-2 rounded-xl bg-graphite-850 border border-graphite-800 text-center">
-              <div class="text-xs sm:text-sm font-bold text-gray-200 tracking-tight">Втухнедельник</div>
-              <div class="text-[10px] font-mono text-gray-500 uppercase">ПН</div>
+            <div class="px-2.5 py-2 rounded-xl bg-steel-850 border border-steel-800 text-center">
+              <div class="text-xs sm:text-sm font-bold text-zinc-200 tracking-tight">Втухнедельник</div>
+              <div class="text-[10px] font-mono text-zinc-500 uppercase">ПН</div>
             </div>
-            <div class="px-2.5 py-2 rounded-xl bg-graphite-850 border border-graphite-800 text-center">
-              <div class="text-xs sm:text-sm font-bold text-gray-200 tracking-tight">Втухторник</div>
-              <div class="text-[10px] font-mono text-gray-500 uppercase">ВТ</div>
+            <div class="px-2.5 py-2 rounded-xl bg-steel-850 border border-steel-800 text-center">
+              <div class="text-xs sm:text-sm font-bold text-zinc-200 tracking-tight">Втухторник</div>
+              <div class="text-[10px] font-mono text-zinc-500 uppercase">ВТ</div>
             </div>
-            <div class="px-2.5 py-2 rounded-xl bg-graphite-850 border border-graphite-800 text-center">
-              <div class="text-xs sm:text-sm font-bold text-gray-200 tracking-tight">Втухреда</div>
-              <div class="text-[10px] font-mono text-gray-500 uppercase">СР</div>
+            <div class="px-2.5 py-2 rounded-xl bg-steel-850 border border-steel-800 text-center">
+              <div class="text-xs sm:text-sm font-bold text-zinc-200 tracking-tight">Втухреда</div>
+              <div class="text-[10px] font-mono text-zinc-500 uppercase">СР</div>
             </div>
-            <div class="px-2.5 py-2 rounded-xl bg-graphite-850 border border-graphite-800 text-center">
-              <div class="text-xs sm:text-sm font-bold text-gray-200 tracking-tight">Втухверг</div>
-              <div class="text-[10px] font-mono text-gray-500 uppercase">ЧТ</div>
+            <div class="px-2.5 py-2 rounded-xl bg-steel-850 border border-steel-800 text-center">
+              <div class="text-xs sm:text-sm font-bold text-zinc-200 tracking-tight">Втухверг</div>
+              <div class="text-[10px] font-mono text-zinc-500 uppercase">ЧТ</div>
             </div>
-            <div class="px-2.5 py-2 rounded-xl bg-graphite-850 border border-graphite-800 text-center">
-              <div class="text-xs sm:text-sm font-bold text-gray-200 tracking-tight">Втухница</div>
-              <div class="text-[10px] font-mono text-gray-500 uppercase">ПТ</div>
+            <div class="px-2.5 py-2 rounded-xl bg-steel-850 border border-steel-800 text-center">
+              <div class="text-xs sm:text-sm font-bold text-zinc-200 tracking-tight">Втухница</div>
+              <div class="text-[10px] font-mono text-zinc-500 uppercase">ПТ</div>
             </div>
-            <div class="px-2.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center">
-              <div class="text-xs sm:text-sm font-bold text-amber-300 tracking-tight">Втухбота</div>
-              <div class="text-[10px] font-mono text-amber-500/80 uppercase">СБ</div>
+            <div class="px-2.5 py-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-center">
+              <div class="text-xs sm:text-sm font-bold text-orange-300 tracking-tight">Втухбота</div>
+              <div class="text-[10px] font-mono text-orange-500/80 uppercase">СБ</div>
             </div>
-            <div class="px-2.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center">
-              <div class="text-xs sm:text-sm font-bold text-amber-300 tracking-tight">Втухресенье</div>
-              <div class="text-[10px] font-mono text-amber-500/80 uppercase">ВС</div>
+            <div class="px-2.5 py-2 rounded-xl bg-orange-500/10 border border-orange-500/30 text-center">
+              <div class="text-xs sm:text-sm font-bold text-orange-300 tracking-tight">Втухресенье</div>
+              <div class="text-[10px] font-mono text-orange-500/80 uppercase">ВС</div>
             </div>
           </div>
 
-          <!-- Ячейки календаря (генерируются JS) -->
-          <div id="calendar-grid" class="grid grid-cols-7 gap-2 sm:gap-2.5">
-            <!-- 35 ячеек (5 недель декабря 2026) -->
-          </div>
+          <!-- 35 ячеек сетки декабря 2026 -->
+          <div id="calendar-grid" class="grid grid-cols-7 gap-2 sm:gap-2.5"></div>
         </div>
       </div>
     </main>
 
-    <!-- Футер -->
-    <footer class="mt-6 text-center text-xs text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-2 px-1">
-      <span>Все отметки автоматически сохраняются в локальном хранилище твоего браузера.</span>
-      <span class="font-mono text-gray-600">ДЕКАБРЬ 2026 • 1 ВТ — 31 ЧТ</span>
+    <!-- ОБЩИЙ ТАБЕЛЬ-РЕЙТИНГ ВСЕХ УЧАСТНИКОВ ЦЕХА -->
+    <section class="mt-6 bg-steel-900 border border-steel-800 rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Общий зачёт цеха за декабрь 2026</h2>
+          <p class="text-xs text-zinc-400">Кто больше всех втухнул в этом месяце (обновляется в реальном времени)</p>
+        </div>
+        <span id="sync-mode-label" class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-steel-950 border border-steel-800 text-zinc-400 self-start sm:self-auto">
+          Синхронизация...
+        </span>
+      </div>
+      <div id="leaderboard-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <!-- Карточки участников -->
+      </div>
+    </section>
+
+    <footer class="mt-6 text-center text-xs text-zinc-600 font-mono">
+      ВТУХОМЕТР • ДЕКАБРЬ 2026 • ВСЕ ПРАВА НА ЗАТУП ЗАЩИЩЕНЫ
     </footer>
   </div>
 
-  <!-- Модальное окно заметки к дню -->
-  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-graphite-900 border border-graphite-700 rounded-2xl max-w-md w-full p-5 shadow-2xl transform transition-all" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="flex items-center justify-between pb-3 border-b border-graphite-800">
+  <!-- МОДАЛЬНОЕ ОКНО ЗАМЕТКИ К ДНЮ -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-steel-900 border border-steel-700 rounded-2xl max-w-md w-full p-5 shadow-2xl" role="dialog" aria-modal="true">
+      <div class="flex items-center justify-between pb-3 border-b border-steel-800">
         <div>
-          <h2 id="modal-title" class="text-lg font-bold text-white">Заметка о втухании</h2>
-          <p id="modal-subtitle" class="text-xs text-amber-400 font-mono mt-0.5">1 декабря • Втухторник</p>
+          <h3 id="modal-title" class="text-lg font-bold text-white">Запись в бортжурнал</h3>
+          <p id="modal-subtitle" class="text-xs text-orange-400 font-mono mt-0.5">1 декабря • Втухторник</p>
         </div>
-        <button id="modal-close" type="button" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-graphite-800 transition cursor-pointer">
+        <button id="modal-close" type="button" class="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-steel-800 transition cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
@@ -325,66 +521,34 @@
       </div>
 
       <div class="mt-4 space-y-4">
-        <!-- Выбор интенсивности внутри модалки -->
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Интенсивность дня</label>
-          <div id="modal-intensity-buttons" class="grid grid-cols-6 gap-1.5">
-            <!-- Кнопки 0..5 -->
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Глубина втухания</label>
+          <div id="modal-intensity-buttons" class="grid grid-cols-6 gap-1.5"></div>
+        </div>
+
+        <div id="modal-tags-section">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Быстрые поводы</label>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-steel-800 hover:bg-steel-700 text-zinc-300 border border-steel-700 transition cursor-pointer">Втухал в монитор</button>
+            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-steel-800 hover:bg-steel-700 text-zinc-300 border border-steel-700 transition cursor-pointer">На ровном месте</button>
+            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-steel-800 hover:bg-steel-700 text-zinc-300 border border-steel-700 transition cursor-pointer">Предновогодний завал</button>
+            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-steel-800 hover:bg-steel-700 text-zinc-300 border border-steel-700 transition cursor-pointer">Философский тупняк</button>
+            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-steel-800 hover:bg-steel-700 text-zinc-300 border border-steel-700 transition cursor-pointer">Недосып</button>
           </div>
         </div>
 
-        <!-- Быстрые теги-причины -->
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Быстрые поводы</label>
-          <div class="flex flex-wrap gap-1.5" id="quick-tags">
-            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-graphite-800 hover:bg-graphite-700 text-gray-300 border border-graphite-700 transition cursor-pointer">Втухал в монитор</button>
-            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-graphite-800 hover:bg-graphite-700 text-gray-300 border border-graphite-700 transition cursor-pointer">На ровном месте</button>
-            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-graphite-800 hover:bg-graphite-700 text-gray-300 border border-graphite-700 transition cursor-pointer">Предновогодний завал</button>
-            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-graphite-800 hover:bg-graphite-700 text-gray-300 border border-graphite-700 transition cursor-pointer">Философский тупняк</button>
-            <button type="button" class="quick-tag px-2.5 py-1 rounded-lg text-xs bg-graphite-800 hover:bg-graphite-700 text-gray-300 border border-graphite-700 transition cursor-pointer">Недосып</button>
-          </div>
-        </div>
-
-        <!-- Текстовое поле -->
-        <div>
-          <label for="modal-note-input" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Подробности (необязательно)</label>
-          <textarea id="modal-note-input" rows="3" maxlength="180" placeholder="Например: 40 минут смотрел на открытую вкладку и забыл зачем открыл..." class="w-full rounded-xl bg-graphite-950 border border-graphite-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-sm text-gray-100 placeholder-gray-600 p-3 outline-none transition resize-none"></textarea>
+          <label for="modal-note-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Комментарий</label>
+          <textarea id="modal-note-input" rows="3" maxlength="160" placeholder="Что именно пошло не так..." class="w-full rounded-xl bg-steel-950 border border-steel-700 focus:border-orange-500 text-sm text-zinc-100 placeholder-zinc-600 p-3 outline-none transition resize-none"></textarea>
         </div>
       </div>
 
-      <div class="mt-5 flex items-center justify-end gap-2">
-        <button id="modal-clear-note" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-gray-400 hover:text-gray-200 hover:bg-graphite-800 transition cursor-pointer">
-          Очистить текст
+      <div id="modal-footer-actions" class="mt-5 flex items-center justify-end gap-2">
+        <button id="modal-clear-note" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-zinc-200 hover:bg-steel-800 transition cursor-pointer">
+          Очистить
         </button>
-        <button id="modal-save" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-graphite-950 transition cursor-pointer">
+        <button id="modal-save" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-500 hover:bg-orange-400 text-steel-950 transition cursor-pointer">
           Сохранить
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Модальное окно подтверждения сброса (вместо confirm) -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-graphite-900 border border-graphite-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl" role="dialog" aria-modal="true">
-      <div class="flex items-center gap-3 text-red-400 mb-2">
-        <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-            <line x1="12" y1="9" x2="12" y2="13"/>
-            <line x1="12" y1="17" x2="12.01" y2="17"/>
-          </svg>
-        </div>
-        <h3 class="text-base font-bold text-white">Обнулить весь декабрь?</h3>
-      </div>
-      <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-        Все галочки, уровни интенсивности и заметки за декабрь 2026 будут удалены без возможности восстановления.
-      </p>
-      <div class="mt-5 flex items-center justify-end gap-2">
-        <button id="reset-cancel" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-graphite-800 hover:bg-graphite-700 text-gray-200 transition cursor-pointer">
-          Отмена
-        </button>
-        <button id="reset-confirm" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 hover:bg-red-500 text-white transition cursor-pointer">
-          Да, сбросить всё
         </button>
       </div>
     </div>
@@ -392,20 +556,19 @@
 
   <!-- Всплывающее уведомление (Toast) -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
-    <div class="bg-graphite-800 border border-amber-500/40 text-gray-100 px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
-      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+    <div class="bg-steel-800 border border-orange-500/45 text-zinc-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-orange-500"></span>
       <span id="toast-message">Готово</span>
     </div>
   </div>
 
-  <script>
-    /**
-     * Календарь втухания — Декабрь 2026
-     * 1 декабря 2026 года — Вторник (индекс столбца 1, где 0 = Втухнедельник).
-     * Всего в декабре 31 день. 31 декабря 2026 — Четверг (индекс столбца 3).
-     */
-
-    const STORAGE_KEY = 'vtukhanie_calendar_dec_2026_v1';
+  <!-- ===================================================================== -->
+  <!-- ЛОГИКА ПРИЛОЖЕНИЯ + FIREBASE FIRESTORE (С АВТОНОМНЫМ ФОЛБЭКОМ)        -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const WEEKDAYS = [
       'Втухнедельник',
@@ -416,7 +579,6 @@
       'Втухбота',
       'Втухресенье'
     ];
-
     const WEEKDAYS_SHORT = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
 
     const INTENSITY_LABELS = {
@@ -429,99 +591,497 @@
     };
 
     const LEVEL_BAR_COLORS = {
-      1: 'bg-yellow-400',
+      1: 'bg-amber-300',
       2: 'bg-amber-500',
       3: 'bg-orange-500',
-      4: 'bg-red-500',
+      4: 'bg-orange-600',
       5: 'bg-red-600'
     };
 
-    // Состояние приложения: ключ = номер дня (1..31), значение = { intensity: 0..5, lastIntensity: 1..5, note: string }
-    let state = {};
+    const LOCAL_FALLBACK_KEY = 'vtukhometr_users_fallback_v1';
+    const SESSION_USER_KEY = 'vtukhometr_current_session_v1';
+
+    // Состояние приложения
+    let db = null;
+    let authUser = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'vtukhometr-dec-2026';
+    let useCloud = false;
+
+    // Словарь всех пользователей: { [normalizedId]: { id, name, password, days: { "1": { intensity, lastIntensity, note } }, updatedAt } }
+    let allUsers = {};
+    let currentUserId = null;   // Кто вошёл
+    let viewingUserId = null;   // Чей календарь сейчас открыт
     let activeModalDay = null;
     let modalSelectedIntensity = 0;
 
-    // Инициализация пустого состояния или загрузка из localStorage
-    function loadState() {
+    // Генерация пустого календаря на 31 день
+    function createEmptyDays() {
+      const days = {};
+      for (let d = 1; d <= 31; d++) {
+        days[String(d)] = { intensity: 0, lastIntensity: 3, note: '' };
+      }
+      return days;
+    }
+
+    // Нормализация дней из базы
+    function normalizeDays(rawDays) {
+      const result = createEmptyDays();
+      if (!rawDays || typeof rawDays !== 'object') return result;
+      for (let d = 1; d <= 31; d++) {
+        const key = String(d);
+        const entry = rawDays[key] || {};
+        const intensity = Math.min(5, Math.max(0, Number(entry.intensity) || 0));
+        result[key] = {
+          intensity,
+          lastIntensity: Math.min(5, Math.max(1, Number(entry.lastIntensity) || (intensity > 0 ? intensity : 3))),
+          note: typeof entry.note === 'string' ? entry.note : ''
+        };
+      }
+      return result;
+    }
+
+    // Безопасный ключ документа из имени пользователя
+    function makeUserDocId(name) {
+      return name.trim().toLowerCase().replace(/[^a-zа-яё0-9_-]/gi, '_');
+    }
+
+    // Валидация пароля: строго 3 буквы (кириллица или латиница)
+    function isValidThreeLetterPassword(val) {
+      return /^[А-Яа-яЁёA-Za-z]{3}$/.test(val);
+    }
+
+    // Инициализация Firebase (если доступна конфигурация окружения)
+    async function initStorage() {
+      const statusDot = document.getElementById('db-status-dot');
+      const syncLabel = document.getElementById('sync-mode-label');
+
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          authUser = auth.currentUser;
+
+          if (authUser) {
+            useCloud = true;
+            statusDot.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="text-emerald-300">Онлайн-база</span>`;
+            syncLabel.textContent = 'Общая база цеха • Live';
+            subscribeToUsersCollection();
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Переход в локальный режим хранения:', err);
+      }
+
+      // Автономный режим (например, при открытии на GitHub Pages без внешнего конфига)
+      useCloud = false;
+      statusDot.innerHTML = `<span class="w-2 h-2 rounded-full bg-orange-400"></span><span class="text-orange-300">Локальный цех</span>`;
+      syncLabel.textContent = 'Локальная база браузера';
+      loadLocalUsers();
+      onUsersUpdated();
+    }
+
+    // Подписка на коллекцию пользователей в Firestore (Правило 1 и 2: путь public/data/users, без orderBy/where)
+    function subscribeToUsersCollection() {
+      if (!db || !authUser) return;
+      const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'users');
+
+      onSnapshot(
+        usersCol,
+        (snapshot) => {
+          const updated = {};
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data && data.name) {
+              updated[docSnap.id] = {
+                id: docSnap.id,
+                name: String(data.name),
+                password: String(data.password || '').toUpperCase(),
+                days: normalizeDays(data.days),
+                updatedAt: Number(data.updatedAt) || 0
+              };
+            }
+          });
+          allUsers = updated;
+          onUsersUpdated();
+        },
+        (error) => {
+          console.error('Ошибка чтения Firestore:', error);
+          showToast('Ошибка синхронизации с базой');
+        }
+      );
+    }
+
+    // Сохранение/обновление пользователя в Firestore или локально
+    async function persistUserRecord(userRecord) {
+      allUsers[userRecord.id] = userRecord;
+
+      if (useCloud && db && authUser) {
+        const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', userRecord.id);
+        await setDoc(userDocRef, {
+          name: userRecord.name,
+          password: userRecord.password,
+          days: userRecord.days,
+          updatedAt: Date.now()
+        });
+      } else {
+        saveLocalUsers();
+        onUsersUpdated();
+      }
+    }
+
+    function loadLocalUsers() {
+      try {
+        const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          for (let d = 1; d <= 31; d++) {
-            const entry = parsed[d] || {};
-            const intensity = Math.min(5, Math.max(0, Number(entry.intensity) || 0));
-            state[d] = {
-              intensity,
-              lastIntensity: Math.min(5, Math.max(1, Number(entry.lastIntensity) || (intensity > 0 ? intensity : 3))),
-              note: typeof entry.note === 'string' ? entry.note : ''
-            };
-          }
-          return;
+          Object.keys(parsed).forEach((id) => {
+            const u = parsed[id];
+            if (u && u.name) {
+              allUsers[id] = {
+                id,
+                name: String(u.name),
+                password: String(u.password || '').toUpperCase(),
+                days: normalizeDays(u.days),
+                updatedAt: Number(u.updatedAt) || 0
+              };
+            }
+          });
         }
       } catch (e) {
-        console.error('Ошибка чтения localStorage:', e);
-      }
-
-      for (let d = 1; d <= 31; d++) {
-        state[d] = { intensity: 0, lastIntensity: 3, note: '' };
+        console.error(e);
       }
     }
 
-    function saveState() {
+    function saveLocalUsers() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(LOCAL_FALLBACK_KEY, JSON.stringify(allUsers));
       } catch (e) {
-        console.error('Ошибка сохранения в localStorage:', e);
+        console.error(e);
       }
     }
 
-    // Получить индекс дня недели (0 = Втухнедельник ... 6 = Втухресенье) для дня декабря 2026
+    // Реакция на любое обновление списка участников
+    function onUsersUpdated() {
+      renderAuthExistingUsers();
+
+      if (currentUserId && allUsers[currentUserId]) {
+        if (!viewingUserId || !allUsers[viewingUserId]) {
+          viewingUserId = currentUserId;
+        }
+        renderNeighborsBar();
+        renderHeaderStatus();
+        renderCalendar();
+        updateStats();
+        renderLeaderboard();
+      }
+    }
+
+    // Отрисовка чипов уже зарегистрированных имён на экране входа
+    function renderAuthExistingUsers() {
+      const wrap = document.getElementById('auth-existing-users-wrap');
+      const container = document.getElementById('auth-existing-users');
+      const usersList = Object.values(allUsers);
+
+      if (usersList.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      container.innerHTML = '';
+      usersList
+        .sort((a, b) => a.name.localeCompare(b.name, 'ru'))
+        .forEach((u) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'px-2.5 py-1 rounded-lg bg-steel-950 hover:bg-steel-800 border border-steel-700 text-xs text-zinc-300 hover:text-orange-300 transition cursor-pointer';
+          chip.textContent = u.name;
+          chip.addEventListener('click', () => {
+            document.getElementById('input-username').value = u.name;
+            document.getElementById('input-password').focus();
+            hideAuthError();
+          });
+          container.appendChild(chip);
+        });
+    }
+
+    // Показ/скрытие ошибок авторизации
+    function showAuthError(msg) {
+      const box = document.getElementById('auth-error');
+      document.getElementById('auth-error-text').textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthError() {
+      document.getElementById('auth-error').classList.add('hidden');
+    }
+
+    // Обновление живого индикатора 3 букв пароля
+    function updatePasswordSlots(rawValue) {
+      // Оставляем только буквы кириллицы и латиницы, максимум 3
+      const cleaned = rawValue.replace(/[^А-Яа-яЁёA-Za-z]/g, '').slice(0, 3).toUpperCase();
+      const inputEl = document.getElementById('input-password');
+      if (inputEl.value !== cleaned) {
+        inputEl.value = cleaned;
+      }
+
+      document.getElementById('pass-counter').textContent = `${cleaned.length} / 3`;
+      const counterEl = document.getElementById('pass-counter');
+      counterEl.className = `font-mono text-xs font-bold tabular-nums ${
+        cleaned.length === 3 ? 'text-emerald-400' : 'text-orange-400'
+      }`;
+
+      for (let i = 0; i < 3; i++) {
+        const slot = document.getElementById(`char-slot-${i}`);
+        const ch = cleaned[i];
+        if (ch) {
+          slot.textContent = ch;
+          slot.className = 'h-12 rounded-xl bg-orange-500/15 border border-orange-500 flex items-center justify-center font-mono text-lg font-black text-orange-400 shadow-sm shadow-orange-500/20 transition';
+        } else {
+          slot.textContent = '•';
+          slot.className = 'h-12 rounded-xl bg-steel-950 border border-steel-700 flex items-center justify-center font-mono text-lg font-black text-zinc-600 transition';
+        }
+      }
+    }
+
+    // Обработка входа / автоматической регистрации
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      hideAuthError();
+
+      const rawName = document.getElementById('input-username').value.trim();
+      const rawPass = document.getElementById('input-password').value.trim().toUpperCase();
+
+      if (rawName.length < 2) {
+        showAuthError('Введи имя (хотя бы 2 символа).');
+        return;
+      }
+
+      if (!isValidThreeLetterPassword(rawPass)) {
+        showAuthError('Пароль должен состоять СТРОГО из 3 букв (без цифр и пробелов)!');
+        return;
+      }
+
+      const docId = makeUserDocId(rawName);
+      if (!docId) {
+        showAuthError('Используй обычные буквы или цифры в имени.');
+        return;
+      }
+
+      const existing = allUsers[docId];
+
+      if (existing) {
+        // Пользователь уже есть в базе — сверяем 3-буквенный пароль
+        if (existing.password !== rawPass) {
+          showAuthError(`Неверный 3-буквенный пароль для позывного «${existing.name}»!`);
+          return;
+        }
+        currentUserId = existing.id;
+        viewingUserId = existing.id;
+        showToast(`С возвращением, ${existing.name}!`);
+      } else {
+        // Новый пользователь — регистрируем автоматически
+        const newRecord = {
+          id: docId,
+          name: rawName,
+          password: rawPass,
+          days: createEmptyDays(),
+          updatedAt: Date.now()
+        };
+        try {
+          await persistUserRecord(newRecord);
+          currentUserId = newRecord.id;
+          viewingUserId = newRecord.id;
+          showToast(`Зарегистрирован новый втухатель: ${newRecord.name}`);
+        } catch (err) {
+          console.error(err);
+          showAuthError('Не удалось сохранить профиль. Попробуй ещё раз.');
+          return;
+        }
+      }
+
+      try {
+        sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify({ id: currentUserId }));
+      } catch (e) {}
+
+      openAppScreen();
+    }
+
+    function openAppScreen() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      onUsersUpdated();
+    }
+
+    function logoutUser() {
+      currentUserId = null;
+      viewingUserId = null;
+      try {
+        sessionStorage.removeItem(SESSION_USER_KEY);
+      } catch (e) {}
+      document.getElementById('input-password').value = '';
+      updatePasswordSlots('');
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    // Подсчёт суммы баллов пользователя
+    function calcUserPoints(userObj) {
+      if (!userObj || !userObj.days) return 0;
+      let sum = 0;
+      for (let d = 1; d <= 31; d++) {
+        sum += Number(userObj.days[String(d)]?.intensity) || 0;
+      }
+      return sum;
+    }
+
+    // Шапка: отображение имени владельца открытого календаря и режима
+    function renderHeaderStatus() {
+      const me = allUsers[currentUserId];
+      const target = allUsers[viewingUserId] || me;
+      if (!me || !target) return;
+
+      const isOwn = target.id === me.id;
+      document.getElementById('header-viewing-title').textContent = `Втухание: ${target.name}`;
+      document.getElementById('header-logged-as').innerHTML = `Ты вошёл как: <strong class="text-zinc-200">${escapeHtml(me.name)}</strong>`;
+
+      const badge = document.getElementById('header-viewing-badge');
+      const myBtn = document.getElementById('btn-my-calendar');
+      const readonlyBanner = document.getElementById('readonly-banner');
+      const hint = document.getElementById('calendar-hint');
+
+      if (isOwn) {
+        badge.textContent = 'Это ты';
+        badge.className = 'px-2.5 py-0.5 text-xs font-mono font-bold rounded-lg bg-orange-500/15 text-orange-400 border border-orange-500/35';
+        myBtn.classList.add('hidden');
+        readonlyBanner.classList.add('hidden');
+        hint.textContent = 'Жми на галочку или деления 1–5 внутри дня';
+      } else {
+        badge.textContent = 'Режим просмотра соседа';
+        badge.className = 'px-2.5 py-0.5 text-xs font-mono font-bold rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-600';
+        myBtn.classList.remove('hidden');
+        readonlyBanner.classList.remove('hidden');
+        document.getElementById('readonly-owner-name').textContent = target.name;
+        hint.textContent = 'Просмотр чужого календаря (изменения заблокированы)';
+      }
+    }
+
+    // Вкладки соседей в шапке
+    function renderNeighborsBar() {
+      const listEl = document.getElementById('neighbors-list');
+      const usersArr = Object.values(allUsers).sort((a, b) => {
+        if (a.id === currentUserId) return -1;
+        if (b.id === currentUserId) return 1;
+        return calcUserPoints(b) - calcUserPoints(a);
+      });
+
+      document.getElementById('neighbors-count').textContent = usersArr.length;
+      listEl.innerHTML = '';
+
+      usersArr.forEach((u) => {
+        const pts = calcUserPoints(u);
+        const isSelected = u.id === viewingUserId;
+        const isMe = u.id === currentUserId;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-press shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+          isSelected
+            ? 'bg-orange-500 text-steel-950 border-orange-400 font-extrabold shadow-md shadow-orange-500/20'
+            : 'bg-steel-950 hover:bg-steel-800 text-zinc-300 border-steel-800'
+        }`;
+
+        btn.innerHTML = `
+          <span>${escapeHtml(u.name)}${isMe ? ' (ты)' : ''}</span>
+          <span class="font-mono text-[11px] px-1.5 py-0.5 rounded-md tabular-nums ${
+            isSelected ? 'bg-black/20 text-steel-950' : 'bg-steel-800 text-orange-400'
+          }">${pts} б.</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          viewingUserId = u.id;
+          renderNeighborsBar();
+          renderHeaderStatus();
+          renderCalendar();
+          updateStats();
+        });
+
+        listEl.appendChild(btn);
+      });
+    }
+
+    // Индекс дня недели (0 = Втухнедельник ... 6 = Втухресенье) для декабря 2026
     function getWeekdayIndex(dayOfMonth) {
-      // 1 декабря 2026 — вторник (индекс 1)
+      // 1 декабря 2026 — Вторник (индекс 1)
       return (dayOfMonth - 1 + 1) % 7;
     }
 
-    // Установить интенсивность для конкретного дня
-    function setDayIntensity(day, newIntensity) {
+    // Изменение интенсивности своего дня
+    async function setMyDayIntensity(day, newIntensity) {
+      if (viewingUserId !== currentUserId) return;
+      const me = allUsers[currentUserId];
+      if (!me) return;
+
+      const key = String(day);
       const clamped = Math.min(5, Math.max(0, newIntensity));
-      state[day].intensity = clamped;
+      me.days[key].intensity = clamped;
       if (clamped > 0) {
-        state[day].lastIntensity = clamped;
+        me.days[key].lastIntensity = clamped;
       }
-      saveState();
+
       renderCalendar();
       updateStats();
+      renderNeighborsBar();
+      renderLeaderboard();
+
+      await persistUserRecord(me);
     }
 
-    // Переключить галочку дня (0 <-> lastIntensity)
-    function toggleDayCheck(day) {
-      if (state[day].intensity > 0) {
-        setDayIntensity(day, 0);
+    function toggleMyDayCheck(day) {
+      if (viewingUserId !== currentUserId) return;
+      const me = allUsers[currentUserId];
+      if (!me) return;
+      const current = me.days[String(day)].intensity;
+      if (current > 0) {
+        setMyDayIntensity(day, 0);
       } else {
-        setDayIntensity(day, state[day].lastIntensity || 3);
+        setMyDayIntensity(day, me.days[String(day)].lastIntensity || 3);
       }
     }
 
-    // Рендер сетки календаря (35 ячеек: 1 пустая до 1 дек + 31 день + 3 пустые после 31 дек)
+    // Отрисовка календарной сетки декабря 2026
     function renderCalendar() {
       const grid = document.getElementById('calendar-grid');
       grid.innerHTML = '';
 
-      // 1. Пустая ячейка перед 1 декабря (30 ноября — Втухнедельник)
+      const targetUser = allUsers[viewingUserId];
+      if (!targetUser) return;
+      const isEditable = viewingUserId === currentUserId;
+
+      // Пустая ячейка 30 ноября (Втухнедельник)
       const leadEmpty = document.createElement('div');
-      leadEmpty.className = 'empty-slot rounded-xl border border-graphite-800/60 p-3 min-h-[126px] flex flex-col justify-between opacity-50 select-none';
+      leadEmpty.className = 'empty-slot rounded-xl border border-steel-800/60 p-3 min-h-[124px] flex flex-col justify-between opacity-50 select-none';
       leadEmpty.innerHTML = `
         <div class="flex items-center justify-between">
-          <span class="font-mono text-xs text-gray-600">30 ноя</span>
-          <span class="text-[10px] font-mono text-gray-700 uppercase">Разминка</span>
+          <span class="font-mono text-xs text-zinc-600">30 ноя</span>
+          <span class="text-[10px] font-mono text-zinc-700 uppercase">Разминка</span>
         </div>
-        <div class="text-[11px] text-gray-600 italic">Ноябрьское втухание</div>
+        <div class="text-[11px] text-zinc-600 italic">Ноябрьский затуп</div>
       `;
       grid.appendChild(leadEmpty);
 
-      // 2. Дни с 1 по 31 декабря
+      // 1..31 декабря 2026
       for (let day = 1; day <= 31; day++) {
-        const dayData = state[day];
+        const dayData = targetUser.days[String(day)] || { intensity: 0, lastIntensity: 3, note: '' };
         const intensity = dayData.intensity;
         const isChecked = intensity > 0;
         const weekdayIdx = getWeekdayIndex(day);
@@ -529,84 +1089,89 @@
         const hasNote = dayData.note && dayData.note.trim().length > 0;
 
         const card = document.createElement('div');
-        card.className = `level-${intensity} rounded-xl border p-2.5 sm:p-3 min-h-[126px] flex flex-col justify-between transition-all duration-150 relative group`;
+        card.className = `level-${intensity} rounded-xl border p-2.5 sm:p-3 min-h-[124px] flex flex-col justify-between transition-all duration-150 relative group`;
 
-        // Верхняя строка: число + бейдж выходного/заметки + главный чекбокс
+        // Верхняя строка: число + заметка + чекбокс
         const topRow = document.createElement('div');
         topRow.className = 'flex items-start justify-between gap-1';
 
         const dateBlock = document.createElement('div');
         dateBlock.className = 'flex items-center gap-1.5';
         dateBlock.innerHTML = `
-          <span class="font-mono text-lg sm:text-xl font-extrabold tabular-nums ${isChecked ? 'text-white' : (isWeekend ? 'text-amber-300/90' : 'text-gray-300')}">
+          <span class="font-mono text-lg sm:text-xl font-black tabular-nums ${isChecked ? 'text-white' : (isWeekend ? 'text-orange-300/90' : 'text-zinc-300')}">
             ${day}
           </span>
-          ${isWeekend ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400/70" title="Выходной втух"></span>' : ''}
+          ${isWeekend ? '<span class="w-1.5 h-1.5 rounded-full bg-orange-400/80" title="Выходной втух"></span>' : ''}
         `;
 
         const controlsBlock = document.createElement('div');
         controlsBlock.className = 'flex items-center gap-1.5';
 
-        // Кнопка заметки
-        const noteBtn = document.createElement('button');
-        noteBtn.type = 'button';
-        noteBtn.title = hasNote ? `Заметка: ${dayData.note}` : 'Добавить заметку';
-        noteBtn.className = `p-1.5 rounded-lg transition cursor-pointer ${
-          hasNote
-            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-            : 'text-gray-500 hover:text-gray-200 hover:bg-white/5 opacity-70 group-hover:opacity-100'
-        }`;
-        noteBtn.innerHTML = `
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-          </svg>
-        `;
-        noteBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openNoteModal(day);
-        });
+        // Кнопка заметки (видна всегда если есть заметка, или при наведении в своём календаре)
+        if (isEditable || hasNote) {
+          const noteBtn = document.createElement('button');
+          noteBtn.type = 'button';
+          noteBtn.title = hasNote ? `Заметка: ${dayData.note}` : 'Добавить заметку';
+          noteBtn.className = `p-1.5 rounded-lg transition cursor-pointer ${
+            hasNote
+              ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40'
+              : 'text-zinc-500 hover:text-zinc-200 hover:bg-white/5 opacity-70 group-hover:opacity-100'
+          }`;
+          noteBtn.innerHTML = `
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          `;
+          noteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openNoteModal(day, isEditable);
+          });
+          controlsBlock.appendChild(noteBtn);
+        }
 
-        // Главный чекбокс "Втух!"
+        // Чекбокс "Втух!"
         const checkBtn = document.createElement('button');
         checkBtn.type = 'button';
-        checkBtn.setAttribute('aria-label', `${day} декабря — отметить втухание`);
-        checkBtn.setAttribute('aria-pressed', String(isChecked));
-        checkBtn.title = isChecked ? 'Снять галочку' : 'Отметить: хорошенько втух!';
-        checkBtn.className = `btn-press w-7 h-7 rounded-lg border flex items-center justify-center transition cursor-pointer ${
+        checkBtn.disabled = !isEditable;
+        checkBtn.setAttribute('aria-label', `${day} декабря — статус втухания`);
+        checkBtn.className = `w-7 h-7 rounded-lg border flex items-center justify-center transition ${
+          isEditable ? 'btn-press cursor-pointer' : 'cursor-default'
+        } ${
           isChecked
-            ? 'bg-amber-500 border-amber-400 text-graphite-950 shadow-sm shadow-amber-500/30'
-            : 'bg-graphite-950/80 border-graphite-700 hover:border-amber-500/60 text-transparent hover:text-gray-600'
+            ? 'bg-orange-500 border-orange-400 text-steel-950 shadow-sm shadow-orange-500/30'
+            : 'bg-steel-950/85 border-steel-700 text-transparent ' + (isEditable ? 'hover:border-orange-500/60 hover:text-zinc-600' : '')
         }`;
         checkBtn.innerHTML = `
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         `;
-        checkBtn.addEventListener('click', () => toggleDayCheck(day));
+        if (isEditable) {
+          checkBtn.addEventListener('click', () => toggleMyDayCheck(day));
+        }
 
-        controlsBlock.appendChild(noteBtn);
         controlsBlock.appendChild(checkBtn);
         topRow.appendChild(dateBlock);
         topRow.appendChild(controlsBlock);
 
-        // Средняя часть: статус или превью заметки
+        // Средняя часть: текст заметки или статус
         const middleRow = document.createElement('div');
         middleRow.className = 'my-1.5 min-h-[28px] flex flex-col justify-center';
         if (hasNote) {
           middleRow.innerHTML = `
-            <p class="text-[11px] leading-tight text-gray-200 line-clamp-2 break-words" title="${escapeHtml(dayData.note)}">
+            <p class="text-[11px] leading-tight text-zinc-200 line-clamp-2 break-words" title="${escapeHtml(dayData.note)}">
               ${escapeHtml(dayData.note)}
             </p>
           `;
         } else {
           middleRow.innerHTML = `
-            <span class="text-[11px] font-medium ${isChecked ? 'text-amber-200/90' : 'text-gray-500'}">
+            <span class="text-[11px] font-medium ${isChecked ? 'text-orange-200/90' : 'text-zinc-500'}">
               ${INTENSITY_LABELS[intensity]}
             </span>
           `;
         }
 
-        // Нижняя часть: 5 сегментов шкалы интенсивности
+        // Нижняя часть: шкала 1–5
         const scaleRow = document.createElement('div');
         scaleRow.className = 'pt-1';
 
@@ -616,26 +1181,29 @@
         for (let lvl = 1; lvl <= 5; lvl++) {
           const barBtn = document.createElement('button');
           barBtn.type = 'button';
+          barBtn.disabled = !isEditable;
           barBtn.title = `Уровень ${lvl}: ${INTENSITY_LABELS[lvl]}`;
-          barBtn.setAttribute('aria-label', `Уровень втухания ${lvl} из 5`);
 
           const isActive = lvl <= intensity;
-          const activeColor = isActive ? LEVEL_BAR_COLORS[intensity] : 'bg-graphite-800 hover:bg-graphite-700';
+          const activeColor = isActive
+            ? LEVEL_BAR_COLORS[intensity]
+            : 'bg-steel-800 ' + (isEditable ? 'hover:bg-steel-700' : '');
 
-          barBtn.className = `h-2.5 rounded-sm transition-all cursor-pointer ${activeColor}`;
-          barBtn.addEventListener('click', () => {
-            // Повторный клик по текущему уровню 1 снимает отметку
-            if (intensity === lvl && lvl === 1) {
-              setDayIntensity(day, 0);
-            } else {
-              setDayIntensity(day, lvl);
-            }
-          });
+          barBtn.className = `h-2.5 rounded-sm transition-all ${isEditable ? 'cursor-pointer' : 'cursor-default'} ${activeColor}`;
+          if (isEditable) {
+            barBtn.addEventListener('click', () => {
+              if (intensity === lvl && lvl === 1) {
+                setMyDayIntensity(day, 0);
+              } else {
+                setMyDayIntensity(day, lvl);
+              }
+            });
+          }
           barsWrapper.appendChild(barBtn);
         }
 
         const scaleFooter = document.createElement('div');
-        scaleFooter.className = 'flex items-center justify-between mt-1 text-[10px] font-mono text-gray-500';
+        scaleFooter.className = 'flex items-center justify-between mt-1 text-[10px] font-mono text-zinc-500';
         scaleFooter.innerHTML = `
           <span>${isChecked ? `LVL ${intensity}/5` : '—'}</span>
           <span>${isChecked ? `+${intensity} б.` : ''}</span>
@@ -650,44 +1218,41 @@
         grid.appendChild(card);
       }
 
-      // 3. Пустые ячейки в конце (1–3 января 2027: ПТ, СБ, ВС)
-      const tailDays = ['1 янв', '2 янв', '3 янв'];
-      tailDays.forEach((label) => {
+      // Пустые ячейки 1–3 января 2027
+      ['1 янв', '2 янв', '3 янв'].forEach((label) => {
         const tailEmpty = document.createElement('div');
-        tailEmpty.className = 'empty-slot rounded-xl border border-graphite-800/60 p-3 min-h-[126px] flex flex-col justify-between opacity-50 select-none';
+        tailEmpty.className = 'empty-slot rounded-xl border border-steel-800/60 p-3 min-h-[124px] flex flex-col justify-between opacity-50 select-none';
         tailEmpty.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs text-gray-600">${label}</span>
-            <span class="text-[10px] font-mono text-gray-700 uppercase">2027</span>
+            <span class="font-mono text-xs text-zinc-600">${label}</span>
+            <span class="text-[10px] font-mono text-zinc-700 uppercase">2027</span>
           </div>
-          <div class="text-[11px] text-gray-600 italic">Новогодний анабиоз</div>
+          <div class="text-[11px] text-zinc-600 italic">Новогодний анабиоз</div>
         `;
         grid.appendChild(tailEmpty);
       });
     }
 
-    // Расчёт и обновление всей статистики
+    // Статистика выбранного пользователя
     function updateStats() {
-      const maxPoints = 31 * 5; // 155
+      const targetUser = allUsers[viewingUserId];
+      if (!targetUser) return;
+
+      const maxPoints = 155;
       let totalPoints = 0;
       let checkedDays = 0;
       let currentStreak = 0;
       let maxStreak = 0;
-
-      // Баллы по дням недели (0..6)
       const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
 
       for (let day = 1; day <= 31; day++) {
-        const val = state[day].intensity;
+        const val = Number(targetUser.days[String(day)]?.intensity) || 0;
         totalPoints += val;
         if (val > 0) {
           checkedDays++;
           currentStreak++;
-          if (currentStreak > maxStreak) {
-            maxStreak = currentStreak;
-          }
-          const wIdx = getWeekdayIndex(day);
-          weekdayTotals[wIdx] += val;
+          if (currentStreak > maxStreak) maxStreak = currentStreak;
+          weekdayTotals[getWeekdayIndex(day)] += val;
         } else {
           currentStreak = 0;
         }
@@ -696,30 +1261,26 @@
       const percent = Math.round((totalPoints / maxPoints) * 100);
       const avgIntensity = checkedDays > 0 ? (totalPoints / checkedDays).toFixed(1) : '0.0';
 
-      // Обновляем DOM
       document.getElementById('stat-total-points').textContent = totalPoints;
       document.getElementById('stat-percent-badge').textContent = `${percent}%`;
       document.getElementById('stat-progress-bar').style.width = `${percent}%`;
-
       document.getElementById('stat-days-count').textContent = checkedDays;
       document.getElementById('stat-streak').textContent = `${maxStreak} дн.`;
       document.getElementById('stat-avg-intensity').textContent = `${avgIntensity} / 5.0`;
 
-      // Лидер недели
       const maxWeekdayScore = Math.max(...weekdayTotals);
       const topWeekdayEl = document.getElementById('stat-top-weekday');
-      const topWeekdaySubEl = document.getElementById('stat-top-weekday-sub');
+      const topWeekdayPtsEl = document.getElementById('stat-top-weekday-pts');
 
       if (maxWeekdayScore > 0) {
         const bestIdx = weekdayTotals.indexOf(maxWeekdayScore);
         topWeekdayEl.textContent = WEEKDAYS[bestIdx];
-        topWeekdaySubEl.textContent = `Накоплено ${maxWeekdayScore} баллов втухания`;
+        topWeekdayPtsEl.textContent = `${maxWeekdayScore} б.`;
       } else {
         topWeekdayEl.textContent = 'Пока не выявлен';
-        topWeekdaySubEl.textContent = 'Отметь хотя бы один день в сетке';
+        topWeekdayPtsEl.textContent = '0 б.';
       }
 
-      // Мини-график по дням недели
       const miniBarsContainer = document.getElementById('weekday-mini-bars');
       miniBarsContainer.innerHTML = '';
       const barCeiling = Math.max(1, maxWeekdayScore);
@@ -732,15 +1293,14 @@
         col.className = 'flex flex-col items-center gap-1';
         col.title = `${WEEKDAYS[idx]}: ${score} б.`;
         col.innerHTML = `
-          <div class="w-full h-7 bg-graphite-800 rounded-md flex items-end p-0.5 overflow-hidden">
-            <div class="w-full rounded-sm transition-all duration-300 ${isLeader ? 'bg-amber-400' : (score > 0 ? 'bg-amber-500/45' : 'bg-graphite-700/40')}" style="height: ${heightPct}%"></div>
+          <div class="w-full h-7 bg-steel-800 rounded-md flex items-end p-0.5 overflow-hidden">
+            <div class="w-full rounded-sm transition-all duration-300 ${isLeader ? 'bg-orange-500' : (score > 0 ? 'bg-orange-500/45' : 'bg-steel-700/40')}" style="height: ${heightPct}%"></div>
           </div>
-          <span class="text-[9px] font-mono ${isLeader ? 'text-amber-400 font-bold' : 'text-gray-500'}">${WEEKDAYS_SHORT[idx]}</span>
+          <span class="text-[9px] font-mono ${isLeader ? 'text-orange-400 font-bold' : 'text-zinc-500'}">${WEEKDAYS_SHORT[idx]}</span>
         `;
         miniBarsContainer.appendChild(col);
       });
 
-      // Статус / Ранг месяца
       const rank = getRankInfo(percent);
       document.getElementById('stat-rank-emoji').textContent = rank.emoji;
       document.getElementById('stat-rank-title').textContent = rank.title;
@@ -749,58 +1309,95 @@
 
     function getRankInfo(percent) {
       if (percent === 0) {
-        return {
-          emoji: '🥒',
-          title: 'Свежий огурчик',
-          desc: 'Подозрительно бодр. Декабрь только начался, всё ещё впереди.'
-        };
+        return { emoji: '🥒', title: 'Свежий огурчик', desc: 'Подозрительно бодр. Декабрь только начался.' };
       }
       if (percent <= 20) {
-        return {
-          emoji: '😶‍🌫️',
-          title: 'Лёгкое помутнение',
-          desc: 'Редкие, аккуратные затупы. Полёт нормальный, контроль не потерян.'
-        };
+        return { emoji: '😶‍🌫️', title: 'Лёгкое помутнение', desc: 'Редкие аккуратные затупы. Полёт нормальный.' };
       }
       if (percent <= 45) {
-        return {
-          emoji: '🔋',
-          title: 'Уверенный втухатель',
-          desc: 'Стабильный декабрьский ритм: и дела делаются, и в стену посмотреть успеваешь.'
-        };
+        return { emoji: '🔋', title: 'Уверенный втухатель', desc: 'Стабильный цеховой ритм декабрьского затупа.' };
       }
       if (percent <= 70) {
-        return {
-          emoji: '🫠',
-          title: 'Мастер вязкого ступора',
-          desc: 'Серьёзная заявка на успех. Взгляд в монитор уже обретает философскую глубину.'
-        };
+        return { emoji: '🫠', title: 'Мастер вязкого ступора', desc: 'Взгляд в монитор обрёл философскую глубину.' };
       }
       if (percent <= 90) {
-        return {
-          emoji: '🗿',
-          title: 'Абсолютный монолит',
-          desc: 'Втухание перешло в режим автопилота. Новогодние гирлянды гипнотизируют без шансов.'
-        };
+        return { emoji: '🗿', title: 'Абсолютный монолит', desc: 'Втухание на автопилоте, гирлянды гипнотизируют.' };
       }
-      return {
-        emoji: '🏆',
-        title: 'Легенда декабря (100% КПД)',
-        desc: 'Эталонный уровень! Ты официально перевтухал сам декабрь 2026 года.'
-      };
+      return { emoji: '🏆', title: 'Легенда цеха (100%)', desc: 'Эталонный уровень! Перевтухал сам декабрь.' };
+    }
+
+    // Общий рейтинг всех участников
+    function renderLeaderboard() {
+      const grid = document.getElementById('leaderboard-grid');
+      grid.innerHTML = '';
+
+      const ranked = Object.values(allUsers)
+        .map((u) => ({ user: u, points: calcUserPoints(u) }))
+        .sort((a, b) => b.points - a.points);
+
+      ranked.forEach((item, index) => {
+        const pct = Math.round((item.points / 155) * 100);
+        const rank = getRankInfo(pct);
+        const isViewing = item.user.id === viewingUserId;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `btn-press text-left p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+          isViewing
+            ? 'bg-orange-500/12 border-orange-500/50'
+            : 'bg-steel-950 hover:bg-steel-800/80 border-steel-800'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-lg font-mono text-xs font-black flex items-center justify-center shrink-0 ${
+              index === 0 ? 'bg-orange-500 text-steel-950' : 'bg-steel-800 text-zinc-400'
+            }">#${index + 1}</span>
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-white truncate">${escapeHtml(item.user.name)}</div>
+              <div class="text-[11px] text-zinc-400 truncate">${rank.emoji} ${rank.title}</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-mono text-sm font-black text-orange-400 tabular-nums">${item.points} б.</div>
+            <div class="font-mono text-[10px] text-zinc-500 tabular-nums">${pct}%</div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          viewingUserId = item.user.id;
+          renderNeighborsBar();
+          renderHeaderStatus();
+          renderCalendar();
+          updateStats();
+          renderLeaderboard();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        grid.appendChild(card);
+      });
     }
 
     // Модальное окно заметки
-    function openNoteModal(day) {
+    function openNoteModal(day, isEditable) {
       activeModalDay = day;
-      const dayData = state[day];
+      const targetUser = allUsers[viewingUserId];
+      if (!targetUser) return;
+
+      const dayData = targetUser.days[String(day)] || { intensity: 0, note: '' };
       modalSelectedIntensity = dayData.intensity;
 
       const weekdayName = WEEKDAYS[getWeekdayIndex(day)];
-      document.getElementById('modal-subtitle').textContent = `${day} декабря 2026 • ${weekdayName}`;
-      document.getElementById('modal-note-input').value = dayData.note || '';
+      document.getElementById('modal-subtitle').textContent = `${day} декабря 2026 • ${weekdayName} (${targetUser.name})`;
 
-      renderModalIntensityButtons();
+      const noteInput = document.getElementById('modal-note-input');
+      noteInput.value = dayData.note || '';
+      noteInput.readOnly = !isEditable;
+
+      document.getElementById('modal-tags-section').classList.toggle('hidden', !isEditable);
+      document.getElementById('modal-footer-actions').classList.toggle('hidden', !isEditable);
+
+      renderModalIntensityButtons(isEditable);
 
       const modal = document.getElementById('note-modal');
       modal.classList.remove('hidden');
@@ -814,99 +1411,58 @@
       activeModalDay = null;
     }
 
-    function renderModalIntensityButtons() {
+    function renderModalIntensityButtons(isEditable) {
       const container = document.getElementById('modal-intensity-buttons');
       container.innerHTML = '';
 
       for (let lvl = 0; lvl <= 5; lvl++) {
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.disabled = !isEditable;
         const isSelected = modalSelectedIntensity === lvl;
-        btn.className = `py-2 px-1 rounded-xl font-mono text-xs font-bold border transition cursor-pointer ${
+        btn.className = `py-2 px-1 rounded-xl font-mono text-xs font-bold border transition ${
+          isEditable ? 'cursor-pointer' : 'cursor-default'
+        } ${
           isSelected
-            ? 'bg-amber-500 text-graphite-950 border-amber-400 shadow-sm'
-            : 'bg-graphite-950 text-gray-400 border-graphite-800 hover:border-graphite-600'
+            ? 'bg-orange-500 text-steel-950 border-orange-400 shadow-sm'
+            : 'bg-steel-950 text-zinc-400 border-steel-800'
         }`;
-        btn.textContent = lvl === 0 ? '0' : `${lvl}`;
+        btn.textContent = String(lvl);
         btn.title = INTENSITY_LABELS[lvl];
-        btn.addEventListener('click', () => {
-          modalSelectedIntensity = lvl;
-          renderModalIntensityButtons();
-        });
+        if (isEditable) {
+          btn.addEventListener('click', () => {
+            modalSelectedIntensity = lvl;
+            renderModalIntensityButtons(true);
+          });
+        }
         container.appendChild(btn);
       }
     }
 
-    // Демо-данные для быстрого просмотра возможностей
-    function fillDemoData() {
-      const sampleNotes = {
-        1: 'Втухал в календарь с самого утра',
-        4: 'Пятничный предвыходной затуп',
-        8: 'На ровном месте завис над письмом',
-        11: 'Вязкий втухверг перед отчётом',
-        15: 'Смотрел в окно на снег 30 минут',
-        18: 'Предновогодний завал и тупняк',
-        22: 'Полный расфокус',
-        25: 'Философский втух в конце недели',
-        29: 'Мозг ушёл на каникулы досрочно',
-        30: 'Втухал в список покупок к столу',
-        31: 'Финальный тотальный втух года'
-      };
-
-      const sampleLevels = {
-        1: 2, 2: 1, 4: 4, 5: 3, 8: 3, 9: 2, 10: 4, 11: 5,
-        14: 2, 15: 3, 17: 4, 18: 5, 19: 3, 21: 2, 22: 4,
-        24: 3, 25: 5, 26: 4, 28: 3, 29: 5, 30: 5, 31: 5
-      };
-
-      for (let d = 1; d <= 31; d++) {
-        const lvl = sampleLevels[d] || 0;
-        state[d] = {
-          intensity: lvl,
-          lastIntensity: lvl > 0 ? lvl : 3,
-          note: sampleNotes[d] || ''
-        };
-      }
-
-      saveState();
-      renderCalendar();
-      updateStats();
-      showToast('Демо-данные загружены');
-    }
-
-    // Копирование текстового отчёта в буфер обмена
+    // Копирование текстовой сводки открытого календаря
     function copyReportToClipboard() {
+      const targetUser = allUsers[viewingUserId];
+      if (!targetUser) return;
+
       let totalPoints = 0;
       let checkedDays = 0;
-      const weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
-
       for (let d = 1; d <= 31; d++) {
-        const val = state[d].intensity;
+        const val = Number(targetUser.days[String(d)]?.intensity) || 0;
         totalPoints += val;
-        if (val > 0) {
-          checkedDays++;
-          weekdayTotals[getWeekdayIndex(d)] += val;
-        }
+        if (val > 0) checkedDays++;
       }
 
       const percent = Math.round((totalPoints / 155) * 100);
-      const avg = checkedDays > 0 ? (totalPoints / checkedDays).toFixed(1) : '0.0';
       const rank = getRankInfo(percent);
-      const maxWeekdayScore = Math.max(...weekdayTotals);
-      const bestWeekday = maxWeekdayScore > 0
-        ? `${WEEKDAYS[weekdayTotals.indexOf(maxWeekdayScore)]} (${maxWeekdayScore} б.)`
-        : 'ещё не определён';
 
       const reportText = [
-        `📊 Отчёт по втуханию — Декабрь 2026`,
+        `⚙️ ВТУХОМЕТР — Декабрь 2026`,
+        `Участник: ${targetUser.name}`,
         `Статус: ${rank.emoji} ${rank.title}`,
         `• Отмечено дней: ${checkedDays} из 31`,
-        `• Индекс втухания: ${totalPoints} / 155 баллов (${percent}%)`,
-        `• Средняя глубина: ${avg} / 5.0`,
-        `• Лидер недели: ${bestWeekday}`
+        `• Общий индекс: ${totalPoints} / 155 баллов (${percent}%)`
       ].join('\n');
 
-      // Надёжное копирование через textarea + execCommand
       const textarea = document.createElement('textarea');
       textarea.value = reportText;
       textarea.style.position = 'fixed';
@@ -915,9 +1471,9 @@
       textarea.select();
       try {
         document.execCommand('copy');
-        showToast('Отчёт скопирован в буфер обмена!');
-      } catch (err) {
-        showToast('Не удалось скопировать отчёт');
+        showToast(`Сводка по «${targetUser.name}» скопирована!`);
+      } catch (e) {
+        showToast('Не удалось скопировать');
       }
       document.body.removeChild(textarea);
     }
@@ -928,7 +1484,6 @@
       document.getElementById('toast-message').textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-3');
       toast.classList.add('opacity-100', 'translate-y-0');
-
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-3');
@@ -937,94 +1492,84 @@
     }
 
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    // Навешиваем обработчики событий после загрузки DOM
-    document.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderCalendar();
-      updateStats();
+    // Инициализация событий
+    document.addEventListener('DOMContentLoaded', async () => {
+      const passInput = document.getElementById('input-password');
+      passInput.addEventListener('input', (e) => {
+        hideAuthError();
+        updatePasswordSlots(e.target.value);
+      });
 
-      // Кнопка демо-данных
-      document.getElementById('btn-demo').addEventListener('click', fillDemoData);
+      document.getElementById('input-username').addEventListener('input', hideAuthError);
+      document.getElementById('auth-form').addEventListener('submit', handleLoginSubmit);
 
-      // Кнопка копирования отчёта
+      document.getElementById('btn-logout').addEventListener('click', logoutUser);
       document.getElementById('btn-copy-report').addEventListener('click', copyReportToClipboard);
 
-      // Модалка сброса
-      const resetModal = document.getElementById('reset-modal');
-      document.getElementById('btn-reset').addEventListener('click', () => {
-        resetModal.classList.remove('hidden');
-        resetModal.classList.add('flex');
-      });
-      document.getElementById('reset-cancel').addEventListener('click', () => {
-        resetModal.classList.add('hidden');
-        resetModal.classList.remove('flex');
-      });
-      document.getElementById('reset-confirm').addEventListener('click', () => {
-        for (let d = 1; d <= 31; d++) {
-          state[d] = { intensity: 0, lastIntensity: 3, note: '' };
-        }
-        saveState();
+      const backToMe = () => {
+        if (!currentUserId) return;
+        viewingUserId = currentUserId;
+        renderNeighborsBar();
+        renderHeaderStatus();
         renderCalendar();
         updateStats();
-        resetModal.classList.add('hidden');
-        resetModal.classList.remove('flex');
-        showToast('Календарь очищен');
-      });
+        renderLeaderboard();
+      };
+      document.getElementById('btn-my-calendar').addEventListener('click', backToMe);
+      document.getElementById('btn-banner-back').addEventListener('click', backToMe);
 
       // Модалка заметки
       document.getElementById('modal-close').addEventListener('click', closeNoteModal);
       document.getElementById('note-modal').addEventListener('click', (e) => {
         if (e.target.id === 'note-modal') closeNoteModal();
       });
-      resetModal.addEventListener('click', (e) => {
-        if (e.target.id === 'reset-modal') {
-          resetModal.classList.add('hidden');
-          resetModal.classList.remove('flex');
-        }
-      });
-
       document.getElementById('modal-clear-note').addEventListener('click', () => {
         document.getElementById('modal-note-input').value = '';
       });
-
       document.querySelectorAll('.quick-tag').forEach((tagBtn) => {
         tagBtn.addEventListener('click', () => {
           const input = document.getElementById('modal-note-input');
           input.value = tagBtn.textContent;
           if (modalSelectedIntensity === 0) {
             modalSelectedIntensity = 3;
-            renderModalIntensityButtons();
+            renderModalIntensityButtons(true);
           }
         });
       });
-
-      document.getElementById('modal-save').addEventListener('click', () => {
-        if (activeModalDay !== null) {
+      document.getElementById('modal-save').addEventListener('click', async () => {
+        if (activeModalDay !== null && viewingUserId === currentUserId) {
+          const me = allUsers[currentUserId];
           const noteText = document.getElementById('modal-note-input').value.trim();
-          state[activeModalDay].note = noteText;
-          // Если написали заметку, но забыли выбрать уровень > 0, ставим минимум 1
+          const key = String(activeModalDay);
+          me.days[key].note = noteText;
           const finalIntensity = (noteText.length > 0 && modalSelectedIntensity === 0) ? 1 : modalSelectedIntensity;
-          setDayIntensity(activeModalDay, finalIntensity);
+          await setMyDayIntensity(activeModalDay, finalIntensity);
           closeNoteModal();
           showToast(`Сохранено для ${activeModalDay} декабря`);
         }
       });
 
-      // Закрытие модалок по Escape
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeNoteModal();
-          resetModal.classList.add('hidden');
-          resetModal.classList.remove('flex');
-        }
+        if (e.key === 'Escape') closeNoteModal();
       });
+
+      // Подключаем базу и восстанавливаем сессию при перезагрузке вкладки
+      await initStorage();
+      try {
+        const savedSession = JSON.parse(sessionStorage.getItem(SESSION_USER_KEY) || 'null');
+        if (savedSession && savedSession.id && allUsers[savedSession.id]) {
+          currentUserId = savedSession.id;
+          viewingUserId = savedSession.id;
+          openAppScreen();
+        }
+      } catch (e) {}
     });
   </script>
 </body>
